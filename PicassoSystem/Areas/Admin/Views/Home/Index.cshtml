@@ -1,0 +1,69 @@
+﻿@model PicassoSystem.Models.AdminDashboardViewModel
+@inject Microsoft.AspNetCore.Mvc.Infrastructure.IActionDescriptorCollectionProvider ActionDescriptors
+@{
+    var displayCulture = CultureInfo.GetCultureInfo("en");
+    ViewData["Title"] = "Dashboard";
+    string? PageUrl(string controller, string action)
+    {
+        var exists = ActionDescriptors.ActionDescriptors.Items
+            .OfType<Microsoft.AspNetCore.Mvc.Controllers.ControllerActionDescriptor>()
+            .Any(item => item.ControllerName == controller && item.ActionName == action
+                && item.RouteValues.TryGetValue("area", out var area) && area == "Admin");
+        return exists ? Url.Action(action, controller, new { area = "Admin" }) : null;
+    }
+}
+<link rel="stylesheet" href="~/css/admin-dashboard.css" asp-append-version="true" />
+<div class="admin-dashboard" id="admin-dashboard" lang="en" dir="ltr">
+<div class="dashboard">
+
+  <div class="page-title">
+    <div><p class="eyebrow">Salon overview</p><h1>Dashboard</h1><p class="subtitle">Your salon’s revenue, invoices and team at a glance.</p></div>
+    <a class="create-appointment" href="@PageUrl("Appointments", "Create")" aria-disabled="@(PageUrl("Appointments", "Create") == null ? "true" : null)"><span aria-hidden="true">+</span> <span>Create appointment</span></a>
+  </div>
+  <section class="stats" aria-label="Salon overview">
+    <article class="stat primary"><p class="stat-label">Total revenue</p><div class="value"><bdi>@Model.Summary.GrossRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">Including VAT</p></article>
+    <article class="stat"><p class="stat-label">Total VAT</p><div class="value"><bdi>@Model.Summary.TotalTax.ToString("N2", displayCulture)</bdi></div><p class="stat-note">VAT recorded on completed invoices</p></article>
+    <article class="stat"><p class="stat-label">Revenue before VAT</p><div class="value"><bdi>@Model.Summary.EmployeeRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">Service revenue, excluding VAT</p></article>
+    <article class="stat"><p class="stat-label">Total invoices</p><div class="value"><bdi>@Model.Summary.InvoiceCount.ToString("N0", displayCulture)</bdi></div><p class="stat-note">Invoices from completed visits</p></article>
+  </section>
+
+  <div class="content">
+    <section class="panel"><div class="panel-heading"><div><h2>Recent invoices</h2><p>The five most recently issued invoices.</p></div><span class="badge">Latest 5</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Employee</th><th>Issued (UTC)</th><th class="amount">Total incl. VAT</th></tr></thead><tbody>
+@if (Model.LatestInvoices.Count == 0)
+{
+    <tr><td colspan="4">No invoices yet.</td></tr>
+}
+@foreach (var invoice in Model.LatestInvoices)
+{
+    <tr>
+        <td><span class="invoice-link">@invoice.InvoiceNumber</span></td>
+        <td>@invoice.EmployeeName</td>
+        <td><bdi data-dashboard-date="@invoice.IssuedAt.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)">@invoice.IssuedAt.ToString("dd MMM yyyy", displayCulture)</bdi><small><bdi>@invoice.IssuedAt.ToString("HH:mm", CultureInfo.InvariantCulture) UTC</bdi></small></td>
+        <td class="amount"><bdi>@invoice.TotalAmount.ToString("N2", displayCulture)</bdi></td>
+    </tr>
+}
+</tbody></table></div><div class="panel-footer">Invoice totals include VAT.</div>
+    </section>
+    <section class="panel"><div class="panel-heading"><div><h2>Top employees</h2><p>By completed invoice count this month.</p></div><span class="badge"><bdi data-dashboard-month="@Model.RankingMonth.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)">@Model.RankingMonth.ToString("MMMM yyyy", displayCulture)</bdi></span></div>
+      <ol class="ranking">
+@if (Model.TopEmployees.Count == 0)
+{
+    <li>No completed invoices this month.</li>
+}
+@for (var index = 0; index < Model.TopEmployees.Count; index++)
+{
+    var employee = Model.TopEmployees[index];
+    <li>
+        <span class="rank">@(index + 1)</span>
+        <span class="avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(employee.EmployeeName) ? "—" : StringInfo.GetNextTextElement(employee.EmployeeName.Trim()))</span>
+        <div class="person"><strong>@employee.EmployeeName</strong><small><bdi>@employee.Revenue.ToString("N2", displayCulture)</bdi></small></div>
+        <span class="count"><bdi>@employee.InvoiceCount.ToString("N0", displayCulture)</bdi><small>invoices</small></span>
+    </li>
+}
+</ol><div class="panel-footer"><span>Employee revenue excludes VAT.</span> <span>Month boundaries: UTC</span></div>
+    </section>
+  </div>
+
+</div>
+</div>

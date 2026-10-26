@@ -1,0 +1,70 @@
+﻿@inject Microsoft.AspNetCore.Mvc.Infrastructure.IActionDescriptorCollectionProvider ActionDescriptors
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var menu = new[]
+    {
+        new { Controller = "Home", English = "Dashboard" },
+        new { Controller = "Invoices", English = "Invoices" },
+        new { Controller = "Employees", English = "Employees" },
+        new { Controller = "Reports", English = "Reports" },
+        new { Controller = "Appointments", English = "Appointments" }
+    };
+    var actions = ActionDescriptors.ActionDescriptors.Items
+        .OfType<Microsoft.AspNetCore.Mvc.Controllers.ControllerActionDescriptor>()
+        .Where(action => action.ActionName == "Index"
+            && action.RouteValues.TryGetValue("area", out var area) && area == "Admin")
+        .Select(action => action.ControllerName)
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PicassoSystem</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-layout.css" asp-append-version="true" />
+</head>
+<body class="admin-shell">
+    <a class="admin-skip" href="#admin-main">Skip to content</a>
+    <header class="admin-header">
+        <a class="admin-brand" asp-area="Admin" asp-controller="Home" asp-action="Index">
+            <img src="~/Images/logo-header.png" alt="" width="34" height="34" />
+            <span>PICASSO <small>Salon management</small></span>
+        </a>
+        <div class="admin-header-actions">
+            <form asp-area="" asp-controller="Home" asp-action="Logout" method="post">
+                <button class="admin-header-button" type="submit">Sign out</button>
+            </form>
+            <button class="admin-header-button admin-menu-toggle" id="admin-menu-toggle" type="button" aria-controls="admin-sidebar" aria-expanded="false">
+                <span aria-hidden="true">☰</span> <span>Menu</span>
+            </button>
+        </div>
+    </header>
+    <button class="admin-menu-backdrop" id="admin-menu-backdrop" type="button" hidden tabindex="-1" aria-label="Close menu"></button>
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-nav-heading">Workspace</div>
+        <nav aria-label="Main navigation">
+            @foreach (var item in menu)
+            {
+                var available = actions.Contains(item.Controller);
+                var active = available && string.Equals(currentController, item.Controller, StringComparison.OrdinalIgnoreCase);
+                <a class="admin-nav-link @(active ? "is-active" : "")"
+                   href="@(available ? Url.Action("Index", item.Controller, new { area = "Admin" }) : null)"
+                   aria-current="@(active ? "page" : null)"
+                   aria-disabled="@(available ? null : "true")"
+                  >@item.English</a>
+            }
+        </nav>
+    </aside>
+    <main class="admin-main" id="admin-main" tabindex="-1">
+        @RenderBody()
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/admin-layout.js" asp-append-version="true"></script>
+</body>
+</html>

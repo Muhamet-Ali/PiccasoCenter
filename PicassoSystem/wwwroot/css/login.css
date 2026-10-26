@@ -1,0 +1,40 @@
+:root{--blue:#234cb5;--blue-hover:#193d98;--ink:#14203b;--muted:#69748a;--line:#e3e8f0;--background:#f7f9fc;--logo-blue:#187db9}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:var(--background);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .header{min-height:88px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(22px,6vw,96px)}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand img{width:49px;height:49px;object-fit:contain}
+    .brand-name{font-size:14px;font-weight:700;letter-spacing:2.2px}
+    main{flex:1;display:flex;justify-content:center;align-items:center;padding:48px 22px 56px}
+    .login{width:100%;max-width:400px}
+    .intro{text-align:center;margin-bottom:31px}
+    .hero-logo{width:82px;height:82px;object-fit:contain;margin-bottom:17px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;line-height:1.18;letter-spacing:-1.1px;margin:0 0 11px;font-weight:600}
+    .subtitle{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+    .form-card{background:white;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 8px 30px rgba(25,45,80,.035)}
+    .field{margin-bottom:21px}
+    label{display:block;font-size:13px;line-height:1.5;font-weight:600;margin-bottom:8px}
+    .input{width:100%;height:49px;padding:0 14px;border:1px solid #d8dfeb;border-radius:9px;background:white;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+    .input::placeholder{color:#a0a8b7;font-size:13px}
+    .input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,76,181,.10)}
+    .password{position:relative}
+    .password input{padding-inline-end:49px}
+    .reveal{position:absolute;inset-inline-end:4px;top:4px;width:41px;height:41px;display:grid;place-items:center;border:0;background:transparent;border-radius:6px;color:#758096}
+    .reveal:hover{background:var(--background);color:var(--ink)}
+    .reveal svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .submit{width:100%;height:49px;border:0;border-radius:9px;background:var(--blue);color:white;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:13px;transition:background .15s}
+    .submit:hover{background:var(--blue-hover)}
+    .submit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    button:focus-visible{outline:3px solid #8baff1;outline-offset:3px}
+    .notice{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:#8a93a5;margin:21px 0 0}
+    .notice svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .form-error{font-size:13px;color:#b42318;line-height:1.6;margin:0 0 18px}
+    [hidden]{display:none!important}
+    footer{margin:0 clamp(22px,6vw,96px);border-top:1px solid var(--line);padding:22px 0;text-align:center;font-size:12px;color:#8993a6}
+    @media(max-width:520px){.header{min-height:76px;padding:15px 20px;gap:12px}.brand{gap:9px}.brand img{width:38px;height:38px}.brand-name{font-size:11px;letter-spacing:1.3px}.language button{padding:7px 12px;min-height:34px;font-size:12px}main{padding:35px 20px 40px}.intro{margin-bottom:25px}.hero-logo{width:68px;height:68px;margin-bottom:15px}h1{font-size:34px}.form-card{padding:25px 22px}.notice{font-size:11px}footer{padding:18px 0}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.validation-summary-valid{display:none}
+.form-error ul{margin:0;padding-inline-start:18px}
+.input-validation-error{border-color:#b42318}
