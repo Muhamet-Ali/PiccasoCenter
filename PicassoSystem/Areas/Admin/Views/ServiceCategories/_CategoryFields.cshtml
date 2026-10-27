@@ -1,0 +1,12 @@
+@model Application.DTOs.ServiceCategories.ServiceCategoryEditDto
+
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="NameEn" class="form-label"></label>
+    <input asp-for="NameEn" class="form-control" maxlength="200" />
+    <span asp-validation-for="NameEn" class="text-danger"></span>
+</div>
+<div class="form-check mb-4">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+</div>

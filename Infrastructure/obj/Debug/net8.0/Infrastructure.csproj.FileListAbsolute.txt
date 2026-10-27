@@ -17,3 +17,4 @@ C:\Users\aliaa\source\repos\PicassoSystem\Infrastructure\obj\Debug\net8.0\Infras
 C:\Users\aliaa\source\repos\PicassoSystem\Infrastructure\obj\Debug\net8.0\ref\Infrastructure.dll
 C:\Users\aliaa\source\repos\PicassoSystem\Infrastructure\bin\Debug\net8.0\Infrastructure.runtimeconfig.json
 C:\Users\aliaa\source\repos\PicassoSystem\Infrastructure\obj\Debug\net8.0\Infrastructure.genruntimeconfig.cache
+C:\Users\aliaa\source\repos\PicassoSystem\Infrastructure\obj\Debug\net8.0\Infrastructure.sourcelink.json

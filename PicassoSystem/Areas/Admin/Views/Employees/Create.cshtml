@@ -1,0 +1,23 @@
+@model Application.DTOs.Employees.EmployeeEditDto
+@{
+    ViewData["Title"] = "Create barber";
+}
+
+<h1 class="mb-4">Create barber</h1>
+<div class="card p-4">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <partial name="_EmployeeFields" model="Model" />
+        <div class="mb-4">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" required />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Create barber</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

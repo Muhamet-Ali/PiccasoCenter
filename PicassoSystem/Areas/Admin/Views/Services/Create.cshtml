@@ -1,0 +1,16 @@
+@model PicassoSystem.Models.ServiceFormViewModel
+@{
+    ViewData["Title"] = "Create service";
+}
+
+<h1 class="mb-4">Create service</h1>
+<div class="card p-4">
+    <form asp-action="Create" method="post">
+        <partial name="_ServiceFields" model="Model" />
+        <button type="submit" class="btn btn-primary" disabled="@(Model.Categories.Count == 0)">Create service</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

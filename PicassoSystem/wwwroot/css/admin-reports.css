@@ -1,0 +1,26 @@
+.report-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.report-filters > div { min-width: 9rem; }
+.report-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.report-summary strong { display: block; font-size: 1.6rem; overflow-wrap: anywhere; }
+.report-summary span { color: #596579; }
+.report-tax-total { min-width: 15rem; border-color: var(--green); }
+.report-tax-total strong { font-size: 1.8rem; color: var(--green); overflow-wrap: anywhere; }
+.report-chart-scroll { overflow-x: auto; padding: .5rem .25rem; }
+.report-chart { display: flex; gap: .5rem; min-width: 100%; width: max-content; }
+.report-chart-column { flex: 1 0 2.25rem; text-align: center; }
+.report-chart-track { height: 220px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #94a3b8; }
+.report-chart-bar { width: 75%; background: var(--green, #3e5545); border-radius: 4px 4px 0 0; min-height: 2px; }
+.report-chart-bar:focus { outline: 3px solid #d99f37; outline-offset: 2px; }
+.report-chart-label { display: block; margin-top: .5rem; font-size: .75rem; }
+.report-horizontal-chart { display: grid; gap: .9rem; }
+.report-horizontal-row { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(5rem, 3fr) minmax(5rem, 1fr); align-items: center; gap: 1rem; }
+.report-horizontal-row > span { overflow-wrap: anywhere; }
+.report-horizontal-row > strong { text-align: right; overflow-wrap: anywhere; }
+.report-horizontal-track { height: 1.2rem; background: var(--sand, #ebe5d8); border-radius: 4px; overflow: hidden; }
+.report-horizontal-bar { height: 100%; background: var(--green, #3e5545); }
+.admin-main .btn-primary { background-color: var(--green); border-color: var(--green); color: white; }
+.admin-main .btn-outline-primary { border-color: var(--green); color: var(--green); }
+.admin-main .btn-outline-primary:hover { background-color: var(--green); color: white; }
+@media (max-width: 700px) { .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .report-horizontal-row { grid-template-columns: minmax(6rem, 1fr) minmax(4rem, 1.5fr) minmax(4rem, 1fr); gap: .5rem; } }
+@media (prefers-reduced-motion: no-preference) { .report-chart-bar { transition: height .2s ease; } }

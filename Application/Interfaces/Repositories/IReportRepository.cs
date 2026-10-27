@@ -1,0 +1,15 @@
+using Application.DTOs.Reports;
+
+namespace Application.Interfaces.Repositories
+{
+    public interface IReportRepository
+    {
+        Task<decimal> GetTotalTaxAsync(DateTime endsAtUtc, CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<EmployeePerformanceDto>> GetEmployeeRevenueAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<EmployeePerformanceDto>> GetEmployeeQuantitiesAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<ServiceAnalysisDto>> GetTopServicesAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<BusyHourDto>> GetBusyHoursAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<ReportBucketDto>> GetRevenueAsync(ReportType type, DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<ReportBucketDto>> GetPaymentsAsync(ReportType type, DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default);
+    }
+}

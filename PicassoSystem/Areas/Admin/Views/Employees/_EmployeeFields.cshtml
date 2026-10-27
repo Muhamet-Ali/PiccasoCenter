@@ -1,0 +1,12 @@
+@model Application.DTOs.Employees.EmployeeEditDto
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" maxlength="200" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="UserName" class="form-label"></label>
+    <input asp-for="UserName" class="form-control" maxlength="256" autocomplete="off" autocapitalize="none" spellcheck="false" />
+    <span asp-validation-for="UserName" class="text-danger"></span>
+</div>

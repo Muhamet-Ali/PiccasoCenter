@@ -1,0 +1,110 @@
+@model Application.DTOs.Reports.ReportDto
+@{
+    var culture = CultureInfo.GetCultureInfo("en");
+    string Number(decimal value) => value.ToString("N2", culture);
+    var maxRevenue = Model.Employees.Select(item => item.NetRevenue).DefaultIfEmpty(0m).Max();
+    var maxTransactions = Model.BusyHours.Select(item => item.TransactionCount).DefaultIfEmpty(0).Max();
+    string Width(decimal value, decimal maximum) => (maximum > 0 ? value / maximum * 100 : 0).ToString("0.####", CultureInfo.InvariantCulture) + "%";
+}
+
+<section class="card p-3 mt-4" aria-labelledby="employees-title">
+    <h2 id="employees-title" class="h4">Employee performance</h2>
+    <p class="text-muted">Ranked by revenue excluding VAT for transactions completed in the selected period. Service count is the sum of Quantity. Average invoice includes VAT and uses invoiced transactions only.</p>
+    @if (Model.Employees.Count == 0)
+    {
+        <p class="text-muted mb-0">No completed transactions in this period. Employee comparison is not available yet.</p>
+    }
+    else
+    {
+        <div class="report-horizontal-chart mb-4" aria-label="Employee revenue excluding VAT">
+            @foreach (var employee in Model.Employees)
+            {
+                <div class="report-horizontal-row">
+                    <span>@employee.EmployeeName</span>
+                    <div class="report-horizontal-track" role="img" aria-label="@employee.EmployeeName: revenue excluding VAT @Number(employee.NetRevenue)">
+                        <div class="report-horizontal-bar" style="width: @Width(employee.NetRevenue, maxRevenue)"></div>
+                    </div>
+                    <strong>@Number(employee.NetRevenue)</strong>
+                </div>
+            }
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th scope="col">Employee</th><th scope="col">Revenue excl. VAT</th><th scope="col">Invoices</th><th scope="col">Service quantity</th><th scope="col">Average invoice incl. VAT</th></tr></thead>
+                <tbody>
+                    @foreach (var employee in Model.Employees)
+                    {
+                        <tr><th scope="row">@employee.EmployeeName</th><td>@Number(employee.NetRevenue)</td><td>@employee.InvoiceCount</td><td>@employee.TotalQuantity</td><td>@Number(employee.AverageInvoiceAmount)</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<section class="card p-3 mt-4" aria-labelledby="most-services-title">
+    <h2 id="most-services-title" class="h5">Most services performed</h2>
+    @if (Model.MostServicesEmployees.Count == 0)
+    {
+        <p class="text-muted mb-0">No service quantities recorded for completed transactions in this period.</p>
+    }
+    else
+    {
+        @foreach (var employee in Model.MostServicesEmployees)
+        {
+            <p class="mb-1"><strong>@employee.EmployeeName</strong> — @employee.TotalQuantity.ToString("N0", culture) services</p>
+        }
+        @if (Model.MostServicesEmployees.Count > 1)
+        {
+            <p class="text-muted mb-0">These employees share the highest service quantity.</p>
+        }
+    }
+</section>
+
+<section class="card p-3 mt-4" aria-labelledby="top-services-title">
+    <h2 id="top-services-title" class="h4">Top 5 services</h2>
+    <p class="text-muted">Ranked by quantity. Revenue uses the stored line Amount, excluding VAT.</p>
+    @if (Model.TopServices.Count == 0)
+    {
+        <p class="text-muted mb-0">No services recorded for completed transactions in this period.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th scope="col">Service</th><th scope="col">Quantity</th><th scope="col">Revenue excl. VAT</th></tr></thead>
+                <tbody>
+                    @foreach (var service in Model.TopServices)
+                    {
+                        <tr><th scope="row">@service.ServiceName</th><td>@service.Quantity.ToString("N0", culture)</td><td>@Number(service.NetRevenue)</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<section class="card p-3 mt-4" aria-labelledby="busy-hours-title">
+    <h2 id="busy-hours-title" class="h4">Busy hours</h2>
+    <p class="text-muted">Transactions started in the selected period and completed before the report cutoff, grouped by start hour in Abu Dhabi (UTC+4). Only hours with activity are shown.</p>
+    @if (Model.BusyHours.Count == 0)
+    {
+        <p class="text-muted mb-0">No completed transactions started in this period.</p>
+    }
+    else
+    {
+        <div class="report-horizontal-chart" aria-label="Transactions by start hour">
+            @foreach (var hour in Model.BusyHours)
+            {
+                var label = $"{hour.Hour:00}:00–{(hour.Hour + 1) % 24:00}:00";
+                <div class="report-horizontal-row">
+                    <span>@label</span>
+                    <div class="report-horizontal-track" role="img" aria-label="@label: @hour.TransactionCount transactions">
+                        <div class="report-horizontal-bar" style="width: @Width(hour.TransactionCount, maxTransactions)"></div>
+                    </div>
+                    <strong>@hour.TransactionCount.ToString("N0", culture)</strong>
+                </div>
+            }
+        </div>
+    }
+</section>

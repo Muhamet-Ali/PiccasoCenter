@@ -1,0 +1,161 @@
+@model PicassoSystem.Models.ReportPageViewModel
+@using Application.DTOs.Reports
+@{
+    var culture = CultureInfo.GetCultureInfo("en");
+    var today = DateTime.UtcNow.AddHours(4);
+    var type = Model.Request.Type;
+    ViewData["Title"] = $"{type} Report";
+    string Number(decimal value) => value.ToString("N2", culture);
+    string Label(int bucket) => type == ReportType.Daily ? $"{bucket:00}:00"
+        : type == ReportType.Monthly ? bucket.ToString(culture)
+        : culture.DateTimeFormat.GetAbbreviatedMonthName(bucket);
+}
+<link rel="stylesheet" href="~/css/admin-reports.css" asp-append-version="true" />
+
+<div class="mb-4">
+    <a asp-action="Index">All reports</a>
+    <h1 class="mt-2">@type Report</h1>
+    <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Report type">
+        <a asp-action="Report" asp-route-type="Daily" class="btn btn-sm btn-outline-primary">Daily Report</a>
+        <a asp-action="Report" asp-route-type="Monthly" class="btn btn-sm btn-outline-primary">Monthly Report</a>
+        <a asp-action="Report" asp-route-type="Yearly" class="btn btn-sm btn-outline-primary">Yearly Report</a>
+    </nav>
+    <form asp-action="Report" method="get" class="report-filters">
+        <input type="hidden" name="type" value="@type" />
+        @if (type == ReportType.Daily)
+        {
+            <div>
+                <label for="report-date" class="form-label">Date</label>
+                <input id="report-date" name="date" type="date" class="form-control" required
+                       value="@Model.Request.Date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                       min="1900-01-01" max="@today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+            </div>
+        }
+        else
+        {
+            @if (type == ReportType.Monthly)
+            {
+                <div>
+                    <label for="report-month" class="form-label">Month</label>
+                    <select id="report-month" name="month" class="form-select" required>
+                        @for (var month = 1; month <= 12; month++)
+                        {
+                            <option value="@month" selected="@(Model.Request.Month == month)">@culture.DateTimeFormat.GetMonthName(month)</option>
+                        }
+                    </select>
+                </div>
+            }
+            <div>
+                <label for="report-year" class="form-label">Year</label>
+                <input id="report-year" name="year" type="number" class="form-control" required
+                       value="@Model.Request.Year" min="1900" max="@today.Year" />
+            </div>
+        }
+        <button type="submit" class="btn btn-primary">Show report</button>
+    </form>
+</div>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+
+@if (Model.Report is { } report)
+{
+    var totals = report.Totals;
+    var max = report.Buckets.Select(item => item.NetRevenue).DefaultIfEmpty(0m).Max();
+    var lastIntervalIsPartial = type == ReportType.Daily
+        ? report.EndsAtLocal.TimeOfDay.Ticks % TimeSpan.TicksPerHour != 0
+        : type == ReportType.Monthly
+            ? report.EndsAtLocal.TimeOfDay != TimeSpan.Zero
+            : report.EndsAtLocal.Day != 1 || report.EndsAtLocal.TimeOfDay != TimeSpan.Zero;
+    <div class="alert alert-light border">
+        <strong>@(report.IsPartial ? "Period to date" : "Complete period")</strong>
+        <div>From @report.StartsAtLocal.ToString("dd MMM yyyy HH:mm:ss", culture)
+            up to @report.EndsAtLocal.ToString("dd MMM yyyy HH:mm:ss", culture) (end exclusive).</div>
+        <div>Abu Dhabi time (UTC+4). @(report.IsPartial ? "Future hours, days and months are not included." : "")</div>
+    </div>
+    <div class="report-summary mb-4">
+        <article class="card p-3"><span>Total VAT collected</span><strong>@Number(totals.Tax)</strong></article>
+        <article class="card p-3"><span>Revenue excl. VAT</span><strong>@Number(totals.NetRevenue)</strong></article>
+        <article class="card p-3"><span>Total incl. VAT</span><strong>@Number(totals.GrossRevenue)</strong></article>
+        <article class="card p-3"><span>Invoices</span><strong>@totals.InvoiceCount.ToString("N0", culture)</strong></article>
+        <article class="card p-3"><span>Cash collected</span><strong>@Number(totals.Cash)</strong></article>
+        <article class="card p-3"><span>Card collected</span><strong>@Number(totals.Card)</strong></article>
+    </div>
+    <p class="text-muted">Revenue and VAT use completion time. Invoice count includes invoices linked to those completed transactions.
+        Cash and card use payment time, for transactions completed before the report cutoff. Collections include VAT and may differ from revenue.</p>
+    <section class="card p-3 mb-4" aria-labelledby="chart-title">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <h2 id="chart-title" class="h5 mb-0">@(type == ReportType.Daily ? "Hourly" : type == ReportType.Monthly ? "Daily" : "Monthly") breakdown</h2>
+            <div>
+                <label for="report-metric" class="form-label">Chart metric</label>
+                <select id="report-metric" class="form-select">
+                    <option value="net">Revenue excl. VAT</option>
+                    <option value="tax">VAT</option>
+                    <option value="gross">Total incl. VAT</option>
+                    <option value="invoices">Invoice count</option>
+                    <option value="cash">Cash collected</option>
+                    <option value="card">Card collected</option>
+                </select>
+            </div>
+        </div>
+        <p id="report-chart-description" class="text-muted">Revenue excl. VAT. Exact values are available in the table below. Hover or focus a bar for its value.</p>
+        <div class="report-chart-scroll" tabindex="0" aria-label="Scrollable report chart">
+            <div class="report-chart" id="report-chart" aria-describedby="report-chart-description">
+                @foreach (var bucket in report.Buckets)
+                {
+                    var label = Label(bucket.Bucket);
+                    var height = max > 0 ? bucket.NetRevenue / max * 100 : 0;
+                    <div class="report-chart-column" data-label="@label"
+                         data-net="@bucket.NetRevenue.ToString(CultureInfo.InvariantCulture)"
+                         data-tax="@bucket.Tax.ToString(CultureInfo.InvariantCulture)"
+                         data-gross="@bucket.GrossRevenue.ToString(CultureInfo.InvariantCulture)"
+                         data-invoices="@bucket.InvoiceCount"
+                         data-cash="@bucket.Cash.ToString(CultureInfo.InvariantCulture)"
+                         data-card="@bucket.Card.ToString(CultureInfo.InvariantCulture)">
+                        <div class="report-chart-track">
+                            <div class="report-chart-bar" tabindex="0" role="img"
+                                 aria-label="@label: @Number(bucket.NetRevenue)"
+                                 title="@label: @Number(bucket.NetRevenue)"
+                                 style="height: @(height.ToString("0.####", CultureInfo.InvariantCulture))%"></div>
+                        </div>
+                        <span class="report-chart-label">@label</span>
+                    </div>
+                }
+            </div>
+        </div>
+        @if (report.Buckets.Count == 0)
+        {
+            <p class="text-muted">No elapsed time in this period yet.</p>
+        }
+        @if (report.IsPartial && lastIntervalIsPartial && report.Buckets.Count > 0)
+        {
+            <p class="small text-muted mb-0 mt-2">The last interval is partial, ending at the report cutoff above.</p>
+        }
+    </section>
+    <section class="card" aria-label="Report breakdown">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <caption class="px-3">All figures use stored transaction totals. All times are Abu Dhabi time (UTC+4).</caption>
+                <thead><tr>
+                    <th scope="col">@(type == ReportType.Daily ? "Hour" : type == ReportType.Monthly ? "Day" : "Month")</th>
+                    <th scope="col">Revenue excl. VAT</th><th scope="col">VAT</th><th scope="col">Total incl. VAT</th>
+                    <th scope="col">Invoices</th><th scope="col">Cash</th><th scope="col">Card</th>
+                </tr></thead>
+                <tbody>
+                    @foreach (var bucket in report.Buckets)
+                    {
+                        <tr><th scope="row">@Label(bucket.Bucket)</th>
+                            <td>@Number(bucket.NetRevenue)</td><td>@Number(bucket.Tax)</td><td>@Number(bucket.GrossRevenue)</td>
+                            <td>@bucket.InvoiceCount</td><td>@Number(bucket.Cash)</td><td>@Number(bucket.Card)</td></tr>
+                    }
+                </tbody>
+                <tfoot><tr><th scope="row">Total</th>
+                    <td>@Number(totals.NetRevenue)</td><td>@Number(totals.Tax)</td><td>@Number(totals.GrossRevenue)</td>
+                    <td>@totals.InvoiceCount</td><td>@Number(totals.Cash)</td><td>@Number(totals.Card)</td></tr></tfoot>
+            </table>
+        </div>
+    </section>
+    <partial name="_Analysis" model="report" />
+}
+
+@section Scripts {
+    <script src="~/js/admin-reports.js" asp-append-version="true"></script>
+}
