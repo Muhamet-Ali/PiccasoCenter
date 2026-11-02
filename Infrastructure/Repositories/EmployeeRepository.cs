@@ -39,6 +39,12 @@ namespace Infrastructure.Repositories
             await _context.Employees.AddAsync(employee, cancellationToken);
         }
 
+        public async Task<bool> HasHistoryAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return await _context.ServiceSessions.AsNoTracking().AnyAsync(session => session.EmployeeId == id
+                && (session.Status != Domain.Enums.ServiceSessionStatus.Open || session.Invoice != null), cancellationToken);
+        }
+
         public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             await _context.SaveChangesAsync(cancellationToken);

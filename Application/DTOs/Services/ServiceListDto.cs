@@ -4,7 +4,9 @@ namespace Application.DTOs.Services
     {
         public Guid Id { get; set; }
         public string NameEn { get; set; } = string.Empty;
+        public string NameAr { get; set; } = string.Empty;
         public string CategoryName { get; set; } = string.Empty;
+        public string CategoryNameAr { get; set; } = string.Empty;
         public decimal Price { get; set; }
         public bool IsActive { get; set; }
     }

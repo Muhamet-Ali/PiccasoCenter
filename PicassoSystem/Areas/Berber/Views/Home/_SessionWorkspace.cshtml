@@ -1,0 +1,113 @@
+@model Application.DTOs.ServiceSessions.BarberDashboardDto
+@using System.Text.Json
+@{
+    var session = Model.Session;
+}
+@if (session != null)
+{
+    <div class="ms-app" id="mobile-session"
+         data-catalog-url="@Url.Action("Catalog")"
+         data-change-url="@Url.Action("ChangeQuantity")"
+         data-state-url="@Url.Action("State")" data-cancel-url="@Url.Action("Cancel")">
+        <script type="application/json" id="session-state">@Html.Raw(JsonSerializer.Serialize(session, new JsonSerializerOptions(JsonSerializerDefaults.Web)))</script>
+        <div class="ms-main" id="session-background">
+            <div class="ms-intro" id="new-transaction">
+                <h1>@T["Open bill"]</h1>
+                <p>@T["Customer"]: <strong>@(session.CustomerName ?? T["Walk-in customer"].Value)</strong></p>
+                <button type="button" class="btn btn-outline-danger" data-cancel-session>@T["Cancel and delete session"]</button>
+            </div>
+            <div class="ms-filters">
+                <div class="ms-search-wrap" id="session-search-wrap">
+                    <div class="ms-search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg>
+                        <label class="visually-hidden" for="session-search">@T["Search services or categories"]</label>
+                        <input id="session-search" type="search" placeholder="@T["Search services or categories..."]" maxlength="100" autocomplete="off" aria-controls="session-search-results" aria-expanded="false" />
+                        <button class="ms-icon" id="session-search-clear" type="button" aria-label="@T["Clear search"]" hidden>&#215;</button>
+                    </div>
+                    <div class="ms-search-results" id="session-search-results" role="region" aria-label="@T["Search results"]" hidden>
+                        <p class="ms-search-status" id="session-search-status" role="status"></p>
+                        <div class="ms-services" id="session-search-list"></div>
+                        <button class="ms-load" id="search-load-more" type="button" hidden>@T["Load more results"]</button>
+                    </div>
+                </div>
+                <nav class="ms-categories" id="session-categories" aria-label="@T["Service categories"]">
+                    <button class="ms-chip" type="button" data-category="" aria-pressed="true">@T["All"]</button>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <button class="ms-chip" type="button" data-category="@category.Id" aria-pressed="false">@category.Name</button>
+                    }
+                </nav>
+            </div>
+            <section class="ms-catalog" aria-labelledby="catalog-title">
+                <div class="ms-catalog-heading"><h2 id="catalog-title">@T["Services"]</h2><span id="catalog-status" role="status"></span></div>
+                <p class="ms-payment-note">@T["Price incl. VAT"]</p>
+                <div class="ms-services" id="session-service-list">
+                    @foreach (var service in Model.Services)
+                    {
+                        var selected = session.Items.SingleOrDefault(item => item.Id == service.Id)?.Quantity ?? 0;
+                        <article class="ms-service" data-service-id="@service.Id">
+                            <div class="ms-service-info">
+                                <h3>@service.Name</h3>
+                                <p>@service.CategoryName <span class="ms-price">@service.Amount.ToString("N2")</span></p>
+                                <span class="ms-selected" data-selected="@service.Id">@(selected > 0 ? T["Added ×{0}", selected].Value : "")</span>
+                            </div>
+                            <button type="button" class="ms-add" data-add="@service.Id" aria-label="@T["Add {0}", service.Name]" disabled="@(selected >= 999)">+</button>
+                        </article>
+                    }
+                </div>
+                <p class="ms-empty" id="catalog-empty" hidden="@(Model.Services.Count > 0)">@T["No services found."]</p>
+                <button type="button" class="ms-load" id="catalog-load-more" hidden="@(!Model.HasMoreServices)">@T["Load more services"]</button>
+            </section>
+        </div>
+        <footer class="ms-bar" id="session-bottom-bar">
+            <div><small id="session-item-count">@T["{0} services", session.Items.Sum(item => item.Quantity)]</small><strong id="session-total">@session.TotalAmount.ToString("N2")</strong></div>
+            <button type="button" class="ms-primary" id="view-bill" aria-haspopup="dialog" aria-controls="bill-sheet">@T["View bill"] <span aria-hidden="true">&#8963;</span></button>
+        </footer>
+        <p class="ms-toast" id="session-notice" role="status" aria-live="polite" hidden></p>
+        <div class="ms-overlay" id="bill-overlay" hidden></div>
+        <section class="ms-sheet" id="bill-sheet" role="dialog" aria-modal="true" aria-labelledby="bill-sheet-title" tabindex="-1" hidden>
+            <div class="ms-handle" aria-hidden="true"></div>
+            <header class="ms-sheet-header"><h2 id="bill-sheet-title">@T["Current bill"]</h2><button type="button" class="ms-icon" id="close-bill" aria-label="@T["Close bill"]">&#215;</button></header>
+            <div class="ms-sheet-body">
+                <p class="ms-error" id="bill-error" role="alert" hidden="@(session.VatWarning == null)">@session.VatWarning</p>
+                <div id="bill-edit">
+                    <p class="ms-payment-note">@T["Price incl. VAT"]</p>
+                    <div class="ms-bill-items" id="bill-items"></div>
+                    <p class="ms-empty" id="bill-empty" hidden>@T["Your bill is empty. Close this panel to add a service."]</p>
+                </div>
+                <dl class="ms-totals">
+                    <div><dt>@T["Amount after allocation"]</dt><dd id="bill-after-allocation">@session.AmountAfterAllocation.ToString("N2")</dd></div>
+                    <div><dt>@T["Allocated amount"] (<bdi dir="ltr">5%</bdi>)</dt><dd id="bill-allocation">@session.AllocatedAmount.ToString("N2")</dd></div>
+                    <div class="ms-grand"><dt>@T["Total"]</dt><dd id="bill-total">@session.TotalAmount.ToString("N2")</dd></div>
+                </dl>
+                <form asp-action="Complete" method="post" id="session-payment" hidden>
+                    <input type="hidden" name="sessionId" value="@session.Id" />
+                    <fieldset class="ms-payment-options">
+                        <legend>@T["Payment method"]</legend>
+                        <label><input type="radio" name="paymentMethod" value="Cash" required /> @T["Cash"]</label>
+                        <label><input type="radio" name="paymentMethod" value="Card" required /> @T["Card"]</label>
+                    </fieldset>
+                    <p class="ms-payment-note">@T["The full total will be recorded using your selected payment method."]</p>
+                </form>
+            </div>
+            <footer class="ms-sheet-footer">
+                <button type="button" class="ms-primary" id="proceed-payment">@T["Proceed to payment"]</button>
+                <button type="submit" form="session-payment" class="ms-primary" id="complete-payment" hidden>@T["Complete & invoice"]</button>
+                <button type="button" class="btn btn-outline-danger" data-cancel-session>@T["Cancel and delete session"]</button>
+            </footer>
+        </section>
+        <dialog id="cancel-session-dialog" class="ms-cancel-dialog" aria-labelledby="cancel-session-title" aria-describedby="cancel-session-warning">
+            <form asp-action="Cancel" method="post" id="cancel-session-form">
+                <input type="hidden" name="sessionId" value="@session.Id" />
+                <input type="hidden" name="confirmed" value="true" />
+                <h2 id="cancel-session-title">@T["Cancel this session?"]</h2>
+                <p id="cancel-session-warning">@T["All services, quantities, payments and this session will be permanently deleted. This cannot be undone. It will not appear in reports."]</p>
+                <p class="ms-error" id="cancel-session-error" role="alert" hidden></p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline-secondary" id="keep-session" autofocus>@T["Keep session"]</button>
+                    <button type="submit" class="btn btn-danger" id="confirm-cancel-session">@T["Yes, delete everything"]</button>
+                </div>
+            </form>
+        </dialog>
+    </div>
+}

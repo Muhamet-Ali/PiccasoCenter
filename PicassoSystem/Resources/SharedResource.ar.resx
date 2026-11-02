@@ -1,0 +1,1204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="(next day)" xml:space="preserve">
+    <value>(اليوم التالي)</value>
+  </data>
+  <data name="A value is required." xml:space="preserve">
+    <value>يجب إدخال قيمة.</value>
+  </data>
+  <data name="Abu Dhabi (UTC+4)" xml:space="preserve">
+    <value>أبوظبي (UTC+4)</value>
+  </data>
+  <data name="Abu Dhabi time (UTC+4)." xml:space="preserve">
+    <value>بتوقيت أبوظبي (UTC+4).</value>
+  </data>
+  <data name="Abu Dhabi · UTC+4" xml:space="preserve">
+    <value>أبوظبي · UTC+4</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="All barbers" xml:space="preserve">
+    <value>جميع الحلاقين</value>
+  </data>
+  <data name="All barbers, including inactive employees." xml:space="preserve">
+    <value>جميع الحلاقين، بما في ذلك الموظفون غير النشطين.</value>
+  </data>
+  <data name="All completed transactions to date" xml:space="preserve">
+    <value>جميع المعاملات المكتملة حتى الآن</value>
+  </data>
+  <data name="All figures use stored transaction totals. All times are Abu Dhabi time (UTC+4)." xml:space="preserve">
+    <value>تستند جميع الأرقام إلى إجماليات المعاملات المحفوظة. جميع الأوقات بتوقيت أبوظبي (UTC+4).</value>
+  </data>
+  <data name="All reports" xml:space="preserve">
+    <value>جميع التقارير</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك.</value>
+  </data>
+  <data name="Appointment created." xml:space="preserve">
+    <value>تم إنشاء الموعد.</value>
+  </data>
+  <data name="Appointment deleted." xml:space="preserve">
+    <value>تم حذف الموعد.</value>
+  </data>
+  <data name="Appointment updated." xml:space="preserve">
+    <value>تم تعديل الموعد.</value>
+  </data>
+  <data name="Appointments" xml:space="preserve">
+    <value>المواعيد</value>
+  </data>
+  <data name="Appointments must last at least one hour." xml:space="preserve">
+    <value>يجب ألا تقل مدة الموعد عن ساعة واحدة.</value>
+  </data>
+  <data name="Arabic name" xml:space="preserve">
+    <value>الاسم بالعربية</value>
+  </data>
+  <data name="Are you sure you want to deactivate" xml:space="preserve">
+    <value>هل أنت متأكد من تعطيل</value>
+  </data>
+  <data name="Are you sure you want to deactivate this barber?" xml:space="preserve">
+    <value>هل أنت متأكد من تعطيل هذا الحلاق؟</value>
+  </data>
+  <data name="Are you sure you want to deactivate {0}?" xml:space="preserve">
+    <value>هل أنت متأكد من تعطيل {0}؟</value>
+  </data>
+  <data name="Average invoice incl. VAT" xml:space="preserve">
+    <value>متوسط الفاتورة شامل الضريبة</value>
+  </data>
+  <data name="Barber" xml:space="preserve">
+    <value>الحلاق</value>
+  </data>
+  <data name="Barber created successfully." xml:space="preserve">
+    <value>تمت إضافة الحلاق.</value>
+  </data>
+  <data name="Barber deactivated successfully. Invoice history has been preserved." xml:space="preserve">
+    <value>تم تعطيل الحلاق مع الاحتفاظ بسجل الفواتير.</value>
+  </data>
+  <data name="Barber management" xml:space="preserve">
+    <value>إدارة الحلاقين</value>
+  </data>
+  <data name="Barber not found." xml:space="preserve">
+    <value>الحلاق غير موجود.</value>
+  </data>
+  <data name="Barber panel" xml:space="preserve">
+    <value>لوحة الحلاق</value>
+  </data>
+  <data name="Barber updated successfully." xml:space="preserve">
+    <value>تم تعديل بيانات الحلاق.</value>
+  </data>
+  <data name="Barbers" xml:space="preserve">
+    <value>الحلاقون</value>
+  </data>
+  <data name="Booked · Click to manage" xml:space="preserve">
+    <value>محجوز · اضغط للإدارة</value>
+  </data>
+  <data name="Busy hours" xml:space="preserve">
+    <value>ساعات الذروة</value>
+  </data>
+  <data name="By completed invoice count this month." xml:space="preserve">
+    <value>حسب عدد الفواتير المكتملة لهذا الشهر.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>بطاقة</value>
+  </data>
+  <data name="Card collected" xml:space="preserve">
+    <value>المبالغ المحصلة بالبطاقة</value>
+  </data>
+  <data name="Cash" xml:space="preserve">
+    <value>نقدًا</value>
+  </data>
+  <data name="Cash collected" xml:space="preserve">
+    <value>المبالغ النقدية المحصلة</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="Change language" xml:space="preserve">
+    <value>تغيير اللغة</value>
+  </data>
+  <data name="Chart metric" xml:space="preserve">
+    <value>مؤشر الرسم البياني</value>
+  </data>
+  <data name="Choose at least one free hour." xml:space="preserve">
+    <value>اختر ساعة متاحة واحدة على الأقل.</value>
+  </data>
+  <data name="Close appointment" xml:space="preserve">
+    <value>إغلاق الموعد</value>
+  </data>
+  <data name="Close menu" xml:space="preserve">
+    <value>إغلاق القائمة</value>
+  </data>
+  <data name="Complete period" xml:space="preserve">
+    <value>الفترة كاملة</value>
+  </data>
+  <data name="ConcurrencyFailure" xml:space="preserve">
+    <value>تم تغيير السجل بواسطة مستخدم آخر. حدّث الصفحة وحاول مجددًا.</value>
+  </data>
+  <data name="Create a category first." xml:space="preserve">
+    <value>أضف فئة أولًا.</value>
+  </data>
+  <data name="Create appointment" xml:space="preserve">
+    <value>إنشاء موعد</value>
+  </data>
+  <data name="Create barber" xml:space="preserve">
+    <value>إضافة حلاق</value>
+  </data>
+  <data name="Create category" xml:space="preserve">
+    <value>إضافة فئة</value>
+  </data>
+  <data name="Create service" xml:space="preserve">
+    <value>إضافة خدمة</value>
+  </data>
+  <data name="Create service category" xml:space="preserve">
+    <value>إضافة فئة خدمات</value>
+  </data>
+  <data name="Custom duration" xml:space="preserve">
+    <value>مدة مخصصة</value>
+  </data>
+  <data name="Daily Report" xml:space="preserve">
+    <value>التقرير اليومي</value>
+  </data>
+  <data name="Daily breakdown" xml:space="preserve">
+    <value>التفصيل حسب اليوم</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="DefaultError" xml:space="preserve">
+    <value>حدث خطأ غير متوقع. حاول مجددًا.</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Delete appointment" xml:space="preserve">
+    <value>حذف الموعد</value>
+  </data>
+  <data name="Delete appointment?" xml:space="preserve">
+    <value>حذف الموعد؟</value>
+  </data>
+  <data name="Delete barber" xml:space="preserve">
+    <value>تعطيل الحلاق</value>
+  </data>
+  <data name="Delete category" xml:space="preserve">
+    <value>تعطيل الفئة</value>
+  </data>
+  <data name="Delete service" xml:space="preserve">
+    <value>تعطيل الخدمة</value>
+  </data>
+  <data name="Delete service category" xml:space="preserve">
+    <value>تعطيل فئة الخدمات</value>
+  </data>
+  <data name="Development Mode" xml:space="preserve">
+    <value>وضع التطوير</value>
+  </data>
+  <data name="Development diagnostics are available only in the local development environment." xml:space="preserve">
+    <value>تفاصيل التشخيص متاحة فقط في بيئة التطوير المحلية.</value>
+  </data>
+  <data name="Drag to select · On touch screens, tap the first and last slot" xml:space="preserve">
+    <value>اسحب لتحديد المدة · على شاشة اللمس اضغط على أول فترة وآخر فترة</value>
+  </data>
+  <data name="DuplicateEmail" xml:space="preserve">
+    <value>البريد الإلكتروني مستخدم بالفعل.</value>
+  </data>
+  <data name="DuplicateRoleName" xml:space="preserve">
+    <value>اسم الدور مستخدم بالفعل.</value>
+  </data>
+  <data name="DuplicateUserName" xml:space="preserve">
+    <value>اسم المستخدم مستخدم بالفعل.</value>
+  </data>
+  <data name="Edit / Delete" xml:space="preserve">
+    <value>تعديل / حذف</value>
+  </data>
+  <data name="Edit appointment" xml:space="preserve">
+    <value>تعديل الموعد</value>
+  </data>
+  <data name="Email or username" xml:space="preserve">
+    <value>البريد الإلكتروني أو اسم المستخدم</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>الموظف</value>
+  </data>
+  <data name="Employee performance" xml:space="preserve">
+    <value>أداء الموظفين</value>
+  </data>
+  <data name="Employee revenue excludes VAT." xml:space="preserve">
+    <value>إيرادات الموظف لا تشمل الضريبة.</value>
+  </data>
+  <data name="Employee revenue excluding VAT" xml:space="preserve">
+    <value>إيرادات الموظف دون الضريبة</value>
+  </data>
+  <data name="Employees" xml:space="preserve">
+    <value>الموظفون</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>النهاية</value>
+  </data>
+  <data name="End time is required." xml:space="preserve">
+    <value>وقت النهاية مطلوب.</value>
+  </data>
+  <data name="Ends the next day" xml:space="preserve">
+    <value>ينتهي في اليوم التالي</value>
+  </data>
+  <data name="English name" xml:space="preserve">
+    <value>الاسم بالإنجليزية</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>أدخل بريدك الإلكتروني أو اسم المستخدم</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>أدخل كلمة المرور</value>
+  </data>
+  <data name="Enter your password (up to 1024 characters)." xml:space="preserve">
+    <value>أدخل كلمة المرور (حتى ١٠٢٤ حرفًا).</value>
+  </data>
+  <data name="Enter your username or email (up to 256 characters)." xml:space="preserve">
+    <value>أدخل اسم المستخدم أو البريد الإلكتروني (حتى ٢٥٦ حرفًا).</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Error." xml:space="preserve">
+    <value>خطأ.</value>
+  </data>
+  <data name="Exact values are available in the table below. Hover or focus a bar for its value." xml:space="preserve">
+    <value>القيم الدقيقة متاحة في الجدول أدناه. مرّر المؤشر أو ركّز على أحد الأعمدة لعرض قيمته.</value>
+  </data>
+  <data name="From {0} up to {1} (end exclusive)." xml:space="preserve">
+    <value>من {0} حتى {1} (دون تضمين وقت النهاية).</value>
+  </data>
+  <data name="Future hours, days and months are not included." xml:space="preserve">
+    <value>لا تُدرج الساعات والأيام والأشهر المستقبلية.</value>
+  </data>
+  <data name="Future periods are not available. Please select a current or past period." xml:space="preserve">
+    <value>الفترات المستقبلية غير متاحة. اختر الفترة الحالية أو فترة سابقة.</value>
+  </data>
+  <data name="Hide password" xml:space="preserve">
+    <value>إخفاء كلمة المرور</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>الساعة</value>
+  </data>
+  <data name="Hourly breakdown" xml:space="preserve">
+    <value>التفصيل حسب الساعة</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="Including VAT" xml:space="preserve">
+    <value>شامل ضريبة القيمة المضافة</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>البريد الإلكتروني غير صالح.</value>
+  </data>
+  <data name="InvalidRoleName" xml:space="preserve">
+    <value>اسم الدور غير صالح.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>رمز التحقق غير صالح.</value>
+  </data>
+  <data name="InvalidUserName" xml:space="preserve">
+    <value>اسم المستخدم غير صالح.</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>الفاتورة</value>
+  </data>
+  <data name="Invoice count" xml:space="preserve">
+    <value>عدد الفواتير</value>
+  </data>
+  <data name="Invoice totals include VAT." xml:space="preserve">
+    <value>إجمالي الفاتورة يشمل ضريبة القيمة المضافة.</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>الفواتير</value>
+  </data>
+  <data name="Invoices from completed visits" xml:space="preserve">
+    <value>فواتير الزيارات المكتملة</value>
+  </data>
+  <data name="Issued (UTC)" xml:space="preserve">
+    <value>تاريخ الإصدار (UTC)</value>
+  </data>
+  <data name="Keep appointment" xml:space="preserve">
+    <value>الاحتفاظ بالموعد</value>
+  </data>
+  <data name="Latest 5" xml:space="preserve">
+    <value>آخر ٥</value>
+  </data>
+  <data name="Leave blank to keep the current password." xml:space="preserve">
+    <value>اترك الحقل فارغًا للإبقاء على كلمة المرور الحالية.</value>
+  </data>
+  <data name="Linked services will be preserved. The category will remain in the list as inactive. You can reactivate it from Update." xml:space="preserve">
+    <value>سيتم الاحتفاظ بالخدمات المرتبطة. ستبقى الفئة في القائمة غير نشطة ويمكن إعادة تفعيلها من شاشة التعديل.</value>
+  </data>
+  <data name="Loading appointments…" xml:space="preserve">
+    <value>جارٍ تحميل المواعيد…</value>
+  </data>
+  <data name="LoginAlreadyAssociated" xml:space="preserve">
+    <value>بيانات الدخول مرتبطة بحساب آخر.</value>
+  </data>
+  <data name="Main navigation" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+  <data name="Manage active and inactive service categories." xml:space="preserve">
+    <value>إدارة فئات الخدمات النشطة وغير النشطة.</value>
+  </data>
+  <data name="Manage appointment, {0}, {1}, {2}" xml:space="preserve">
+    <value>إدارة الموعد، {0}، {1}، {2}</value>
+  </data>
+  <data name="Manage services, categories and prices." xml:space="preserve">
+    <value>إدارة الخدمات والفئات والأسعار.</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="Minimum duration: 1 hour · Select as many hours as you need" xml:space="preserve">
+    <value>المدة ساعة واحدة على الأقل · اختر عدد الساعات الذي تحتاجه</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="Month boundaries: UTC" xml:space="preserve">
+    <value>بداية الشهر ونهايته بتوقيت UTC</value>
+  </data>
+  <data name="Monthly Report" xml:space="preserve">
+    <value>التقرير الشهري</value>
+  </data>
+  <data name="Monthly breakdown" xml:space="preserve">
+    <value>التفصيل حسب الشهر</value>
+  </data>
+  <data name="Most services performed" xml:space="preserve">
+    <value>الأكثر تنفيذًا للخدمات</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Name is required and must not exceed 200 characters." xml:space="preserve">
+    <value>الاسم مطلوب ويجب ألا يتجاوز ٢٠٠ حرف.</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>كلمة مرور جديدة</value>
+  </data>
+  <data name="Next week" xml:space="preserve">
+    <value>الأسبوع التالي</value>
+  </data>
+  <data name="No appointments this week. Select a barber to create one." xml:space="preserve">
+    <value>لا توجد مواعيد هذا الأسبوع. اختر حلاقًا لإنشاء موعد.</value>
+  </data>
+  <data name="No appointments this week. Select a free time to create one." xml:space="preserve">
+    <value>لا توجد مواعيد هذا الأسبوع. حدد وقتًا متاحًا لإنشاء موعد.</value>
+  </data>
+  <data name="No barbers found." xml:space="preserve">
+    <value>لا يوجد حلاقون.</value>
+  </data>
+  <data name="No categories available." xml:space="preserve">
+    <value>لا توجد فئات متاحة.</value>
+  </data>
+  <data name="No completed invoices this month." xml:space="preserve">
+    <value>لا توجد فواتير مكتملة لهذا الشهر.</value>
+  </data>
+  <data name="No completed transactions in this period. Employee comparison is not available yet." xml:space="preserve">
+    <value>لا توجد معاملات مكتملة في هذه الفترة. مقارنة الموظفين غير متاحة بعد.</value>
+  </data>
+  <data name="No completed transactions started in this period." xml:space="preserve">
+    <value>لا توجد معاملات مكتملة بدأت في هذه الفترة.</value>
+  </data>
+  <data name="No elapsed time in this period yet." xml:space="preserve">
+    <value>لم ينقض وقت من هذه الفترة بعد.</value>
+  </data>
+  <data name="No employees found. Add an employee before creating an appointment." xml:space="preserve">
+    <value>لا يوجد موظفون. أضف موظفًا قبل إنشاء موعد.</value>
+  </data>
+  <data name="No invoices yet." xml:space="preserve">
+    <value>لا توجد فواتير حتى الآن.</value>
+  </data>
+  <data name="No service categories found." xml:space="preserve">
+    <value>لا توجد فئات خدمات.</value>
+  </data>
+  <data name="No service quantities recorded for completed transactions in this period." xml:space="preserve">
+    <value>لا توجد كميات خدمات مسجلة للمعاملات المكتملة في هذه الفترة.</value>
+  </data>
+  <data name="No services found." xml:space="preserve">
+    <value>لا توجد خدمات.</value>
+  </data>
+  <data name="No services recorded for completed transactions in this period." xml:space="preserve">
+    <value>لا توجد خدمات مسجلة للمعاملات المكتملة في هذه الفترة.</value>
+  </data>
+  <data name="PICASSO" xml:space="preserve">
+    <value>بيكاسو</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Password is required." xml:space="preserve">
+    <value>كلمة المرور مطلوبة.</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="PasswordRequiresDigit" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رقم.</value>
+  </data>
+  <data name="PasswordRequiresLower" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف إنجليزي صغير.</value>
+  </data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رمز خاص.</value>
+  </data>
+  <data name="PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على أحرف مختلفة كافية.</value>
+  </data>
+  <data name="PasswordRequiresUpper" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف إنجليزي كبير.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>كلمة المرور أقصر من الحد المطلوب.</value>
+  </data>
+  <data name="Period to date" xml:space="preserve">
+    <value>الفترة حتى الآن</value>
+  </data>
+  <data name="Picasso Center" xml:space="preserve">
+    <value>مركز بيكاسو</value>
+  </data>
+  <data name="Picasso Center · Salon Management System" xml:space="preserve">
+    <value>مركز بيكاسو · نظام إدارة الصالون</value>
+  </data>
+  <data name="Please enter a valid number." xml:space="preserve">
+    <value>أدخل رقمًا صالحًا.</value>
+  </data>
+  <data name="Please select a barber and valid start and end times." xml:space="preserve">
+    <value>اختر حلاقًا وحدد وقت بداية ونهاية صالحين.</value>
+  </data>
+  <data name="Please select a barber." xml:space="preserve">
+    <value>اختر حلاقًا.</value>
+  </data>
+  <data name="Please select a valid week." xml:space="preserve">
+    <value>اختر أسبوعًا صالحًا.</value>
+  </data>
+  <data name="Please select a year between 1900 and 9998." xml:space="preserve">
+    <value>اختر سنة بين ١٩٠٠ و٩٩٩٨.</value>
+  </data>
+  <data name="Please select an existing category." xml:space="preserve">
+    <value>اختر فئة موجودة.</value>
+  </data>
+  <data name="Previous transactions will be preserved. The service will remain in the list as inactive. You can reactivate it from Update." xml:space="preserve">
+    <value>سيتم الاحتفاظ بالمعاملات السابقة. ستبقى الخدمة في القائمة غير نشطة ويمكن إعادة تفعيلها من شاشة التعديل.</value>
+  </data>
+  <data name="Previous week" xml:space="preserve">
+    <value>الأسبوع السابق</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="Price (excluding VAT)" xml:space="preserve">
+    <value>السعر دون ضريبة القيمة المضافة</value>
+  </data>
+  <data name="Price excl. VAT" xml:space="preserve">
+    <value>السعر دون الضريبة</value>
+  </data>
+  <data name="Price must have at most two decimal places." xml:space="preserve">
+    <value>يجب ألا يتجاوز السعر منزلتين عشريتين.</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="Private workspace · Authorized staff only" xml:space="preserve">
+    <value>مساحة عمل خاصة · للموظفين المصرح لهم فقط</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="Quick duration" xml:space="preserve">
+    <value>اختيار سريع للمدة</value>
+  </data>
+  <data name="Ranked by quantity. Revenue uses the stored line Amount, excluding VAT." xml:space="preserve">
+    <value>الترتيب حسب الكمية. تُحسب الإيرادات من مبالغ البنود المحفوظة دون الضريبة.</value>
+  </data>
+  <data name="Ranked by revenue excluding VAT for transactions completed in the selected period. Service count is the sum of Quantity. Average invoice includes VAT and uses invoiced transactions only." xml:space="preserve">
+    <value>الترتيب حسب الإيرادات دون الضريبة للمعاملات المكتملة في الفترة المختارة. عدد الخدمات هو مجموع الكميات. يشمل متوسط الفاتورة الضريبة ويقتصر على المعاملات المفوترة.</value>
+  </data>
+  <data name="Recent invoices" xml:space="preserve">
+    <value>أحدث الفواتير</value>
+  </data>
+  <data name="RecoveryCodeRedemptionFailed" xml:space="preserve">
+    <value>رمز الاسترداد غير صالح.</value>
+  </data>
+  <data name="Report breakdown" xml:space="preserve">
+    <value>تفاصيل التقرير</value>
+  </data>
+  <data name="Report type" xml:space="preserve">
+    <value>نوع التقرير</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>معرّف الطلب:</value>
+  </data>
+  <data name="Revenue and VAT use completion time. Invoice count includes invoices linked to those completed transactions. Cash and card use payment time, for transactions completed before the report cutoff. Collections include VAT and may differ from revenue." xml:space="preserve">
+    <value>تُحسب الإيرادات والضريبة حسب وقت إتمام المعاملة، ويشمل عدد الفواتير الفواتير المرتبطة بتلك المعاملات. يُحسب النقد والبطاقة حسب وقت الدفع للمعاملات المكتملة قبل نهاية التقرير. تشمل التحصيلات الضريبة وقد تختلف عن الإيرادات.</value>
+  </data>
+  <data name="Revenue and collections by calendar period. All dates use Abu Dhabi time (UTC+4)." xml:space="preserve">
+    <value>الإيرادات والتحصيلات حسب الفترة الزمنية. جميع التواريخ بتوقيت أبوظبي (UTC+4).</value>
+  </data>
+  <data name="Revenue before VAT" xml:space="preserve">
+    <value>الإيرادات قبل الضريبة</value>
+  </data>
+  <data name="Revenue excl. VAT" xml:space="preserve">
+    <value>الإيرادات دون الضريبة</value>
+  </data>
+  <data name="Revenue excl. VAT. Exact values are available in the table below. Hover or focus a bar for its value." xml:space="preserve">
+    <value>الإيرادات دون الضريبة. القيم الدقيقة متاحة في الجدول أدناه. مرّر المؤشر أو ركّز على أحد الأعمدة لعرض قيمته.</value>
+  </data>
+  <data name="Salon management" xml:space="preserve">
+    <value>إدارة الصالون</value>
+  </data>
+  <data name="Salon overview" xml:space="preserve">
+    <value>نظرة عامة على الصالون</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="Scrollable report chart" xml:space="preserve">
+    <value>رسم بياني للتقرير قابل للتمرير</value>
+  </data>
+  <data name="Select a category" xml:space="preserve">
+    <value>اختر فئة</value>
+  </data>
+  <data name="Select free time to create. Click an appointment to edit or delete." xml:space="preserve">
+    <value>حدد وقتًا متاحًا لإنشاء موعد. اضغط على موعد لتعديله أو حذفه.</value>
+  </data>
+  <data name="Select the barber again to retry." xml:space="preserve">
+    <value>اختر الحلاق مجددًا لإعادة المحاولة.</value>
+  </data>
+  <data name="Selection cleared." xml:space="preserve">
+    <value>تم إلغاء التحديد.</value>
+  </data>
+  <data name="Service" xml:space="preserve">
+    <value>الخدمة</value>
+  </data>
+  <data name="Service categories" xml:space="preserve">
+    <value>فئات الخدمات</value>
+  </data>
+  <data name="Service category created successfully." xml:space="preserve">
+    <value>تمت إضافة فئة الخدمات.</value>
+  </data>
+  <data name="Service category deactivated successfully. Linked services have been preserved." xml:space="preserve">
+    <value>تم تعطيل فئة الخدمات مع الاحتفاظ بالخدمات المرتبطة.</value>
+  </data>
+  <data name="Service category updated successfully." xml:space="preserve">
+    <value>تم تعديل فئة الخدمات.</value>
+  </data>
+  <data name="Service created successfully." xml:space="preserve">
+    <value>تمت إضافة الخدمة.</value>
+  </data>
+  <data name="Service deactivated successfully. Previous transactions have been preserved." xml:space="preserve">
+    <value>تم تعطيل الخدمة مع الاحتفاظ بالمعاملات السابقة.</value>
+  </data>
+  <data name="Service quantity" xml:space="preserve">
+    <value>عدد الخدمات</value>
+  </data>
+  <data name="Service revenue, excluding VAT" xml:space="preserve">
+    <value>إيرادات الخدمات دون الضريبة</value>
+  </data>
+  <data name="Service updated successfully." xml:space="preserve">
+    <value>تم تعديل الخدمة.</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>الخدمات</value>
+  </data>
+  <data name="Show password" xml:space="preserve">
+    <value>إظهار كلمة المرور</value>
+  </data>
+  <data name="Show report" xml:space="preserve">
+    <value>عرض التقرير</value>
+  </data>
+  <data name="Showing all barbers. Click an appointment to manage it, or select a barber to create one." xml:space="preserve">
+    <value>تُعرض مواعيد جميع الحلاقين. اضغط على موعد لإدارته أو اختر حلاقًا لإنشاء موعد.</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Sign in to your salon workspace." xml:space="preserve">
+    <value>سجّل الدخول إلى مساحة عمل الصالون.</value>
+  </data>
+  <data name="Sign in · Picasso Center" xml:space="preserve">
+    <value>تسجيل الدخول · مركز بيكاسو</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Skip to content" xml:space="preserve">
+    <value>الانتقال إلى المحتوى</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>البداية</value>
+  </data>
+  <data name="Start selected. Tap the last slot to include. Minimum duration: 1 hour." xml:space="preserve">
+    <value>تم تحديد البداية. اضغط على آخر فترة لتضمينها. الحد الأدنى للمدة ساعة واحدة.</value>
+  </data>
+  <data name="Start time is required." xml:space="preserve">
+    <value>وقت البداية مطلوب.</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>الإجمالي قبل الضريبة</value>
+  </data>
+  <data name="The appointment could not be saved. Refresh the calendar and try again." xml:space="preserve">
+    <value>تعذّر حفظ الموعد. حدّث التقويم وحاول مجددًا.</value>
+  </data>
+  <data name="The barber's sign-in account will be disabled. Previous invoices and transactions will be preserved. The barber will remain in the list as inactive." xml:space="preserve">
+    <value>سيتم تعطيل حساب دخول الحلاق مع الاحتفاظ بالفواتير والمعاملات السابقة، وسيبقى في القائمة بصفته غير نشط.</value>
+  </data>
+  <data name="The field {0} is invalid." xml:space="preserve">
+    <value>الحقل {0} غير صالح.</value>
+  </data>
+  <data name="The field {0} must be a number." xml:space="preserve">
+    <value>يجب أن يكون الحقل {0} رقمًا.</value>
+  </data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve">
+    <value>يجب ألا يتجاوز الحقل {0} عدد {1} من الأحرف.</value>
+  </data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve">
+    <value>يجب أن تكون قيمة الحقل {0} بين {1} و{2}.</value>
+  </data>
+  <data name="The five most recently issued invoices." xml:space="preserve">
+    <value>آخر خمس فواتير تم إصدارها.</value>
+  </data>
+  <data name="The last interval is partial, ending at the report cutoff above." xml:space="preserve">
+    <value>الفترة الأخيرة جزئية وتنتهي عند وقت نهاية التقرير الموضح أعلاه.</value>
+  </data>
+  <data name="The linked account cannot be deleted as a barber." xml:space="preserve">
+    <value>لا يمكن تعطيل الحساب المرتبط بصفته حساب حلاق.</value>
+  </data>
+  <data name="The linked account cannot be updated as a barber." xml:space="preserve">
+    <value>لا يمكن تعديل الحساب المرتبط بصفته حساب حلاق.</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>تعذّر إتمام الطلب. حاول مجددًا.</value>
+  </data>
+  <data name="The selected barber no longer exists." xml:space="preserve">
+    <value>الحلاق المحدد لم يعد موجودًا.</value>
+  </data>
+  <data name="The value '{0}' is invalid." xml:space="preserve">
+    <value>القيمة '{0}' غير صالحة.</value>
+  </data>
+  <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
+    <value>القيمة '{0}' غير صالحة للحقل {1}.</value>
+  </data>
+  <data name="The value is not valid for {0}." xml:space="preserve">
+    <value>القيمة غير صالحة للحقل {0}.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>الحقل {0} مطلوب.</value>
+  </data>
+  <data name="These employees share the highest service quantity." xml:space="preserve">
+    <value>يتساوى هؤلاء الموظفون في أكبر عدد من الخدمات المنفذة.</value>
+  </data>
+  <data name="This appointment no longer exists. Refresh the calendar." xml:space="preserve">
+    <value>هذا الموعد لم يعد موجودًا. حدّث التقويم.</value>
+  </data>
+  <data name="This appointment will be permanently removed." xml:space="preserve">
+    <value>سيتم حذف هذا الموعد نهائيًا.</value>
+  </data>
+  <data name="This barber already has an appointment in that time range. Please choose another time." xml:space="preserve">
+    <value>يوجد موعد لهذا الحلاق في الفترة المحددة. اختر وقتًا آخر.</value>
+  </data>
+  <data name="This selection overlaps an appointment. Choose a free time." xml:space="preserve">
+    <value>يتداخل هذا الاختيار مع موعد آخر. اختر وقتًا متاحًا.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Toggle navigation" xml:space="preserve">
+    <value>فتح أو إغلاق القائمة</value>
+  </data>
+  <data name="Too many attempts. Please try again later." xml:space="preserve">
+    <value>عدد المحاولات كبير. حاول مجددًا لاحقًا.</value>
+  </data>
+  <data name="Top 5 services" xml:space="preserve">
+    <value>أفضل ٥ خدمات</value>
+  </data>
+  <data name="Top employees" xml:space="preserve">
+    <value>أفضل الموظفين</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="Total VAT" xml:space="preserve">
+    <value>إجمالي ضريبة القيمة المضافة</value>
+  </data>
+  <data name="Total VAT collected" xml:space="preserve">
+    <value>إجمالي الضريبة المحصلة</value>
+  </data>
+  <data name="Total incl. VAT" xml:space="preserve">
+    <value>الإجمالي شامل الضريبة</value>
+  </data>
+  <data name="Total invoices" xml:space="preserve">
+    <value>إجمالي الفواتير</value>
+  </data>
+  <data name="Total revenue" xml:space="preserve">
+    <value>إجمالي الإيرادات</value>
+  </data>
+  <data name="Transactions by start hour" xml:space="preserve">
+    <value>المعاملات حسب ساعة البدء</value>
+  </data>
+  <data name="Transactions started in the selected period and completed before the report cutoff, grouped by start hour in Abu Dhabi (UTC+4). Only hours with activity are shown." xml:space="preserve">
+    <value>المعاملات التي بدأت خلال الفترة المختارة واكتملت قبل نهاية التقرير، مجمعة حسب ساعة البدء بتوقيت أبوظبي (UTC+4). تُعرض الساعات التي شهدت نشاطًا فقط.</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Unable to sign in. Check your credentials or try again later." xml:space="preserve">
+    <value>تعذّر تسجيل الدخول. تحقق من بياناتك أو حاول لاحقًا.</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Update barber" xml:space="preserve">
+    <value>تعديل بيانات الحلاق</value>
+  </data>
+  <data name="Update service" xml:space="preserve">
+    <value>تعديل الخدمة</value>
+  </data>
+  <data name="Update service category" xml:space="preserve">
+    <value>تعديل فئة الخدمات</value>
+  </data>
+  <data name="Use this page to detail your site's privacy policy." xml:space="preserve">
+    <value>تُعرض سياسة خصوصية الموقع في هذه الصفحة.</value>
+  </data>
+  <data name="UserAlreadyHasPassword" xml:space="preserve">
+    <value>توجد كلمة مرور لهذا الحساب بالفعل.</value>
+  </data>
+  <data name="UserAlreadyInRole" xml:space="preserve">
+    <value>المستخدم مُسند لهذا الدور بالفعل.</value>
+  </data>
+  <data name="UserLockoutNotEnabled" xml:space="preserve">
+    <value>قفل الحساب غير مفعّل.</value>
+  </data>
+  <data name="UserNotInRole" xml:space="preserve">
+    <value>المستخدم غير مُسند لهذا الدور.</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Username is required and must not exceed 256 characters." xml:space="preserve">
+    <value>اسم المستخدم مطلوب ويجب ألا يتجاوز ٢٥٦ حرفًا.</value>
+  </data>
+  <data name="VAT" xml:space="preserve">
+    <value>ضريبة القيمة المضافة</value>
+  </data>
+  <data name="VAT recorded on completed invoices" xml:space="preserve">
+    <value>الضريبة المسجلة على الفواتير المكتملة</value>
+  </data>
+  <data name="View all barbers or select one to filter and create appointments. Click an appointment to edit or delete it." xml:space="preserve">
+    <value>اعرض جميع الحلاقين أو اختر حلاقًا لتصفية المواعيد وإنشاء موعد. اضغط على الموعد لتعديله أو حذفه.</value>
+  </data>
+  <data name="Weekly appointment calendar. Scroll to see all days and hours." xml:space="preserve">
+    <value>تقويم المواعيد الأسبوعي. مرّر لعرض جميع الأيام والساعات.</value>
+  </data>
+  <data name="Welcome back" xml:space="preserve">
+    <value>مرحبًا بعودتك</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>مساحة العمل</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>السنة</value>
+  </data>
+  <data name="Yearly Report" xml:space="preserve">
+    <value>التقرير السنوي</value>
+  </data>
+  <data name="Your salon’s revenue, invoices and team at a glance." xml:space="preserve">
+    <value>إيرادات الصالون وفواتيره وفريق العمل في لمحة واحدة.</value>
+  </data>
+  <data name="Your selection" xml:space="preserve">
+    <value>اختيارك</value>
+  </data>
+  <data name="Your session may have expired. Refresh the page and sign in again." xml:space="preserve">
+    <value>ربما انتهت جلستك. حدّث الصفحة وسجّل الدخول مجددًا.</value>
+  </data>
+  <data name="{0} hour" xml:space="preserve">
+    <value>{0} ساعة</value>
+  </data>
+  <data name="{0} hours" xml:space="preserve">
+    <value>{0} ساعات</value>
+  </data>
+  <data name="{0} services" xml:space="preserve">
+    <value>{0} خدمة</value>
+  </data>
+  <data name="{0} · {1} – {2} · Release to continue." xml:space="preserve">
+    <value>{0} · {1} – {2} · أفلت للمتابعة.</value>
+  </data>
+  <data name="{0}, {1} to {2}" xml:space="preserve">
+    <value>{0}، من {1} إلى {2}</value>
+  </data>
+  <data name="{0}: revenue excluding VAT {1}" xml:space="preserve">
+    <value>{0}: الإيرادات دون الضريبة {1}</value>
+  </data>
+  <data name="{0}: {1} transactions" xml:space="preserve">
+    <value>{0}: {1} معاملة</value>
+  </data>
+  <data name="Switching to the Development environment displays more detailed error information." xml:space="preserve">
+    <value>يعرض التبديل إلى بيئة Development معلومات أكثر تفصيلًا عن الخطأ.</value>
+  </data>
+  <data name="Do not enable Development in deployed applications." xml:space="preserve">
+    <value>لا تُفعّل بيئة Development في التطبيقات المنشورة.</value>
+  </data>
+  <data name="It may expose sensitive error details. For local debugging, set ASPNETCORE_ENVIRONMENT to Development and restart the app." xml:space="preserve">
+    <value>قد يؤدي ذلك إلى كشف تفاصيل أخطاء حساسة. للتصحيح المحلي اضبط ASPNETCORE_ENVIRONMENT على Development وأعد تشغيل التطبيق.</value>
+  </data>
+  <data name="All invoices, newest first." xml:space="preserve">
+    <value>جميع الفواتير، من الأحدث إلى الأقدم.</value>
+  </data>
+  <data name="Issued (Abu Dhabi)" xml:space="preserve">
+    <value>تاريخ الإصدار (أبوظبي)</value>
+  </data>
+  <data name="Customer name" xml:space="preserve">
+    <value>اسم العميل</value>
+  </data>
+  <data name="Print invoice" xml:space="preserve">
+    <value>طباعة الفاتورة</value>
+  </data>
+  <data name="Invoice details" xml:space="preserve">
+    <value>تفاصيل الفاتورة</value>
+  </data>
+  <data name="Amount excl. VAT" xml:space="preserve">
+    <value>المبلغ دون الضريبة</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>المدفوعات</value>
+  </data>
+  <data name="Payment method" xml:space="preserve">
+    <value>طريقة الدفع</value>
+  </data>
+  <data name="Paid at (Abu Dhabi)" xml:space="preserve">
+    <value>وقت الدفع (أبوظبي)</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="Transaction completed" xml:space="preserve">
+    <value>اكتملت المعاملة</value>
+  </data>
+  <data name="The saved invoice is ready to view or print." xml:space="preserve">
+    <value>الفاتورة المحفوظة جاهزة للعرض أو الطباعة.</value>
+  </data>
+  <data name="Unknown payment method" xml:space="preserve">
+    <value>طريقة دفع غير معروفة</value>
+  </data>
+  <data name="80 mm receipt. Select your receipt printer and Actual size / 100%. To save a PDF, choose Save as PDF in the print dialog." xml:space="preserve">
+    <value>إيصال بعرض ٨٠ مم. اختر طابعة الإيصالات والحجم الفعلي / ١٠٠٪. لحفظ ملف PDF اختر الحفظ بصيغة PDF في نافذة الطباعة.</value>
+  </data>
+  <data name="Download PDF" xml:space="preserve">
+    <value>تنزيل PDF</value>
+  </data>
+  <data name="Preparing PDF…" xml:space="preserve">
+    <value>جارٍ إعداد PDF…</value>
+  </data>
+  <data name="The PDF could not be downloaded. Please try again." xml:space="preserve">
+    <value>تعذّر تنزيل ملف PDF. حاول مجددًا.</value>
+  </data>
+  <data name="Current VAT rate" xml:space="preserve">
+    <value>نسبة الضريبة الحالية</value>
+  </data>
+  <data name="VAT rate (%)" xml:space="preserve">
+    <value>نسبة الضريبة (%)</value>
+  </data>
+  <data name="Applies to new invoices only." xml:space="preserve">
+    <value>تُطبق على الفواتير الجديدة فقط.</value>
+  </data>
+  <data name="Update VAT rate" xml:space="preserve">
+    <value>تعديل نسبة الضريبة</value>
+  </data>
+  <data name="The new rate applies to future invoices. Existing invoices and payments remain unchanged." xml:space="preserve">
+    <value>تُطبق النسبة الجديدة على الفواتير المستقبلية، وتبقى الفواتير والمدفوعات السابقة دون تغيير.</value>
+  </data>
+  <data name="VAT rate updated. Existing invoices have not changed." xml:space="preserve">
+    <value>تم تعديل نسبة الضريبة. لم تتغير الفواتير السابقة.</value>
+  </data>
+  <data name="VAT rate must have at most two decimal places." xml:space="preserve">
+    <value>يجب ألا تتجاوز نسبة الضريبة منزلتين عشريتين.</value>
+  </data>
+  <data name="The VAT settings could not be read." xml:space="preserve">
+    <value>تعذّرت قراءة إعدادات الضريبة.</value>
+  </data>
+  <data name="The VAT rate could not be saved. Please try again." xml:space="preserve">
+    <value>تعذّر حفظ نسبة الضريبة. حاول مجددًا.</value>
+  </data>
+  <data name="Subtotal must be non-negative and have at most two decimal places." xml:space="preserve">
+    <value>يجب أن يكون المجموع قبل الضريبة غير سالب وألا يتجاوز منزلتين عشريتين.</value>
+  </data>
+  <data name="The invoice total exceeds the supported amount." xml:space="preserve">
+    <value>يتجاوز إجمالي الفاتورة الحد المسموح.</value>
+  </data>
+  <data name="Your workspace" xml:space="preserve">
+    <value>مساحة عملك</value>
+  </data>
+  <data name="Your transactions and appointments in one place." xml:space="preserve">
+    <value>معاملاتك ومواعيدك في مكان واحد.</value>
+  </data>
+  <data name="New transaction" xml:space="preserve">
+    <value>معاملة جديدة</value>
+  </data>
+  <data name="My transactions" xml:space="preserve">
+    <value>معاملاتي</value>
+  </data>
+  <data name="My appointments" xml:space="preserve">
+    <value>مواعيدي</value>
+  </data>
+  <data name="Start a new visit" xml:space="preserve">
+    <value>بدء زيارة جديدة</value>
+  </data>
+  <data name="Select services, enter quantities and record payment." xml:space="preserve">
+    <value>اختر الخدمات وحدد الكميات وسجّل الدفع.</value>
+  </data>
+  <data name="Your activity" xml:space="preserve">
+    <value>نشاطك</value>
+  </data>
+  <data name="Today's transactions" xml:space="preserve">
+    <value>معاملات اليوم</value>
+  </data>
+  <data name="Completed today" xml:space="preserve">
+    <value>المكتملة اليوم</value>
+  </data>
+  <data name="Today's revenue" xml:space="preserve">
+    <value>إيرادات اليوم</value>
+  </data>
+  <data name="This month's transactions" xml:space="preserve">
+    <value>معاملات هذا الشهر</value>
+  </data>
+  <data name="Upcoming appointments" xml:space="preserve">
+    <value>المواعيد القادمة</value>
+  </data>
+  <data name="Assigned to you" xml:space="preserve">
+    <value>المخصصة لك</value>
+  </data>
+  <data name="Recent transactions" xml:space="preserve">
+    <value>أحدث المعاملات</value>
+  </data>
+  <data name="Your last five transactions." xml:space="preserve">
+    <value>آخر خمس معاملات لك.</value>
+  </data>
+  <data name="Your transactions" xml:space="preserve">
+    <value>معاملاتك</value>
+  </data>
+  <data name="Your last five transactions will appear here." xml:space="preserve">
+    <value>ستظهر آخر خمس معاملات لك هنا.</value>
+  </data>
+  <data name="Completed transactions and invoices" xml:space="preserve">
+    <value>المعاملات المكتملة والفواتير</value>
+  </data>
+  <data name="Your assigned appointments." xml:space="preserve">
+    <value>المواعيد المخصصة لك.</value>
+  </data>
+  <data name="Your schedule" xml:space="preserve">
+    <value>جدول مواعيدك</value>
+  </data>
+  <data name="Your appointments will appear here." xml:space="preserve">
+    <value>ستظهر مواعيدك هنا.</value>
+  </data>
+  <data name="Transaction entry is coming soon." xml:space="preserve">
+    <value>ستتوفر إمكانية تسجيل المعاملات قريبًا.</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Selected services">
+    <value>الخدمات المختارة</value>
+  </data>
+  <data name="Open session">
+    <value>حساب مفتوح</value>
+  </data>
+  <data name="Your selected services will appear here.">
+    <value>ستظهر الخدمات المختارة هنا.</value>
+  </data>
+  <data name="Select a service to add it to this visit. Prices include VAT.">
+    <value>اختر خدمة لإضافتها إلى الزيارة. الأسعار شاملة الضريبة.</value>
+  </data>
+  <data name="Finish session">
+    <value>إتمام الحساب</value>
+  </data>
+  <data name="View bill">
+    <value>عرض الحساب</value>
+  </data>
+  <data name="Return to dashboard">
+    <value>العودة إلى لوحة التحكم</value>
+  </data>
+  <data name="Customer name (optional)">
+    <value>اسم العميل (اختياري)</value>
+  </data>
+  <data name="New session">
+    <value>حساب جديد</value>
+  </data>
+  <data name="No services are available.">
+    <value>لا توجد خدمات متاحة.</value>
+  </data>
+  <data name="Remaining">
+    <value>المتبقي</value>
+  </data>
+  <data name="This session is no longer open.">
+    <value>هذا الحساب لم يعد مفتوحًا.</value>
+  </data>
+  <data name="Remove">
+    <value>إزالة</value>
+  </data>
+  <data name="items">
+    <value>خدمات</value>
+  </data>
+  <data name="Current total">
+    <value>الإجمالي</value>
+  </data>
+  <data name="Walk-in customer">
+    <value>عميل بدون موعد</value>
+  </data>
+  <data name="Already paid">
+    <value>المدفوع</value>
+  </data>
+  <data name="Price (including VAT)">
+    <value>السعر شامل الضريبة</value>
+  </data>
+  <data name="Session"><value>الحسابات</value></data>
+  <data name="Session history"><value>سجل الحسابات</value></data>
+  <data name="No previous sessions yet."><value>لا توجد حسابات سابقة بعد.</value></data>
+  <data name="Completed"><value>مكتمل</value></data>
+  <data name="Cancelled"><value>ملغى</value></data>
+  <data name="Date (Abu Dhabi)"><value>التاريخ (أبوظبي)</value></data>
+  <data name="Page navigation" xml:space="preserve"><value>التنقل بين الصفحات</value></data>
+  <data name="All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Add {0}" xml:space="preserve"><value>إضافة {0}</value></data>
+  <data name="Added ×{0}" xml:space="preserve"><value>تمت الإضافة ×{0}</value></data>
+  <data name="Increase {0}" xml:space="preserve"><value>زيادة {0}</value></data>
+  <data name="Decrease {0}" xml:space="preserve"><value>تقليل {0}</value></data>
+  <data name="Remove {0}" xml:space="preserve"><value>إزالة {0}</value></data>
+  <data name="Open bill" xml:space="preserve"><value>الحساب المفتوح</value></data>
+  <data name="Current bill" xml:space="preserve"><value>الحساب الحالي</value></data>
+  <data name="Customer" xml:space="preserve"><value>العميل</value></data>
+  <data name="Payment" xml:space="preserve"><value>الدفع</value></data>
+  <data name="Net amount" xml:space="preserve"><value>المبلغ قبل الضريبة</value></data>
+  <data name="Price incl. VAT" xml:space="preserve"><value>السعر شامل الضريبة</value></data>
+  <data name="Proceed to payment" xml:space="preserve"><value>الانتقال إلى الدفع</value></data>
+  <data name="Complete &amp; invoice" xml:space="preserve"><value>إتمام الحساب وإصدار الفاتورة</value></data>
+  <data name="Completing..." xml:space="preserve"><value>جارٍ إتمام الحساب...</value></data>
+  <data name="Back to bill" xml:space="preserve"><value>العودة إلى الحساب</value></data>
+  <data name="Close bill" xml:space="preserve"><value>إغلاق عرض الحساب</value></data>
+  <data name="Search services or categories" xml:space="preserve"><value>البحث عن الخدمات أو الفئات</value></data>
+  <data name="Search services or categories..." xml:space="preserve"><value>ابحث عن خدمة أو فئة...</value></data>
+  <data name="Clear search" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="Search results" xml:space="preserve"><value>نتائج البحث</value></data>
+  <data name="Load more results" xml:space="preserve"><value>عرض المزيد من النتائج</value></data>
+  <data name="Load more services" xml:space="preserve"><value>عرض المزيد من الخدمات</value></data>
+  <data name="Loading..." xml:space="preserve"><value>جارٍ التحميل...</value></data>
+  <data name="Searching..." xml:space="preserve"><value>جارٍ البحث...</value></data>
+  <data name="Matching services and categories" xml:space="preserve"><value>الخدمات والفئات المطابقة</value></data>
+  <data name="Services: {0}" xml:space="preserve"><value>خدمات {0}</value></data>
+  <data name="Search failed. Please try again." xml:space="preserve"><value>تعذّر البحث. يُرجى المحاولة مجددًا.</value></data>
+  <data name="Could not load services. Try again." xml:space="preserve"><value>تعذّر تحميل الخدمات. حاول مجددًا.</value></data>
+  <data name="{0} service" xml:space="preserve"><value>{0} خدمة</value></data>
+  <data name="{0} upcoming appointment" xml:space="preserve"><value>{0} موعد قادم</value></data>
+  <data name="{0} upcoming appointments" xml:space="preserve"><value>{0} مواعيد قادمة</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="Your bill is empty. Close this panel to add a service." xml:space="preserve"><value>الحساب فارغ. أغلق هذه اللوحة لإضافة خدمة.</value></data>
+  <data name="The full total will be recorded using your selected payment method." xml:space="preserve"><value>سيُسجّل المبلغ الكامل بطريقة الدفع التي اخترتها.</value></data>
+  <data name="Updating bill..." xml:space="preserve"><value>جارٍ تحديث الحساب...</value></data>
+  <data name="Bill updated." xml:space="preserve"><value>تم تحديث الحساب.</value></data>
+  <data name="This session is no longer open. Refresh the page." xml:space="preserve"><value>هذا الحساب لم يعد مفتوحًا. حدّث الصفحة.</value></data>
+  <data name="Your session could not be verified. Refresh the page before continuing." xml:space="preserve"><value>تعذّر التحقق من حسابك. حدّث الصفحة قبل المتابعة.</value></data>
+  <data name="The request could not be completed." xml:space="preserve"><value>تعذّر إكمال الطلب.</value></data>
+  <data name="Could not confirm the update. Refresh before continuing." xml:space="preserve"><value>تعذّر تأكيد التحديث. حدّث الصفحة قبل المتابعة.</value></data>
+  <data name="Could not verify your bill. Refresh the page before continuing." xml:space="preserve"><value>تعذّر التحقق من الحساب. حدّث الصفحة قبل المتابعة.</value></data>
+  <data name="Only your upcoming appointments. Abu Dhabi time (UTC+4)." xml:space="preserve"><value>مواعيدك التي لم تبدأ بعد فقط. بتوقيت أبوظبي (UTC+4).</value></data>
+  <data name="No upcoming appointments" xml:space="preserve"><value>لا توجد مواعيد قادمة</value></data>
+  <data name="Your next assigned appointment will appear here." xml:space="preserve"><value>سيظهر موعدك القادم هنا.</value></data>
+  <data name="Delete appointment on {0}" xml:space="preserve"><value>حذف الموعد بتاريخ {0}</value></data>
+  <data name="Delete your appointment on {0} at {1}?" xml:space="preserve"><value>هل تريد حذف موعدك في {0} الساعة {1}؟</value></data>
+  <data name="Could not verify the request. Refresh the page before trying again." xml:space="preserve"><value>تعذّر التحقق من الطلب. حدّث الصفحة قبل المحاولة مجددًا.</value></data>
+  <data name="Could not update your appointments." xml:space="preserve"><value>تعذّر تحديث مواعيدك.</value></data>
+  <data name="Could not refresh appointments. Please refresh the page before making changes." xml:space="preserve"><value>تعذّر تحديث المواعيد. يُرجى تحديث الصفحة قبل إجراء تغييرات.</value></data>
+  <data name="Please select a valid appointment." xml:space="preserve"><value>يُرجى اختيار موعد صالح.</value></data>
+  <data name="This appointment is no longer available." xml:space="preserve"><value>هذا الموعد لم يعد متاحًا.</value></data>
+  <data name="The appointment could not be deleted. Refresh and try again." xml:space="preserve"><value>تعذّر حذف الموعد. حدّث الصفحة وحاول مجددًا.</value></data>
+  <data name="Please enter valid search values." xml:space="preserve"><value>يُرجى إدخال قيم بحث صالحة.</value></data>
+  <data name="Please enter valid values." xml:space="preserve"><value>يُرجى إدخال قيم صالحة.</value></data>
+  <data name="Customer name must be 200 characters or fewer." xml:space="preserve"><value>يجب ألا يتجاوز اسم العميل 200 حرف.</value></data>
+  <data name="Your employee account is unavailable." xml:space="preserve"><value>حساب الموظف الخاص بك غير متاح.</value></data>
+  <data name="Quantity must be between 1 and 999." xml:space="preserve"><value>يجب أن تكون الكمية بين 1 و999.</value></data>
+  <data name="Please select a valid quantity between 0 and 999." xml:space="preserve"><value>يُرجى اختيار كمية صالحة بين 0 و999.</value></data>
+  <data name="Maximum quantity is 999." xml:space="preserve"><value>الحد الأقصى للكمية هو 999.</value></data>
+  <data name="Select an available service." xml:space="preserve"><value>اختر خدمة متاحة.</value></data>
+  <data name="The bill changed in another window. Please review it and try again." xml:space="preserve"><value>تم تغيير الحساب في نافذة أخرى. راجعه وحاول مجددًا.</value></data>
+  <data name="Select Cash or Card." xml:space="preserve"><value>اختر الدفع نقدًا أو بالبطاقة.</value></data>
+  <data name="Add at least one service before finishing." xml:space="preserve"><value>أضف خدمة واحدة على الأقل قبل إتمام الحساب.</value></data>
+  <data name="Payments exceed the session total." xml:space="preserve"><value>تتجاوز المدفوعات إجمالي الحساب.</value></data>
+  <data name="The session total exceeds the supported amount." xml:space="preserve"><value>يتجاوز إجمالي الحساب المبلغ المدعوم.</value></data>
+  <data name="Please enter a search of 100 characters or fewer and a valid page." xml:space="preserve"><value>يُرجى إدخال بحث لا يتجاوز 100 حرف واختيار صفحة صالحة.</value></data>
+  <data name="Enter a valid VAT-inclusive amount and VAT rate." xml:space="preserve"><value>أدخل مبلغًا صالحًا شاملًا للضريبة ونسبة ضريبة صالحة.</value></data>
+  <data name="The VAT-inclusive total must be non-negative and have at most two decimal places." xml:space="preserve"><value>يجب أن يكون الإجمالي الشامل للضريبة غير سالب وألا يتجاوز منزلتين عشريتين.</value></data>
+  <data name="The original VAT-inclusive line prices cannot be recovered unambiguously from saved data. This bill has not been changed." xml:space="preserve"><value>لا يمكن تحديد أسعار البنود الأصلية الشاملة للضريبة بدقة من البيانات المحفوظة. لم يتم تغيير هذا الحساب.</value></data>
+  <data name="This bill has inconsistent saved VAT amounts. It has not been changed. Please ask the administrator to review it." xml:space="preserve"><value>توجد مبالغ ضريبية غير متسقة في هذا الحساب المحفوظ. لم يتم تغييره. يُرجى طلب مراجعته من المدير.</value></data>
+  <data name="The saved line prices are ambiguous. Please ask the administrator to review this bill. No changes were saved." xml:space="preserve"><value>لا يمكن تحديد أسعار البنود المحفوظة بدقة. يُرجى طلب مراجعة الحساب من المدير. لم تُحفظ أي تغييرات.</value></data>
+  <data name="This bill has inconsistent saved VAT amounts. Please ask the administrator to review it. No changes were saved." xml:space="preserve"><value>توجد مبالغ ضريبية غير متسقة في الحساب المحفوظ. يُرجى طلب مراجعته من المدير. لم تُحفظ أي تغييرات.</value></data>
+  <data name="The original VAT-inclusive line prices cannot be recovered unambiguously from saved data. Saved totals have not been changed." xml:space="preserve"><value>لا يمكن تحديد أسعار البنود الأصلية الشاملة للضريبة بدقة من البيانات المحفوظة. لم يتم تغيير الإجماليات المحفوظة.</value></data>
+  <data name="This invoice has inconsistent saved VAT amounts. Saved totals have not been changed. Please request an administrator review." xml:space="preserve"><value>توجد مبالغ ضريبية غير متسقة في هذه الفاتورة المحفوظة. لم يتم تغيير الإجماليات. يُرجى طلب مراجعتها من المدير.</value></data>
+  <data name="Tax invoice" xml:space="preserve"><value>فاتورة ضريبية</value></data>
+  <data name="Time" xml:space="preserve"><value>الوقت</value></data>
+  <data name="Qty" xml:space="preserve"><value>العدد</value></data>
+  <data name="Thank you for your visit" xml:space="preserve"><value>شكرًا لزيارتكم</value></data>
+  <data name="Internal allocation" xml:space="preserve"><value>التخصيص الداخلي</value></data>
+  <data name="5% of cash and card collected in this report period is allocated internally." xml:space="preserve"><value>يُخصص داخليًا 5% من المبالغ النقدية والبطاقات المحصلة خلال فترة التقرير.</value></data>
+  <data name="Total collected" xml:space="preserve"><value>إجمالي التحصيل</value></data>
+  <data name="Allocated amount" xml:space="preserve"><value>المبلغ المخصص</value></data>
+  <data name="Amount after allocation" xml:space="preserve"><value>المبلغ بعد التخصيص</value></data>
+  <data name="Select a time first, then choose a barber. The barber filter is optional." xml:space="preserve"><value>حدد الوقت أولاً ثم اختر الحلاق. تصفية الحلاق اختيارية.</value></data>
+  <data name="Barber filter (optional)" xml:space="preserve"><value>تصفية الحلاق (اختياري)</value></data>
+  <data name="Select a barber" xml:space="preserve"><value>اختر الحلاق</value></data>
+  <data name="Use Today or the period controls to retry." xml:space="preserve"><value>استخدم زر اليوم أو أزرار التنقل بين الفترات لإعادة المحاولة.</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="Delete permanently" xml:space="preserve"><value>حذف نهائي</value></data>
+  <data name="This permanently removes the record. This action cannot be undone." xml:space="preserve"><value>سيتم حذف السجل نهائيًا. لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="Only services that are not used in any session can be permanently deleted." xml:space="preserve"><value>يمكن حذف الخدمات غير المستخدمة في أي جلسة فقط نهائيًا.</value></data>
+  <data name="Only empty categories can be permanently deleted. Linked services are not deleted." xml:space="preserve"><value>يمكن حذف الفئات الفارغة فقط نهائيًا. لن تُحذف الخدمات المرتبطة.</value></data>
+  <data name="This service is used in a session and cannot be permanently deleted. Deactivate it instead." xml:space="preserve"><value>هذه الخدمة مستخدمة في جلسة ولا يمكن حذفها نهائيًا. يمكنك تعطيلها بدلاً من ذلك.</value></data>
+  <data name="This category contains services. Move or permanently delete those services first." xml:space="preserve"><value>تحتوي هذه الفئة على خدمات. انقل هذه الخدمات أو احذفها نهائيًا أولاً.</value></data>
+  <data name="Service permanently deleted." xml:space="preserve"><value>تم حذف الخدمة نهائيًا.</value></data>
+  <data name="Service category permanently deleted." xml:space="preserve"><value>تم حذف فئة الخدمات نهائيًا.</value></data>
+  <data name="Cancel and delete session" xml:space="preserve"><value>إلغاء الجلسة وحذفها</value></data>
+  <data name="Cancel this session?" xml:space="preserve"><value>هل تريد إلغاء هذه الجلسة؟</value></data>
+  <data name="All services, quantities, payments and this session will be permanently deleted. This cannot be undone. It will not appear in reports." xml:space="preserve"><value>ستُحذف هذه الجلسة وجميع خدماتها وكمياتها ومدفوعاتها نهائيًا. لا يمكن التراجع عن ذلك ولن تظهر في التقارير.</value></data>
+  <data name="Keep session" xml:space="preserve"><value>الاحتفاظ بالجلسة</value></data>
+  <data name="Yes, delete everything" xml:space="preserve"><value>نعم، احذف كل شيء</value></data>
+  <data name="Cancelling..." xml:space="preserve"><value>جارٍ الإلغاء...</value></data>
+  <data name="Please confirm that you want to delete this session." xml:space="preserve"><value>يرجى تأكيد رغبتك في حذف هذه الجلسة.</value></data>
+  <data name="Invoiced sessions cannot be cancelled." xml:space="preserve"><value>لا يمكن إلغاء جلسة صدرت لها فاتورة.</value></data>
+  <data name="The session could not be cancelled. Refresh the page and try again." xml:space="preserve"><value>تعذر إلغاء الجلسة. حدّث الصفحة وحاول مرة أخرى.</value></data>
+  <data name="The bill is being updated. Please try again." xml:space="preserve"><value>يجري تحديث الحساب. يرجى المحاولة مرة أخرى.</value></data>
+  <data name="This session already has an invoice. Please refresh the page." xml:space="preserve"><value>لهذه الجلسة فاتورة بالفعل. يرجى تحديث الصفحة.</value></data>
+  <data name="This service has historical transactions. Its names cannot be changed; create a new service instead." xml:space="preserve"><value>لهذه الخدمة معاملات سابقة. لا يمكن تغيير اسمها؛ أنشئ خدمة جديدة بدلاً من ذلك.</value></data>
+  <data name="This barber has historical transactions. The name cannot be changed." xml:space="preserve"><value>لهذا الحلاق معاملات سابقة. لا يمكن تغيير الاسم.</value></data>
+  <data name="Revenue and VAT use completion time. Cash and card use payment time for sessions completed when this report is generated. Busy hours use visit start time. Collections include VAT and may differ from revenue." xml:space="preserve"><value>تُحسب الإيرادات والضريبة حسب وقت إكمال الجلسة. يُحسب النقد والبطاقات حسب وقت الدفع للجلسات المكتملة عند إنشاء التقرير. تُحسب ساعات الازدحام حسب وقت بدء الزيارة. يشمل التحصيل الضريبة وقد يختلف عن الإيرادات.</value></data>
+</root>

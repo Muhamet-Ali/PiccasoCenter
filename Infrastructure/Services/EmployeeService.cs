@@ -75,6 +75,8 @@ namespace Infrastructure.Services
                 || await _userManager.IsInRoleAsync(user, "Admin"))
                 return Failure("The linked account cannot be updated as a barber.");
 
+            if (employee.Name != dto.Name.Trim() && await _employeeRepository.HasHistoryAsync(id, cancellationToken))
+                return Failure("This barber has historical transactions. The name cannot be changed.");
             var result = await _userManager.SetUserNameAsync(user, dto.UserName.Trim());
             if (!result.Succeeded)
                 return result;

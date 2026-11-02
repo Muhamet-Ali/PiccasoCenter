@@ -5,5 +5,5 @@ revealButton.addEventListener('click', () => {
     const show = passwordInput.type === 'password';
     passwordInput.type = show ? 'text' : 'password';
     revealButton.setAttribute('aria-pressed', String(show));
-    revealButton.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    revealButton.setAttribute('aria-label', window.picassoText(show ? 'Hide password' : 'Show password'));
 });

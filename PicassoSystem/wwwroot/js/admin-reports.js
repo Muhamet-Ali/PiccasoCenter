@@ -8,7 +8,7 @@
         const columns = [...chart.querySelectorAll('.report-chart-column')];
         const values = columns.map(column => Number(column.dataset[metric]));
         const maximum = Math.max(0, ...values);
-        const formatter = new Intl.NumberFormat('en', {
+        const formatter = new Intl.NumberFormat(document.documentElement.lang === 'ar' ? 'ar-AE' : 'en', {
             minimumFractionDigits: metric === 'invoices' ? 0 : 2,
             maximumFractionDigits: metric === 'invoices' ? 0 : 2
         });
@@ -21,7 +21,7 @@
             bar.setAttribute('aria-label', label);
         });
         document.getElementById('report-chart-description').textContent =
-            `${metricLabel}. Exact values are available in the table below. Hover or focus a bar for its value.`;
+            `${metricLabel}. ${window.picassoText('Exact values are available in the table below. Hover or focus a bar for its value.')}`;
     }
     selector.addEventListener('change', updateChart);
     updateChart();

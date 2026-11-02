@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ee">
+<title>Picasso · Open bill</title>
+<style>
+:root{--paper:#faf7f0;--surface:#fffdf8;--ink:#14201b;--muted:#73736e;--line:#dedbd2;--green:#163f33;--pale:#e8eee6;--danger:#a1342e;--bottom:96px}*{box-sizing:border-box}body{margin:0;background:#ece8df;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #ac8d54;outline-offset:3px}button{touch-action:manipulation}button:disabled{opacity:.45;cursor:default}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.app{max-width:520px;margin:auto;min-height:100dvh;background:var(--paper);box-shadow:0 0 40px #29352b09}.masthead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px}.brand{font-size:20px;font-weight:650;letter-spacing:4px}.icon-button{background:transparent;border:0;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;color:var(--ink)}.icon-button:hover{background:#ece9e0}.intro{padding:0 22px 16px}.intro h1{font-size:23px;line-height:1.3;letter-spacing:-.6px;margin:0 0 4px}.intro p{margin:0;color:var(--muted);font-size:14px}.intro .demo{font-size:10px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-top:7px}.sticky-filters{position:sticky;top:0;z-index:5;background:var(--paper);padding:0 20px 14px}.search{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--surface)}.search input{width:100%;min-width:0;background:transparent;border:0;padding:16px 0;outline-offset:0;font-size:16px;color:var(--ink)}.search input:focus-visible{outline:none}.search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #163f3312}.search .icon-button{width:30px;height:34px}.categories{display:flex;gap:8px;overflow-x:auto;padding:13px 0 2px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}.chip{flex-shrink:0;border:1px solid var(--line);background:transparent;border-radius:30px;padding:10px 19px;min-height:44px;font-size:14px;color:var(--ink)}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white;font-weight:600}.catalog{padding:4px 20px calc(var(--bottom) + env(safe-area-inset-bottom) + 20px)}.catalog-heading{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px;gap:10px}.catalog-heading h2{font-size:20px;margin:0;letter-spacing:-.4px}.catalog-heading span{font-size:11px;color:var(--muted)}.service-list{display:grid;gap:10px}.service{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:13px 14px 13px 16px;border-radius:11px;background:var(--surface);min-height:86px}.service-title{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.service h3{font-size:17px;font-weight:600;letter-spacing:-.3px;margin:0}.service p{margin:3px 0 0;color:var(--muted);font-size:14px}.selected{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--green)}.selected svg{width:15px;height:15px;stroke-width:2.2}.add{width:52px;height:52px;display:grid;place-items:center;background:var(--green);color:white;border:0;border-radius:9px;flex-shrink:0}.add svg{width:26px;height:26px}.add:active{transform:scale(.94)}.empty{text-align:center;padding:35px 15px;color:var(--muted)}.empty strong{color:var(--ink);display:block;font-size:16px;margin-bottom:7px}.bill-bar{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);min-height:var(--bottom)}.bill-bar small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.bill-bar strong{font-size:21px;letter-spacing:-.5px}.primary{border:0;border-radius:9px;background:var(--green);color:white;min-height:52px;padding:14px 20px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px}.primary:hover,.add:hover{background:#205341}.bill-bar .primary{min-width:48%}.toast{position:fixed;z-index:50;bottom:calc(var(--bottom) + env(safe-area-inset-bottom) + 14px);left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 16px;border-radius:8px;font-size:13px;max-width:90%;box-shadow:0 3px 15px #0002;pointer-events:none}.overlay{position:fixed;inset:0;background:#111b1680;z-index:20}.sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:min(100%,520px);background:var(--paper);border-radius:22px 22px 0 0;max-height:90dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -5px 30px #0001}.handle{width:44px;height:5px;border-radius:10px;background:#b7b5ad;margin:10px auto 0;flex-shrink:0}.sheet-header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 12px;gap:10px}.sheet-header h2{font-size:22px;letter-spacing:-.5px;margin:0}.sheet-body{overflow-y:auto;padding:0 20px;overscroll-behavior:contain}.bill-items{display:grid;gap:9px}.bill-item{display:flex;align-items:center;justify-content:space-between;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}.bill-item .name{flex:1;min-width:0}.bill-item h3{font-size:15px;margin:0 0 2px;font-weight:600}.bill-item small{color:var(--muted);font-size:12px}.stepper{display:flex;align-items:center;border:1px solid #cbc9c1;border-radius:7px;overflow:hidden;flex-shrink:0}.stepper button{height:42px;width:37px;border:0;background:transparent;display:grid;place-items:center}.stepper button:hover{background:var(--pale)}.stepper button svg{width:16px;height:16px}.stepper span{min-width:30px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}.delete{width:32px;height:42px;background:transparent;border:0;color:var(--ink);display:grid;place-items:center}.delete svg{width:19px;height:19px}.vat-note{font-size:12px;color:var(--muted);margin:12px 0 20px}.totals{margin-top:15px}.total-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:12px 0;font-variant-numeric:tabular-nums}.total-line.grand{font-size:21px;font-weight:650;padding-top:14px;border-top:1px solid var(--line);margin-top:17px}.sheet-footer{padding:16px 20px 18px;flex-shrink:0}.sheet-footer .primary{width:100%}.payment-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.payment-tabs button{padding:12px 5px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}.payment-tabs button[aria-pressed=true]{border-color:var(--green);background:var(--pale);font-weight:600}.field{margin:14px 0}.field label{display:block;font-size:13px;margin-bottom:6px}.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--surface);font-size:16px}.remaining{padding:12px 14px;background:var(--pale);border-radius:8px;display:flex;justify-content:space-between;font-size:14px}.validation{color:var(--danger);font-size:12px;min-height:18px}.demo-description{color:var(--muted);font-size:12px}.success{text-align:center;padding:15px 5px 25px}.success .success-icon{width:60px;height:60px;background:var(--pale);color:var(--green);display:grid;place-items:center;border-radius:100%;margin:0 auto 16px}.success h3{font-size:22px;margin:0 0 8px}.success p{color:var(--muted);font-size:14px}.success strong{display:block;font-size:27px;margin-top:16px}.menu{position:fixed;top:75px;left:50%;transform:translateX(-50%);width:min(calc(100% - 40px),480px);z-index:40;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 20px #0001;font-size:13px}.menu p{margin:4px 0;color:var(--muted)}[hidden]{display:none!important}.screen-reader{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(min-width:700px){.app{border-inline:1px solid #ddd7ca}.sheet{bottom:16px;border-radius:20px;padding-bottom:0;max-height:calc(100dvh - 32px)}}@media(max-width:370px){.catalog,.sticky-filters{padding-inline:14px}.intro{padding-inline:16px}.service h3{font-size:16px}.bill-bar{padding-inline:14px}.sheet-body{padding-inline:14px}.bill-item{padding:9px}.stepper button{width:32px}.stepper span{min-width:23px}.delete{width:27px}.bill-item h3{font-size:14px}}@media(prefers-reduced-motion:no-preference){.sheet{animation:slide-in .2s ease-out}@keyframes slide-in{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}}
+</style>
+</head>
+<body>
+<!-- Standalone UX demo. Catalog, session and payment state are in memory only.
+     Sample prices INCLUDE VAT. Preserve the application's real pricing convention during MVC integration. -->
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+</defs></svg>
+<div class="app" id="app">
+  <header class="masthead"><button type="button" class="icon-button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button><span class="brand">PICASSO</span><button type="button" class="icon-button" id="menu-toggle" aria-label="Session information" aria-expanded="false" aria-controls="session-menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
+  <div class="intro"><h1>Open bill #24195</h1><p>Customer: Omar</p><p class="demo">Interactive template · Sample data</p></div>
+  <div class="sticky-filters"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><label class="screen-reader" for="search">Search services</label><input id="search" type="search" placeholder="Search services…" autocomplete="off"><button type="button" class="icon-button" id="clear-search" aria-label="Clear search" hidden><svg><use href="#i-close"/></svg></button></div><nav class="categories" aria-label="Service categories" id="categories"></nav></div>
+  <main class="catalog"><div class="catalog-heading"><h2 id="catalog-title">Popular services</h2><span id="result-count"></span></div><div id="service-list" class="service-list"></div><div class="empty" id="empty" hidden><strong>No services found</strong>Try another name or choose a different category.</div></main>
+  <footer class="bill-bar"><div><small id="bill-count">2 services</small><strong id="bill-total">115.00 AED</strong></div><button type="button" class="primary" id="view-bill" aria-haspopup="dialog">View bill <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></footer>
+</div>
+<aside class="menu" id="session-menu" hidden><strong>Session information</strong><p>Employee: Muhammet</p><p>Customer: Omar</p><p>Preview only. Changes are not saved to a database.</p></aside>
+<div class="toast" role="status" id="toast" hidden></div>
+<div class="overlay" id="overlay" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" hidden>
+  <div class="handle" aria-hidden="true"></div><header class="sheet-header"><h2 id="sheet-title">Current bill</h2><button type="button" class="icon-button" id="close-sheet" aria-label="Close bill"><svg><use href="#i-close"/></svg></button></header>
+  <div class="sheet-body" id="sheet-body"></div><footer class="sheet-footer"><button type="button" class="primary" id="sheet-action">Proceed to payment</button></footer>
+</section>
+<script>
+// Integration: replace preview catalog/cart with existing DTOs and session endpoints.
+// Do not use browser amounts as authoritative values when saving a real payment.
+const services = [
+ {id:1,name:'Haircut',category:'Hair',price:8000,popular:true},
+ {id:2,name:'Beard trim',category:'Beard',price:3500,popular:true},
+ {id:3,name:'Hair wash',category:'Hair',price:2000,popular:true},
+ {id:4,name:'Facial care',category:'Care',price:10000,popular:true},
+ {id:5,name:'Hair styling',category:'Hair',price:4000,popular:true},
+ {id:6,name:'Head massage',category:'Care',price:5000,popular:true},
+ {id:7,name:'Hair coloring',category:'Hair',price:12000,popular:false},
+ {id:8,name:'Clean shave',category:'Beard',price:4500,popular:false},
+ {id:9,name:'Beard coloring',category:'Beard',price:5500,popular:false},
+ {id:10,name:'Face cleansing',category:'Care',price:6500,popular:false}
+];
+const cart = new Map([[1,1],[2,1]]);
+const $ = id => document.getElementById(id);
+const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const money = cents => (cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' AED';
+let category='Popular',view='bill',previousFocus=null,toastTimer,completed=false,paymentMethod='Cash';
+const getService = id => services.find(s=>s.id===id);
+function totals(){
+ let gross=0,tax=0,count=0;
+ for(const [id,qty] of cart){const line=getService(id).price*qty;gross+=line;tax+=Math.round(line*5/105);count+=qty;}
+ return {gross,tax,net:gross-tax,count};
+}
+function showToast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,1700);}
+function renderCategories(){
+ $('categories').innerHTML=['Popular','Hair','Beard','Care','All'].map(c=>`<button type="button" class="chip" data-category="${c}" aria-pressed="${c===category}">${c}</button>`).join('');
+}
+function renderCatalog(){
+ const q=$('search').value.trim().toLowerCase();
+ // Global search finds matches across all categories; category chips resume on clear.
+ const filtered=services.filter(s=>q?s.name.toLowerCase().includes(q):(category==='All'||(category==='Popular'?s.popular:s.category===category)));
+ $('catalog-title').textContent=q?'Search results':category==='Popular'?'Popular services':category==='All'?'All services':category+' services';
+ $('result-count').textContent=filtered.length+' available';$('clear-search').hidden=!q;
+ $('service-list').innerHTML=filtered.map(s=>`<article class="service"><div><div class="service-title"><h3>${s.name}</h3>${cart.has(s.id)?`<span class="selected">${icon('check')}Added${cart.get(s.id)>1?' ×'+cart.get(s.id):''}</span>`:''}</div><p>${money(s.price)}</p></div><button type="button" class="add" data-add="${s.id}" aria-label="Add ${s.name}">${icon('plus')}</button></article>`).join('');
+ $('empty').hidden=filtered.length>0;
+}
+function updateBar(){const t=totals();$('bill-count').textContent=t.count+' service'+(t.count===1?'':'s');$('bill-total').textContent=money(t.gross);$('view-bill').disabled=!t.count||completed;}
+function totalsHTML(){const t=totals();return `<div class="totals"><div class="total-line"><span>Subtotal</span><span>${money(t.net)}</span></div><div class="total-line"><span>VAT (5%)</span><span>${money(t.tax)}</span></div><div class="total-line grand"><span>Total</span><span>${money(t.gross)}</span></div></div>`;}
+function renderBill(){
+ view='bill';$('sheet-title').textContent='Current bill';$('close-sheet').setAttribute('aria-label','Close bill');$('sheet-action').textContent='Proceed to payment';$('sheet-action').disabled=cart.size===0;
+ $('sheet-body').innerHTML=cart.size?`<div class="bill-items">${[...cart].map(([id,qty])=>{const s=getService(id);return `<article class="bill-item"><div class="name"><h3>${s.name}</h3><small>${money(s.price*qty)}</small></div><div class="stepper"><button type="button" data-step="-1" data-id="${id}" aria-label="Decrease ${s.name}" ${qty===1?'disabled':''}>${icon('minus')}</button><span aria-label="Quantity">${qty}</span><button type="button" data-step="1" data-id="${id}" aria-label="Increase ${s.name}" ${qty>=99?'disabled':''}>${icon('plus')}</button></div><button type="button" class="delete" data-remove="${id}" aria-label="Remove ${s.name}">${icon('trash')}</button></article>`;}).join('')}</div><p class="vat-note">Prices include VAT</p>${totalsHTML()}`:'<div class="empty"><strong>Your bill is empty</strong>Close this panel to add a service.</div>';
+}
+function openSheet(){
+ previousFocus=document.activeElement;document.activeElement?.blur();$('session-menu').hidden=true;$('menu-toggle').setAttribute('aria-expanded','false');
+ renderBill();$('overlay').hidden=false;$('sheet').hidden=false;$('app').inert=true;document.body.style.overflow='hidden';$('close-sheet').focus();
+}
+function closeSheet(){
+ $('overlay').hidden=true;$('sheet').hidden=true;$('app').inert=false;document.body.style.overflow='';previousFocus?.focus();
+}
+function renderPayment(){
+ view='payment';$('sheet-title').textContent='Payment';$('close-sheet').setAttribute('aria-label','Back to bill');$('sheet-action').textContent='Complete & invoice (demo)';
+ $('sheet-body').innerHTML=`<p class="demo-description">Choose how the customer will pay.</p>${totalsHTML()}<div class="payment-tabs" aria-label="Payment method">${['Cash','Card','Split'].map(m=>`<button type="button" data-method="${m}" aria-pressed="${m===paymentMethod}">${m}</button>`).join('')}</div><div id="split-fields" ${paymentMethod==='Split'?'':'hidden'}><div class="field"><label for="cash-amount">Cash amount (AED)</label><input id="cash-amount" inputmode="decimal" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="card-amount">Card amount (AED)</label><input id="card-amount" inputmode="decimal" type="number" min="0" step="0.01" value="0"></div><div class="remaining"><span>Remaining</span><strong id="remaining">${money(totals().gross)}</strong></div><p class="validation" id="validation" role="status"></p></div><p class="demo-description">Preview only. No payment is collected and no invoice is saved.</p>`;
+ validatePayment();$('sheet-body').scrollTop=0;
+}
+function paymentValue(id){const value=$(id).value;if(value.trim()==='')return null;const amount=Number(value);return Number.isFinite(amount)&&amount>=0&&/^\d+(\.\d{0,2})?$/.test(value)?Math.round(amount*100):null;}
+function validatePayment(){
+ if(view!=='payment')return false;
+ if(paymentMethod!=='Split'){$('sheet-action').disabled=false;return true;}
+ const cash=paymentValue('cash-amount'),card=paymentValue('card-amount');
+ if(cash===null||card===null){$('validation').textContent='Enter valid amounts with up to 2 decimal places.';$('sheet-action').disabled=true;return false;}
+ const remainder=totals().gross-cash-card;$('remaining').textContent=money(remainder);
+ $('validation').textContent=remainder<0?'The amounts exceed the bill total.':remainder>0?'The full total must be covered.':'';
+ $('sheet-action').disabled=remainder!==0;return remainder===0;
+}
+function showSuccess(){
+ if(!validatePayment())return;view='success';completed=true;updateBar();$('sheet-title').textContent='Demo complete';$('close-sheet').setAttribute('aria-label','Close preview');
+ $('sheet-body').innerHTML=`<div class="success"><div class="success-icon">${icon('check')}</div><h3>Ready to complete</h3><p>This is where your application saves the bill and creates its invoice.</p><strong>${money(totals().gross)}</strong><p>${paymentMethod==='Split'?'Cash + card':paymentMethod}</p><p>No real payment or invoice was created.</p></div>`;
+ $('sheet-action').textContent='Restart preview';$('sheet-action').disabled=false;
+}
+$('categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;$('search').value='';renderCategories();renderCatalog();});
+$('search').addEventListener('input',renderCatalog);
+$('clear-search').addEventListener('click',()=>{$('search').value='';renderCatalog();$('search').focus();});
+$('service-list').addEventListener('click',e=>{
+ const b=e.target.closest('[data-add]');if(!b)return;if(completed){showToast('Restart the preview to open a new bill.');return;}
+ const id=Number(b.dataset.add),qty=cart.get(id)||0;if(qty>=99){showToast('Maximum quantity reached');return;}
+ cart.set(id,qty+1);renderCatalog();updateBar();
+ $('service-list').querySelector(`[data-add="${id}"]`)?.focus({preventScroll:true});showToast(getService(id).name+' added');
+});
+$('sheet-body').addEventListener('click',e=>{
+ const remove=e.target.closest('[data-remove]'),step=e.target.closest('[data-step]'),method=e.target.closest('[data-method]');
+ if(remove){cart.delete(Number(remove.dataset.remove));renderBill();renderCatalog();updateBar();$('close-sheet').focus();}
+ if(step){const id=Number(step.dataset.id),next=(cart.get(id)||0)+Number(step.dataset.step);if(next>=1&&next<=99){cart.set(id,next);renderBill();renderCatalog();updateBar();const replacement=$('sheet-body').querySelector(`[data-id="${id}"][data-step="${step.dataset.step}"]`);if(replacement&&!replacement.disabled)replacement.focus({preventScroll:true});else $('close-sheet').focus();}}
+ if(method){paymentMethod=method.dataset.method;renderPayment();$('sheet-body').querySelector(`[data-method="${paymentMethod}"]`).focus();}
+});
+$('sheet-body').addEventListener('input',validatePayment);
+$('view-bill').addEventListener('click',openSheet);
+$('close-sheet').addEventListener('click',()=>view==='payment'?renderBill():closeSheet());
+$('overlay').addEventListener('click',closeSheet);
+$('sheet-action').addEventListener('click',()=>{if(view==='bill')renderPayment();else if(view==='payment')showSuccess();else{completed=false;paymentMethod='Cash';cart.clear();cart.set(1,1);cart.set(2,1);closeSheet();renderCatalog();updateBar();showToast('Preview restarted');}});
+document.addEventListener('keydown',e=>{
+ if($('sheet').hidden)return;
+ if(e.key==='Escape'){closeSheet();return;}
+ if(e.key==='Tab'){
+  const focusables=[...$('sheet').querySelectorAll('button:not(:disabled),input:not(:disabled),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+  const first=focusables[0],last=focusables.at(-1);
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ }
+});
+$('menu-toggle').addEventListener('click',()=>{const opened=$('session-menu').hidden;$('session-menu').hidden=!opened;$('menu-toggle').setAttribute('aria-expanded',String(opened));});
+$('back').addEventListener('click',()=>showToast('Preview: connect this button to your session list.'));
+renderCategories();renderCatalog();updateBar();
+</script>
+</body>
+</html>

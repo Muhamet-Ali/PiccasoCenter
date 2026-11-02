@@ -32,7 +32,7 @@ namespace Infrastructure.Services
             {
                 Id = Guid.NewGuid(),
                 NameEn = dto.NameEn.Trim(),
-                NameAr = string.Empty,
+                NameAr = dto.NameAr?.Trim() ?? string.Empty,
                 IsActive = dto.IsActive
             };
             await _categoryRepository.AddAsync(category, cancellationToken);
@@ -48,8 +48,20 @@ namespace Infrastructure.Services
                 return false;
 
             category.NameEn = dto.NameEn.Trim();
+            category.NameAr = dto.NameAr?.Trim() ?? string.Empty;
             category.IsActive = dto.IsActive;
             category.UpdatedAt = DateTime.UtcNow;
+            await _categoryRepository.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+
+        public async Task<bool> HardDeleteAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            var category = await _categoryRepository.GetTrackedByIdAsync(id, cancellationToken);
+            if (category == null) return false;
+            if (await _categoryRepository.HasServicesAsync(id, cancellationToken))
+                throw new ValidationException("This category contains services. Move or permanently delete those services first.");
+            _categoryRepository.Remove(category);
             await _categoryRepository.SaveChangesAsync(cancellationToken);
             return true;
         }

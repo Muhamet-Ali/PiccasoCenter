@@ -1,5 +1,6 @@
 ﻿@inject Microsoft.AspNetCore.Mvc.Infrastructure.IActionDescriptorCollectionProvider ActionDescriptors
 @{
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var menu = new[]
     {
@@ -19,35 +20,37 @@
         .ToHashSet(StringComparer.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ar" : "en")" dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - PicassoSystem</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@T[ViewData["Title"]?.ToString() ?? ""] - PicassoSystem</title>
+    <link rel="stylesheet" href="@(isArabic ? Url.Content("~/lib/bootstrap/dist/css/bootstrap.rtl.min.css") : Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css"))" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/admin-layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/localization.css" asp-append-version="true" />
 </head>
 <body class="admin-shell">
-    <a class="admin-skip" href="#admin-main">Skip to content</a>
+    <a class="admin-skip" href="#admin-main">@T["Skip to content"]</a>
     <header class="admin-header">
         <a class="admin-brand" asp-area="Admin" asp-controller="Home" asp-action="Index">
             <img src="~/Images/logo-header.png" alt="" width="34" height="34" />
-            <span>PICASSO <small>Salon management</small></span>
+            <span>@T["PICASSO"] <small>@T["Salon management"]</small></span>
         </a>
         <div class="admin-header-actions">
+            <partial name="_LanguageSwitcher" />
             <form asp-area="" asp-controller="Home" asp-action="Logout" method="post">
-                <button class="admin-header-button" type="submit">Sign out</button>
+                <button class="admin-header-button" type="submit">@T["Sign out"]</button>
             </form>
             <button class="admin-header-button admin-menu-toggle" id="admin-menu-toggle" type="button" aria-controls="admin-sidebar" aria-expanded="false">
-                <span aria-hidden="true">☰</span> <span>Menu</span>
+                <span aria-hidden="true">☰</span> <span>@T["Menu"]</span>
             </button>
         </div>
     </header>
-    <button class="admin-menu-backdrop" id="admin-menu-backdrop" type="button" hidden tabindex="-1" aria-label="Close menu"></button>
+    <button class="admin-menu-backdrop" id="admin-menu-backdrop" type="button" hidden tabindex="-1" aria-label="@T["Close menu"]"></button>
     <aside class="admin-sidebar" id="admin-sidebar">
-        <div class="admin-nav-heading">Workspace</div>
-        <nav aria-label="Main navigation">
+        <div class="admin-nav-heading">@T["Workspace"]</div>
+        <nav aria-label="@T["Main navigation"]">
             @foreach (var item in menu)
             {
                 var available = actions.Contains(item.Controller);
@@ -56,7 +59,7 @@
                    href="@(available ? Url.Action("Index", item.Controller, new { area = "Admin" }) : null)"
                    aria-current="@(active ? "page" : null)"
                    aria-disabled="@(available ? null : "true")"
-                  >@item.English</a>
+                  >@T[item.English]</a>
             }
         </nav>
     </aside>
@@ -65,6 +68,7 @@
     </main>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ClientTranslations" />
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <script src="~/js/admin-layout.js" asp-append-version="true"></script>

@@ -6,12 +6,15 @@ namespace Application.DTOs.Reports
 
     public class ReportRequestDto
     {
-        [EnumDataType(typeof(ReportType))]
+        [EnumDataType(typeof(ReportType), ErrorMessage = "The field {0} is invalid.")]
+        [Display(Name = "Type")]
         public ReportType Type { get; set; }
         public DateOnly? Date { get; set; }
-        [Range(1, 12)]
+        [Range(1, 12, ErrorMessage = "The field {0} must be between {1} and {2}.")]
+        [Display(Name = "Month")]
         public int? Month { get; set; }
-        [Range(1900, 9998)]
+        [Range(1900, 9998, ErrorMessage = "The field {0} must be between {1} and {2}.")]
+        [Display(Name = "Year")]
         public int? Year { get; set; }
     }
 }

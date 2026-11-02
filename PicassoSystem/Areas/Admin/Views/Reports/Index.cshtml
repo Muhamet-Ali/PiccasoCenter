@@ -4,15 +4,15 @@
 }
 <link rel="stylesheet" href="~/css/admin-reports.css" asp-append-version="true" />
 
-<h1>Reports</h1>
-<p class="text-muted mb-4">Revenue and collections by calendar period. All dates use Abu Dhabi time (UTC+4).</p>
+<h1>@T["Reports"]</h1>
+<p class="text-muted mb-4">@T["Revenue and collections by calendar period. All dates use Abu Dhabi time (UTC+4)."]</p>
 <div class="d-flex flex-wrap align-items-center gap-3">
-    <article class="card p-3 report-tax-total" aria-label="Total VAT collected">
-        <span>Total VAT collected</span>
-        <strong>@Model.ToString("N2", CultureInfo.GetCultureInfo("en"))</strong>
-        <small class="text-muted">All completed transactions to date</small>
+    <article class="card p-3 report-tax-total" aria-label="@T["Total VAT collected"]">
+        <span>@T["Total VAT collected"]</span>
+        <strong>@Model.ToString("N2", CultureInfo.CurrentCulture)</strong>
+        <small class="text-muted">@T["All completed transactions to date"]</small>
     </article>
-    <a asp-action="Report" asp-route-type="Daily" class="btn btn-primary">Daily Report</a>
-    <a asp-action="Report" asp-route-type="Monthly" class="btn btn-primary">Monthly Report</a>
-    <a asp-action="Report" asp-route-type="Yearly" class="btn btn-primary">Yearly Report</a>
+    <a asp-action="Report" asp-route-type="Daily" class="btn btn-primary">@T["Daily Report"]</a>
+    <a asp-action="Report" asp-route-type="Monthly" class="btn btn-primary">@T["Monthly Report"]</a>
+    <a asp-action="Report" asp-route-type="Yearly" class="btn btn-primary">@T["Yearly Report"]</a>
 </div>

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc;
 using PicassoSystem.Models;
 using System.Diagnostics;
@@ -10,14 +11,16 @@ namespace PicassoSystem.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly IStringLocalizer<SharedResource> _text;
         private readonly ILogger<HomeController> _logger;
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
 
         public HomeController(ILogger<HomeController> logger,
             UserManager<AppUser> userManager,
-            SignInManager<AppUser> signInManager)
+            SignInManager<AppUser> signInManager, IStringLocalizer<SharedResource> text)
         {
+            _text = text;
             _logger = logger;
             _userManager = userManager;
             _signInManager = signInManager;
@@ -80,7 +83,7 @@ namespace PicassoSystem.Controllers
             }
 
             ModelState.AddModelError(string.Empty,
-                "Unable to sign in. Check your credentials or try again later.");
+                _text["Unable to sign in. Check your credentials or try again later."]);
             return View(model);
         }
 

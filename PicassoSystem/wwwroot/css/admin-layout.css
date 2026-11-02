@@ -16,6 +16,24 @@
 }
 .admin-shell a { color: inherit; }
 .admin-shell button { font: inherit; }
+.admin-shell .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border-radius: 7px; padding: .55rem .9rem; white-space: normal; }
+.admin-shell .btn-primary { --bs-btn-bg: var(--green); --bs-btn-border-color: var(--green); --bs-btn-hover-bg: #304437; --bs-btn-hover-border-color: #304437; --bs-btn-active-bg: #304437; --bs-btn-active-border-color: #304437; --bs-btn-disabled-bg: var(--green); --bs-btn-disabled-border-color: var(--green); background: var(--green); border-color: var(--green); color: white; }
+.admin-shell .btn-primary:hover, .admin-shell .btn-primary:active { background: #304437; border-color: #304437; color: white; }
+.admin-shell .btn-outline-primary, .admin-shell .btn-secondary, .admin-shell .btn-outline-secondary { --bs-btn-color: var(--green); --bs-btn-border-color: var(--line); --bs-btn-hover-bg: var(--sand); --bs-btn-hover-color: var(--green); --bs-btn-hover-border-color: var(--green); --bs-btn-active-bg: var(--sand); --bs-btn-active-color: var(--green); --bs-btn-active-border-color: var(--green); background: var(--card); border-color: var(--line); color: var(--green); }
+.admin-shell .btn-outline-primary:hover, .admin-shell .btn-secondary:hover, .admin-shell .btn-outline-secondary:hover { background: var(--sand); border-color: var(--green); color: var(--green); }
+.admin-shell .btn:focus-visible { box-shadow: 0 0 0 .2rem rgb(62 85 69 / 20%); }
+.admin-shell .btn-danger { color: white; }
+.admin-shell .btn-outline-danger { color: #a13627; }
+.admin-shell .form-control:focus, .admin-shell .form-select:focus { border-color: var(--green); box-shadow: 0 0 0 .2rem rgb(62 85 69 / 15%); }
+.admin-shell .form-check-input:checked { background-color: var(--green); border-color: var(--green); }
+.action-add, .action-save, .action-edit, .action-back, .action-cancel { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.action-add::before { content: "+"; font-size: 1.2em; line-height: 1; }
+.action-save::before { content: "\2713"; }
+.action-edit::before { content: "\270e"; }
+.action-back::before { content: "\2190"; }
+.action-cancel::before { content: "\00d7"; }
+html[dir="rtl"] .action-back::before { transform: scaleX(-1); }
+.form-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
 .admin-header {
     height: var(--header-height);
     position: sticky;
@@ -53,6 +71,11 @@
 .admin-nav-link { display: block; border-radius: 8px; padding: 11px 13px; text-decoration: none; font-size: 13px; }
 .admin-nav-link:hover { color: var(--green); background: var(--sand); }
 .admin-nav-link.is-active { background: var(--green); color: white; font-weight: 600; }
+.barber-nav-appointments { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.barber-appointment-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; padding: 2px 6px; border-radius: 20px; background: var(--sand); color: var(--green); font-size: 11px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.barber-appointment-badge.has-upcoming { background: var(--green); color: white; }
+.admin-nav-link.is-active .barber-appointment-badge { background: var(--card); color: var(--green); }
+.barber-appointment-badge[hidden] { display: none; }
 .admin-nav-link[aria-disabled="true"] { opacity: .5; cursor: default; background: transparent; }
 .admin-main { margin-left: var(--sidebar-width); padding: 24px 26px; min-width: 0; }
 .admin-menu-toggle { display: none; }

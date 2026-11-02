@@ -1,0 +1,10 @@
+@model int
+@{
+    var active = string.Equals(ViewContext.RouteData.Values["area"]?.ToString(), "Berber", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Appointments", StringComparison.OrdinalIgnoreCase);
+}
+<a class="admin-nav-link barber-nav-appointments @(active ? "is-active" : "")" asp-area="Berber" asp-controller="Appointments" asp-action="Index" aria-current="@(active ? "page" : null)"
+   data-appointment-count-url="@Url.Action("Count", "Appointments", new { area = "Berber" })" data-appointment-total="@Model.ToString(CultureInfo.InvariantCulture)">
+    <span>@T["My appointments"]</span>
+    <span class="barber-appointment-badge @(Model > 0 ? "has-upcoming" : "")" data-barber-appointment-count aria-label="@T["Upcoming appointments"]">@Model</span>
+</a>

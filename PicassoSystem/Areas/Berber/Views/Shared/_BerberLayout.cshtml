@@ -1,29 +1,60 @@
 @{
     var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var isDashboard = string.Equals(ViewContext.RouteData.Values["area"]?.ToString(), "Berber", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
 <html lang="@(isArabic ? "ar" : "en")" dir="@(isArabic ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - PicassoSystem</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@T[ViewData["Title"]?.ToString() ?? ""] - PicassoSystem</title>
+    <link rel="stylesheet" href="@(isArabic ? Url.Content("~/lib/bootstrap/dist/css/bootstrap.rtl.min.css") : Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css"))" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/localization.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/barber-layout.css" asp-append-version="true" />
 </head>
-<body>
-    <header class="border-bottom mb-3">
-        <nav class="navbar navbar-light bg-white">
-            <div class="container">
-                <a class="navbar-brand" asp-area="Berber" asp-controller="Home" asp-action="Index">PicassoSystem</a>
-            </div>
+<body class="admin-shell barber-shell">
+    <a class="admin-skip" href="#admin-main">@T["Skip to content"]</a>
+    <header class="admin-header">
+        <a class="admin-brand" asp-area="Berber" asp-controller="Home" asp-action="Index">
+            <img src="~/Images/logo-header.png" alt="" width="34" height="34" />
+            <span>@T["PICASSO"] <small>@T["Barber panel"]</small></span>
+        </a>
+        <nav class="barber-header-nav" aria-label="@T["Page navigation"]">
+            <a class="barber-header-nav-link @(isDashboard ? "is-active" : "")" asp-area="Berber" asp-controller="Home" asp-action="Index" aria-current="@(isDashboard ? "page" : null)">@T["Dashboard"]</a>
+            <a class="barber-header-nav-link @(string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Sessions", StringComparison.OrdinalIgnoreCase) ? "is-active" : "")" asp-area="Berber" asp-controller="Sessions" asp-action="Index">@T["Session"]</a>
+            @await Component.InvokeAsync("BarberAppointmentBadge", new { header = true })
         </nav>
+        <div class="admin-header-actions">
+            <partial name="_LanguageSwitcher" />
+            <form asp-area="" asp-controller="Home" asp-action="Logout" method="post">
+                <button class="admin-header-button" type="submit">@T["Sign out"]</button>
+            </form>
+            <button class="admin-header-button admin-menu-toggle" id="admin-menu-toggle" type="button" aria-label="@T["Menu"]" aria-controls="admin-sidebar" aria-expanded="false">
+                <span aria-hidden="true">☰</span> <span class="barber-menu-label">@T["Menu"]</span>
+            </button>
+        </div>
     </header>
-    <main class="container pb-3">
+    <button class="admin-menu-backdrop" id="admin-menu-backdrop" type="button" hidden tabindex="-1" aria-label="@T["Close menu"]"></button>
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-nav-heading">@T["Your workspace"]</div>
+        <nav aria-label="@T["Main navigation"]">
+            <a class="admin-nav-link @(isDashboard ? "is-active" : "")" asp-area="Berber" asp-controller="Home" asp-action="Index" aria-current="@(isDashboard ? "page" : null)">@T["Dashboard"]</a>
+            <a class="admin-nav-link @(string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Sessions", StringComparison.OrdinalIgnoreCase) ? "is-active" : "")" asp-area="Berber" asp-controller="Sessions" asp-action="Index">@T["Session"]</a>
+            @await Component.InvokeAsync("BarberAppointmentBadge")
+        </nav>
+    </aside>
+    <main class="admin-main" id="admin-main" tabindex="-1">
         @RenderBody()
     </main>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ClientTranslations" />
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/admin-layout.js" asp-append-version="true"></script>
+    <script src="~/js/barber-appointments.js" asp-append-version="true"></script>
 </body>
 </html>

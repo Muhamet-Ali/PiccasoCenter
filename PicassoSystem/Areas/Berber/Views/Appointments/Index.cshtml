@@ -1,0 +1,40 @@
+@model IReadOnlyList<Application.DTOs.Appointments.AppointmentListDto>
+@{ ViewData["Title"] = "My appointments"; var message = TempData["AppointmentMessage"] as string; }
+<link rel="stylesheet" href="~/css/barber-appointments.css" asp-append-version="true" />
+<section class="barber-appointments" id="barber-appointments" aria-labelledby="appointments-title"
+         data-list-url="@Url.Action("Upcoming")" data-delete-url="@Url.Action("Delete")">
+    <header class="ba-heading">
+        <p class="ba-eyebrow">@T["Your schedule"]</p>
+        <h1 id="appointments-title">@T["My appointments"]</h1>
+        <p>@T["Only your upcoming appointments. Abu Dhabi time (UTC+4)."]</p>
+        <span class="ba-summary" id="appointments-summary">@T["{0} upcoming appointments", Model.Count]</span>
+    </header>
+    <div id="appointment-request-token" hidden>@Html.AntiForgeryToken()</div>
+    <p class="ba-message" id="appointments-message" role="status" aria-live="polite" hidden="@(message == null)">@(message == null ? "" : T[message].Value)</p>
+    <div class="ba-list" id="barber-appointment-list">
+        @foreach (var appointment in Model)
+        {
+            var start = appointment.StartsAt.AddHours(4);
+            var end = appointment.EndsAt.AddHours(4);
+            <article class="ba-card" data-appointment-id="@appointment.Id" data-starts-at="@appointment.StartsAt.ToString("O")">
+                <div class="ba-date" aria-hidden="true"><strong>@start.ToString("dd")</strong><span>@start.ToString("MMM")</span></div>
+                <div class="ba-details">
+                    <h2><time datetime="@appointment.StartsAt.ToString("O")">@start.ToString("dddd, dd MMM yyyy")</time></h2>
+                    <p class="ba-time">@start.ToString("HH:mm") &ndash; @end.ToString("HH:mm")</p>
+                </div>
+                <form asp-action="Delete" method="post" class="ba-delete-form">
+                    <input type="hidden" name="id" value="@appointment.Id" />
+                    <button type="submit" class="ba-delete" aria-label="@T["Delete appointment on {0}", start.ToString("dd MMM yyyy HH:mm")]">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7" /></svg>
+                        @T["Delete"]
+                    </button>
+                </form>
+            </article>
+        }
+    </div>
+    <div class="ba-empty" id="appointments-empty" hidden="@(Model.Count > 0)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z" /><path d="m8 15 3 3 5-5" /></svg>
+        <h2>@T["No upcoming appointments"]</h2>
+        <p>@T["Your next assigned appointment will appear here."]</p>
+    </div>
+</section>

@@ -3,19 +3,21 @@
     ViewData["Title"] = "Delete barber";
 }
 
-<h1 class="mb-4">Delete barber</h1>
+<h1 class="mb-4">@T["Delete barber"]</h1>
 <div class="card p-4">
     <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <p>Are you sure you want to deactivate this barber?</p>
+    <p>@T["Are you sure you want to deactivate this barber?"]</p>
     <dl>
-        <dt>Name</dt>
+        <dt>@T["Name"]</dt>
         <dd>@Model.Name</dd>
-        <dt>Username</dt>
+        <dt>@T["Username"]</dt>
         <dd>@Model.UserName</dd>
     </dl>
-    <p class="text-muted">The barber's sign-in account will be disabled. Previous invoices and transactions will be preserved. The barber will remain in the list as inactive.</p>
+    <p class="text-muted">@T["The barber's sign-in account will be disabled. Previous invoices and transactions will be preserved. The barber will remain in the list as inactive."]</p>
     <form asp-action="Delete" asp-route-id="@ViewData["EmployeeId"]" method="post">
-        <button type="submit" class="btn btn-danger">Delete barber</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">@T["Delete barber"]</button>
+            <a asp-action="Index" class="btn btn-outline-secondary action-cancel">@T["Cancel"]</a>
+        </div>
     </form>
 </div>

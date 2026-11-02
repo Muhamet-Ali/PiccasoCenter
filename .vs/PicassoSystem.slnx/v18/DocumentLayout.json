@@ -1,16 +1,7 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\aliaa\\source\\repos\\PicassoSystem\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{5872AEB3-BAA3-FE31-B0EB-0FB6DBEDCF83}|Infrastructure\\Infrastructure.csproj|c:\\users\\aliaa\\source\\repos\\picassosystem\\infrastructure\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5872AEB3-BAA3-FE31-B0EB-0FB6DBEDCF83}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5872AEB3-BAA3-FE31-B0EB-0FB6DBEDCF83}|Infrastructure\\Infrastructure.csproj|c:\\users\\aliaa\\source\\repos\\picassosystem\\infrastructure\\repositories\\reportrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5872AEB3-BAA3-FE31-B0EB-0FB6DBEDCF83}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\repositories\\reportrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -18,37 +9,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": -1,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ReportRepository.cs",
-              "DocumentMoniker": "C:\\Users\\aliaa\\source\\repos\\PicassoSystem\\Infrastructure\\Repositories\\ReportRepository.cs",
-              "RelativeDocumentMoniker": "Infrastructure\\Repositories\\ReportRepository.cs",
-              "ToolTip": "C:\\Users\\aliaa\\source\\repos\\PicassoSystem\\Infrastructure\\Repositories\\ReportRepository.cs",
-              "RelativeToolTip": "Infrastructure\\Repositories\\ReportRepository.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAYwDsAAABGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T19:59:52.252Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ReportService.cs",
-              "DocumentMoniker": "C:\\Users\\aliaa\\source\\repos\\PicassoSystem\\Infrastructure\\Services\\ReportService.cs",
-              "RelativeDocumentMoniker": "Infrastructure\\Services\\ReportService.cs",
-              "ToolTip": "C:\\Users\\aliaa\\source\\repos\\PicassoSystem\\Infrastructure\\Services\\ReportService.cs",
-              "RelativeToolTip": "Infrastructure\\Services\\ReportService.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAACsAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-27T19:58:04.264Z",
-              "EditorCaption": ""
-            },
-            {
               "$type": "Bookmark",
-              "Name": "ST:4:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+              "Name": "ST:2:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
             },
             {
               "$type": "Bookmark",

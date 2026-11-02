@@ -34,7 +34,7 @@ namespace Infrastructure.Services
             {
                 Id = Guid.NewGuid(),
                 NameEn = dto.NameEn.Trim(),
-                NameAr = string.Empty,
+                NameAr = dto.NameAr?.Trim() ?? string.Empty,
                 ServiceCategoryId = dto.ServiceCategoryId,
                 Price = dto.Price,
                 IsActive = dto.IsActive
@@ -51,7 +51,11 @@ namespace Infrastructure.Services
                 return false;
 
             await ValidateAsync(dto, cancellationToken);
+            if ((service.NameEn != dto.NameEn.Trim() || service.NameAr != (dto.NameAr?.Trim() ?? string.Empty))
+                && await _serviceRepository.HasHistoryAsync(id, cancellationToken))
+                throw new ValidationException("This service has historical transactions. Its names cannot be changed; create a new service instead.");
             service.NameEn = dto.NameEn.Trim();
+            service.NameAr = dto.NameAr?.Trim() ?? string.Empty;
             service.ServiceCategoryId = dto.ServiceCategoryId;
             service.Price = dto.Price;
             service.IsActive = dto.IsActive;
@@ -68,6 +72,17 @@ namespace Infrastructure.Services
 
             service.IsActive = false;
             service.UpdatedAt = DateTime.UtcNow;
+            await _serviceRepository.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+
+        public async Task<bool> HardDeleteAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            var service = await _serviceRepository.GetTrackedByIdAsync(id, cancellationToken);
+            if (service == null) return false;
+            if (await _serviceRepository.IsInUseAsync(id, cancellationToken))
+                throw new ValidationException("This service is used in a session and cannot be permanently deleted. Deactivate it instead.");
+            _serviceRepository.Remove(service);
             await _serviceRepository.SaveChangesAsync(cancellationToken);
             return true;
         }

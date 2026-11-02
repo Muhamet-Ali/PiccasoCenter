@@ -9,6 +9,9 @@ namespace Application.Interfaces.Repositories
         Task<ServiceEditDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
         Task<Service?> GetTrackedByIdAsync(Guid id, CancellationToken cancellationToken = default);
         Task AddAsync(Service service, CancellationToken cancellationToken = default);
+        Task<bool> IsInUseAsync(Guid id, CancellationToken cancellationToken = default);
+        Task<bool> HasHistoryAsync(Guid id, CancellationToken cancellationToken = default);
+        void Remove(Service service);
         Task SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }

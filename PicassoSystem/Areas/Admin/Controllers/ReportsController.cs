@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Localization;
 using Application.DTOs.Reports;
 using Application.Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -12,10 +13,12 @@ namespace PicassoSystem.Areas.Admin.Controllers
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public class ReportsController : Controller
     {
+        private readonly IStringLocalizer<SharedResource> _text;
         private readonly IReportService _reportService;
 
-        public ReportsController(IReportService reportService)
+        public ReportsController(IReportService reportService, IStringLocalizer<SharedResource> text)
         {
+            _text = text;
             _reportService = reportService;
         }
 
@@ -38,7 +41,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
                 }
                 catch (ValidationException exception)
                 {
-                    ModelState.AddModelError(string.Empty, exception.Message);
+                    ModelState.AddModelError(string.Empty, _text[exception.Message]);
                 }
             }
             return View(model);

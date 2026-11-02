@@ -3,12 +3,14 @@
     ViewData["Title"] = "Create service category";
 }
 
-<h1 class="mb-4">Create service category</h1>
+<h1 class="mb-4">@T["Create service category"]</h1>
 <div class="card p-4">
     <form asp-action="Create" method="post">
         <partial name="_CategoryFields" model="Model" />
-        <button type="submit" class="btn btn-primary">Create category</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary action-add">@T["Create category"]</button>
+            <a asp-action="Index" class="btn btn-outline-secondary action-cancel">@T["Cancel"]</a>
+        </div>
     </form>
 </div>
 @section Scripts {

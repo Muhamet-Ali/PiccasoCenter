@@ -14,6 +14,11 @@
         },
         "runtime": {
           "PicassoSystem.dll": {}
+        },
+        "resources": {
+          "ar/PicassoSystem.resources.dll": {
+            "locale": "ar"
+          }
         }
       },
       "Azure.Core/1.41.0": {

@@ -49,8 +49,10 @@ namespace Infrastructure.Services
             var end = periodEnd > nowLocal ? nowLocal : periodEnd;
             var startUtc = DateTime.SpecifyKind(start.AddHours(-4), DateTimeKind.Utc);
             var endUtc = DateTime.SpecifyKind(end.AddHours(-4), DateTimeKind.Utc);
+            // Alt raporlar hesap tamamlama/silme işlemleri arasında farklı veri kümeleri görmez.
+            await using var transaction = await _reportRepository.BeginReadTransactionAsync(cancellationToken);
             var revenue = await _reportRepository.GetRevenueAsync(request.Type, startUtc, endUtc, cancellationToken);
-            var payments = await _reportRepository.GetPaymentsAsync(request.Type, startUtc, endUtc, cancellationToken);
+            var payments = await _reportRepository.GetPaymentsAsync(request.Type, startUtc, endUtc, nowUtc, cancellationToken);
             var employees = await _reportRepository.GetEmployeeRevenueAsync(startUtc, endUtc, cancellationToken);
             var quantities = await _reportRepository.GetEmployeeQuantitiesAsync(startUtc, endUtc, cancellationToken);
             var quantityByEmployee = quantities.ToDictionary(item => item.EmployeeId, item => item.TotalQuantity);
@@ -58,7 +60,7 @@ namespace Infrastructure.Services
                 employee.TotalQuantity = quantityByEmployee.GetValueOrDefault(employee.EmployeeId);
             var mostQuantity = employees.Select(item => item.TotalQuantity).DefaultIfEmpty(0).Max();
             var topServices = await _reportRepository.GetTopServicesAsync(startUtc, endUtc, cancellationToken);
-            var busyHours = await _reportRepository.GetBusyHoursAsync(startUtc, endUtc, cancellationToken);
+            var busyHours = await _reportRepository.GetBusyHoursAsync(startUtc, endUtc, nowUtc, cancellationToken);
             var revenueByBucket = revenue.ToDictionary(item => item.Bucket);
             var paymentsByBucket = payments.ToDictionary(item => item.Bucket);
             var buckets = new List<ReportBucketDto>();
@@ -88,12 +90,18 @@ namespace Infrastructure.Services
                 };
             }
 
+            var collectedAmount = buckets.Sum(item => item.Cash + item.Card);
+            // İşletme içi ayırma tahsilata uygulanır; kayıtlı KDV ve fiyat hesaplarına katılmaz.
+            var allocatedAmount = decimal.Round(collectedAmount * 0.05m, 2, MidpointRounding.AwayFromZero);
             return new ReportDto
             {
                 Request = new ReportRequestDto { Type = request.Type, Date = date, Month = month, Year = year },
                 StartsAtLocal = start,
                 EndsAtLocal = end,
                 IsPartial = end < periodEnd,
+                CollectedAmount = collectedAmount,
+                AllocatedAmount = allocatedAmount,
+                AmountAfterAllocation = collectedAmount - allocatedAmount,
                 Buckets = buckets,
                 Employees = employees,
                 MostServicesEmployees = employees.Where(item => mostQuantity > 0 && item.TotalQuantity == mostQuantity).ToList(),

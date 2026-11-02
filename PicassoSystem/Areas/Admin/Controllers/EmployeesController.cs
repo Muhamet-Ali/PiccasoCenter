@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Localization;
 using Application.Interfaces.Services;
 using Application.DTOs.Employees;
 using Microsoft.AspNetCore.Authorization;
@@ -10,10 +11,12 @@ namespace PicassoSystem.Areas.Admin.Controllers
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public class EmployeesController : Controller
     {
+        private readonly IStringLocalizer<SharedResource> _text;
         private readonly IEmployeeService _employeeService;
 
-        public EmployeesController(IEmployeeService employeeService)
+        public EmployeesController(IEmployeeService employeeService, IStringLocalizer<SharedResource> text)
         {
+            _text = text;
             _employeeService = employeeService;
         }
 
@@ -56,7 +59,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             }
 
             foreach (var error in result.Errors)
-                ModelState.AddModelError(string.Empty, error.Description);
+                ModelState.AddModelError(string.Empty, !string.IsNullOrEmpty(error.Code) && !_text[error.Code].ResourceNotFound ? _text[error.Code] : _text[error.Description]);
 
             ViewData["EmployeeId"] = id;
             return View("Delete", model);
@@ -67,7 +70,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         public async Task<IActionResult> Create(EmployeeEditDto model, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrEmpty(model.Password))
-                ModelState.AddModelError(nameof(model.Password), "Password is required.");
+                ModelState.AddModelError(nameof(model.Password), _text["Password is required."]);
 
             if (ModelState.IsValid)
             {
@@ -78,7 +81,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
                     return RedirectToAction(nameof(Index));
                 }
                 foreach (var error in result.Errors)
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    ModelState.AddModelError(string.Empty, !string.IsNullOrEmpty(error.Code) && !_text[error.Code].ResourceNotFound ? _text[error.Code] : _text[error.Description]);
             }
 
             model.Password = null;
@@ -112,7 +115,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
                     return RedirectToAction(nameof(Index));
                 }
                 foreach (var error in result.Errors)
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    ModelState.AddModelError(string.Empty, !string.IsNullOrEmpty(error.Code) && !_text[error.Code].ResourceNotFound ? _text[error.Code] : _text[error.Description]);
             }
 
             model.Password = null;

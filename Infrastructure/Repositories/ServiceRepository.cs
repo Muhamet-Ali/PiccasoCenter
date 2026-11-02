@@ -24,7 +24,9 @@ namespace Infrastructure.Repositories
                 {
                     Id = service.Id,
                     NameEn = service.NameEn,
+                    NameAr = service.NameAr,
                     CategoryName = service.ServiceCategory.NameEn,
+                    CategoryNameAr = service.ServiceCategory.NameAr,
                     Price = service.Price,
                     IsActive = service.IsActive
                 })
@@ -38,6 +40,7 @@ namespace Infrastructure.Repositories
                 .Select(service => new ServiceEditDto
                 {
                     NameEn = service.NameEn,
+                    NameAr = service.NameAr,
                     ServiceCategoryId = service.ServiceCategoryId,
                     Price = service.Price,
                     IsActive = service.IsActive
@@ -53,6 +56,19 @@ namespace Infrastructure.Repositories
         public async Task AddAsync(Service service, CancellationToken cancellationToken = default)
         {
             await _context.Services.AddAsync(service, cancellationToken);
+        }
+
+        public async Task<bool> IsInUseAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return await _context.ServiceSessionItems.AsNoTracking()
+                .AnyAsync(item => item.ServiceId == id, cancellationToken);
+        }
+
+        public void Remove(Service service) { _context.Services.Remove(service); }
+        public async Task<bool> HasHistoryAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return await _context.ServiceSessionItems.AsNoTracking().AnyAsync(item => item.ServiceId == id
+                && (item.ServiceSession.Status != Domain.Enums.ServiceSessionStatus.Open || item.ServiceSession.Invoice != null), cancellationToken);
         }
 
         public async Task SaveChangesAsync(CancellationToken cancellationToken = default)

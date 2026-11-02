@@ -9,5 +9,6 @@ namespace Application.Interfaces.Services
         Task<Guid> CreateAsync(ServiceEditDto dto, CancellationToken cancellationToken = default);
         Task<bool> UpdateAsync(Guid id, ServiceEditDto dto, CancellationToken cancellationToken = default);
         Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default);
+        Task<bool> HardDeleteAsync(Guid id, CancellationToken cancellationToken = default);
     }
 }

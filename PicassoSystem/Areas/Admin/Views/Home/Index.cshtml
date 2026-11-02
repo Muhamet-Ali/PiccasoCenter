@@ -1,38 +1,50 @@
 ﻿@model PicassoSystem.Models.AdminDashboardViewModel
-@inject Microsoft.AspNetCore.Mvc.Infrastructure.IActionDescriptorCollectionProvider ActionDescriptors
 @{
-    var displayCulture = CultureInfo.GetCultureInfo("en");
+    var displayCulture = CultureInfo.CurrentCulture;
     ViewData["Title"] = "Dashboard";
-    string? PageUrl(string controller, string action)
-    {
-        var exists = ActionDescriptors.ActionDescriptors.Items
-            .OfType<Microsoft.AspNetCore.Mvc.Controllers.ControllerActionDescriptor>()
-            .Any(item => item.ControllerName == controller && item.ActionName == action
-                && item.RouteValues.TryGetValue("area", out var area) && area == "Admin");
-        return exists ? Url.Action(action, controller, new { area = "Admin" }) : null;
-    }
 }
 <link rel="stylesheet" href="~/css/admin-dashboard.css" asp-append-version="true" />
-<div class="admin-dashboard" id="admin-dashboard" lang="en" dir="ltr">
+<div class="admin-dashboard" id="admin-dashboard" lang="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ar" : "en")" dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
 <div class="dashboard">
 
   <div class="page-title">
-    <div><p class="eyebrow">Salon overview</p><h1>Dashboard</h1><p class="subtitle">Your salon’s revenue, invoices and team at a glance.</p></div>
-    <a class="create-appointment" href="@PageUrl("Appointments", "Create")" aria-disabled="@(PageUrl("Appointments", "Create") == null ? "true" : null)"><span aria-hidden="true">+</span> <span>Create appointment</span></a>
+    <div><p class="eyebrow">@T["Salon overview"]</p><h1>@T["Dashboard"]</h1><p class="subtitle">@T["Your salon’s revenue, invoices and team at a glance."]</p></div>
+    <a class="create-appointment" asp-area="Admin" asp-controller="Appointments" asp-action="Index"><span aria-hidden="true">+</span> <span>@T["Create appointment"]</span></a>
   </div>
-  <section class="stats" aria-label="Salon overview">
-    <article class="stat primary"><p class="stat-label">Total revenue</p><div class="value"><bdi>@Model.Summary.GrossRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">Including VAT</p></article>
-    <article class="stat"><p class="stat-label">Total VAT</p><div class="value"><bdi>@Model.Summary.TotalTax.ToString("N2", displayCulture)</bdi></div><p class="stat-note">VAT recorded on completed invoices</p></article>
-    <article class="stat"><p class="stat-label">Revenue before VAT</p><div class="value"><bdi>@Model.Summary.EmployeeRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">Service revenue, excluding VAT</p></article>
-    <article class="stat"><p class="stat-label">Total invoices</p><div class="value"><bdi>@Model.Summary.InvoiceCount.ToString("N0", displayCulture)</bdi></div><p class="stat-note">Invoices from completed visits</p></article>
+  @if (TempData["Success"] is string success)
+  { <div class="alert alert-success" role="status">@T[success]</div> }
+  @if (Model.TaxRateError != null)
+  { <div class="alert alert-danger" role="alert">@Model.TaxRateError</div> }
+  <section class="stats" aria-label="@T["Salon overview"]">
+    <article class="stat primary"><p class="stat-label">@T["Total revenue"]</p><div class="value"><bdi>@Model.Summary.GrossRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">@T["Including VAT"]</p></article>
+    <article class="stat">
+      <p class="stat-label">@T["Total VAT"]</p>
+      <div class="value"><bdi>@Model.Summary.TotalTax.ToString("N2", displayCulture)</bdi></div>
+      <p class="stat-note">@T["VAT recorded on completed invoices"]</p>
+      <div class="tax-rate-row"><span>@T["Current VAT rate"]: <strong id="current-tax-rate"><bdi>@(Model.CurrentTaxRate.HasValue ? Model.CurrentTaxRate.Value.ToString("0.##", displayCulture) + "%" : "—")</bdi></strong></span><button type="button" id="tax-rate-update">@T["Update"]</button></div>
+      <p class="stat-note">@T["Applies to new invoices only."]</p>
+    </article>
+    <article class="stat"><p class="stat-label">@T["Revenue before VAT"]</p><div class="value"><bdi>@Model.Summary.EmployeeRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">@T["Service revenue, excluding VAT"]</p></article>
+    <article class="stat"><p class="stat-label">@T["Total invoices"]</p><div class="value"><bdi>@Model.Summary.InvoiceCount.ToString("N0", displayCulture)</bdi></div><p class="stat-note">@T["Invoices from completed visits"]</p></article>
   </section>
+  <dialog id="tax-rate-dialog" class="tax-rate-dialog" aria-labelledby="tax-rate-title" data-open="@(ViewData["OpenTaxRateEditor"] is true ? "true" : "false")">
+    <form asp-area="Admin" asp-controller="Home" asp-action="UpdateTaxRate" method="post">
+      <h2 id="tax-rate-title">@T["Update VAT rate"]</h2>
+      <p>@T["The new rate applies to future invoices. Existing invoices and payments remain unchanged."]</p>
+      <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+      <label asp-for="TaxRateForm.TaxRate" class="form-label"></label>
+      <input asp-for="TaxRateForm.TaxRate" class="form-control" type="number" min="0" max="100" step="0.01" required />
+      <span asp-validation-for="TaxRateForm.TaxRate" class="text-danger"></span>
+      <div class="tax-rate-actions"><button type="button" id="tax-rate-cancel">@T["Cancel"]</button><button type="submit">@T["Save changes"]</button></div>
+    </form>
+  </dialog>
 
   <div class="content">
-    <section class="panel"><div class="panel-heading"><div><h2>Recent invoices</h2><p>The five most recently issued invoices.</p></div><span class="badge">Latest 5</span></div>
-      <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Employee</th><th>Issued (UTC)</th><th class="amount">Total incl. VAT</th></tr></thead><tbody>
+    <section class="panel"><div class="panel-heading"><div><h2>@T["Recent invoices"]</h2><p>@T["The five most recently issued invoices."]</p></div><span class="badge">@T["Latest 5"]</span></div>
+      <div class="table-wrap"><table><thead><tr><th>@T["Invoice"]</th><th>@T["Employee"]</th><th>@T["Issued (UTC)"]</th><th class="amount">@T["Total incl. VAT"]</th></tr></thead><tbody>
 @if (Model.LatestInvoices.Count == 0)
 {
-    <tr><td colspan="4">No invoices yet.</td></tr>
+    <tr><td colspan="4">@T["No invoices yet."]</td></tr>
 }
 @foreach (var invoice in Model.LatestInvoices)
 {
@@ -43,13 +55,13 @@
         <td class="amount"><bdi>@invoice.TotalAmount.ToString("N2", displayCulture)</bdi></td>
     </tr>
 }
-</tbody></table></div><div class="panel-footer">Invoice totals include VAT.</div>
+</tbody></table></div><div class="panel-footer">@T["Invoice totals include VAT."]</div>
     </section>
-    <section class="panel"><div class="panel-heading"><div><h2>Top employees</h2><p>By completed invoice count this month.</p></div><span class="badge"><bdi data-dashboard-month="@Model.RankingMonth.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)">@Model.RankingMonth.ToString("MMMM yyyy", displayCulture)</bdi></span></div>
+    <section class="panel"><div class="panel-heading"><div><h2>@T["Top employees"]</h2><p>@T["By completed invoice count this month."]</p></div><span class="badge"><bdi data-dashboard-month="@Model.RankingMonth.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)">@Model.RankingMonth.ToString("MMMM yyyy", displayCulture)</bdi></span></div>
       <ol class="ranking">
 @if (Model.TopEmployees.Count == 0)
 {
-    <li>No completed invoices this month.</li>
+    <li>@T["No completed invoices this month."]</li>
 }
 @for (var index = 0; index < Model.TopEmployees.Count; index++)
 {
@@ -58,12 +70,15 @@
         <span class="rank">@(index + 1)</span>
         <span class="avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(employee.EmployeeName) ? "—" : StringInfo.GetNextTextElement(employee.EmployeeName.Trim()))</span>
         <div class="person"><strong>@employee.EmployeeName</strong><small><bdi>@employee.Revenue.ToString("N2", displayCulture)</bdi></small></div>
-        <span class="count"><bdi>@employee.InvoiceCount.ToString("N0", displayCulture)</bdi><small>invoices</small></span>
+        <span class="count"><bdi>@employee.InvoiceCount.ToString("N0", displayCulture)</bdi><small>@T["Invoices"]</small></span>
     </li>
 }
-</ol><div class="panel-footer"><span>Employee revenue excludes VAT.</span> <span>Month boundaries: UTC</span></div>
+</ol><div class="panel-footer"><span>@T["Employee revenue excludes VAT."]</span> <span>@T["Month boundaries: UTC"]</span></div>
     </section>
   </div>
 
 </div>
 </div>
+@section Scripts {
+    <script src="~/js/admin-tax-rate.js" asp-append-version="true"></script>
+}

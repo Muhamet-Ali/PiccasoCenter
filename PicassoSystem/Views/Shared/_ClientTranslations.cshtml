@@ -1,0 +1,2 @@
+@using System.Text.Json
+<script id="picasso-translations" type="application/json">@Html.Raw(JsonSerializer.Serialize(T.GetAllStrings(true).ToDictionary(item => item.Name, item => item.Value)))</script>

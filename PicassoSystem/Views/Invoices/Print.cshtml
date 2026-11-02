@@ -1,0 +1,95 @@
+@model Application.DTOs.Invoices.InvoiceDetailDto
+@using Domain.Enums
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    Layout = null;
+    var culture = CultureInfo.InvariantCulture;
+    var issuedAt = Model.IssuedAt.AddHours(4);
+    string Money(decimal amount) => amount.ToString("N2", culture);
+}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@Model.InvoiceNumber · Piccaso Gents Care Center</title>
+    <link rel="stylesheet" href="~/css/invoice-print.css" asp-append-version="true" />
+</head>
+<body data-download-pdf="@(ViewData["DownloadPdf"] is true ? "true" : "false")" data-auto-print="@(ViewData["AutoPrint"] is true ? "true" : "false")" data-invoice-number="@Model.InvoiceNumber">
+    <div class="preview-tools">
+        <div class="receipt-actions">
+            <button type="button" id="print-button">Print invoice</button>
+            <button type="button" id="download-pdf-button" class="download-button" data-progress="Preparing PDF...">Download PDF</button>
+        </div>
+        <p id="invoice-pdf-status" role="alert" hidden data-error="The PDF could not be downloaded. Please try again."></p>
+        <p>80 mm receipt. Print at Actual size / 100% with browser headers and footers disabled.</p>
+    </div>
+    <main class="receipt" aria-label="Invoice" lang="en" dir="ltr">
+        <header class="salon">
+            <img class="logo" id="salon-logo" src="~/Images/logo-header.png" asp-append-version="true" alt="Piccaso Gents Care Center logo" />
+            <div class="wordmark" id="logo-fallback" hidden>PICCASO</div>
+            <h1 class="salon-name">Piccaso Gents Care Center</h1>
+            @if (!string.IsNullOrWhiteSpace(Configuration["Invoice:SalonAddress"]))
+            {
+                <p class="salon-address"><bdi>@Configuration["Invoice:SalonAddress"]</bdi></p>
+            }
+            @if (!string.IsNullOrWhiteSpace(Configuration["Invoice:Trn"]))
+            {
+                <p class="salon-trn">TRN <span class="ar" lang="ar" dir="rtl">الرقم الضريبي</span>: <bdi class="numeric" dir="ltr">@Configuration["Invoice:Trn"]</bdi></p>
+            }
+        </header>
+        <div class="title"><strong>INVOICE</strong> <span class="ar" lang="ar" dir="rtl">فاتورة</span></div>
+        <dl class="meta">
+            <div class="meta-row"><dt>Invoice no. <span class="ar" lang="ar" dir="rtl">رقم الفاتورة</span></dt><dd id="invoice-number"><bdi class="numeric" dir="ltr">@Model.InvoiceNumber</bdi></dd></div>
+            <div class="meta-row"><dt>Date <span class="ar" lang="ar" dir="rtl">التاريخ</span></dt><dd id="invoice-date"><bdi class="numeric" dir="ltr">@issuedAt.ToString("dd/MM/yyyy", culture)</bdi></dd></div>
+            <div class="meta-row"><dt>Time <span class="ar" lang="ar" dir="rtl">الوقت</span></dt><dd><bdi class="numeric" id="invoice-time" dir="ltr">@issuedAt.ToString("HH:mm", culture)</bdi> <span class="zone">UTC+4</span></dd></div>
+            <div class="meta-row"><dt>Employee <span class="ar" lang="ar" dir="rtl">الموظف</span></dt><dd id="employee-name"><bdi>@Model.EmployeeName</bdi></dd></div>
+        </dl>
+        @if (Model.VatWarning != null)
+        {
+            <p class="invoice-warning" role="alert">@Model.VatWarning</p>
+        }
+        <table aria-label="Services">
+            <thead><tr>
+                <th scope="col">Service <span class="ar" lang="ar" dir="rtl">الخدمة</span></th>
+                <th scope="col">Qty <span class="ar" lang="ar" dir="rtl">عدد</span></th>
+                <th scope="col">Price <span class="ar" lang="ar" dir="rtl">السعر</span></th>
+            </tr></thead>
+            <tbody id="invoice-items">
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="service-cell"><span class="service-en">@item.NameEn</span>@if (!string.IsNullOrWhiteSpace(item.NameAr))
+                            { <span class="service-ar ar" lang="ar" dir="rtl">@item.NameAr</span> }</td>
+                        <td><bdi class="numeric" dir="ltr">@item.Quantity.ToString(culture)</bdi></td>
+                        <td><bdi class="numeric" dir="ltr">@(item.PriceIncludingVat.HasValue ? Money(item.PriceIncludingVat.Value) : "—")</bdi></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="settlement">
+        <section class="totals" aria-label="Invoice totals">
+            <div class="total-row"><div>Amount after allocation <span class="ar" lang="ar" dir="rtl">المبلغ بعد التخصيص</span></div><bdi class="money numeric" id="amount-after-allocation" dir="ltr">@Money(Model.AmountAfterAllocation)</bdi></div>
+            <div class="total-row"><div>Allocated amount (<bdi class="numeric" dir="ltr">5%</bdi>) <span class="ar" lang="ar" dir="rtl">المبلغ المخصص</span></div><bdi class="money numeric" id="allocated-amount" dir="ltr">@Money(Model.AllocatedAmount)</bdi></div>
+            <div class="total-row grand-total"><div>Total <span class="ar" lang="ar" dir="rtl">الإجمالي</span></div><bdi class="money numeric" id="total-amount" dir="ltr">@Money(Model.TotalAmount)</bdi></div>
+        </section>
+        @if (Model.Payments.Count > 0)
+        {
+            <div class="payments" id="invoice-payments">
+                @foreach (var payment in Model.Payments)
+                {
+                    <div class="total-row">
+                        <span>@(payment.Method == PaymentMethod.Cash ? "Cash" : payment.Method == PaymentMethod.Card ? "Card" : "Payment")
+                            <span class="ar" lang="ar" dir="rtl">@(payment.Method == PaymentMethod.Cash ? "نقدًا" : payment.Method == PaymentMethod.Card ? "بطاقة" : "دفعة")</span></span>
+                        <bdi class="money numeric" dir="ltr">@Money(payment.Amount)</bdi>
+                    </div>
+                }
+            </div>
+        }
+        </div>
+        <footer class="footer">Thank you for your visit <span class="ar" lang="ar" dir="rtl">شكرًا لزيارتكم</span></footer>
+    </main>
+    <script src="~/lib/html2pdf/html2pdf.bundle.min.js" asp-append-version="true"></script>
+    <script src="~/js/invoice-print.js" asp-append-version="true"></script>
+</body>
+</html>

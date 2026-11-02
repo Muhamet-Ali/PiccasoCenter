@@ -6,6 +6,9 @@ namespace Application.DTOs.Reports
         public DateTime StartsAtLocal { get; set; }
         public DateTime EndsAtLocal { get; set; }
         public bool IsPartial { get; set; }
+        public decimal CollectedAmount { get; set; }
+        public decimal AllocatedAmount { get; set; }
+        public decimal AmountAfterAllocation { get; set; }
         public ReportBucketDto Totals { get; set; } = new ReportBucketDto();
         public IReadOnlyList<ReportBucketDto> Buckets { get; set; } = Array.Empty<ReportBucketDto>();
         public IReadOnlyList<EmployeePerformanceDto> Employees { get; set; } = Array.Empty<EmployeePerformanceDto>();

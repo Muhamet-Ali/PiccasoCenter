@@ -3,4 +3,5 @@
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj" />
   <Project Path="PicassoSystem/PicassoSystem.csproj" />
+  <Project Path="Tests/ReportIntegrity.Tests/ReportIntegrity.Tests.csproj" />
 </Solution>

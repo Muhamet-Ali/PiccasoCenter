@@ -3,18 +3,23 @@
 <div asp-validation-summary="All" class="text-danger" role="alert"></div>
 <div class="mb-3">
     <label asp-for="Service.NameEn" class="form-label"></label>
-    <input asp-for="Service.NameEn" class="form-control" maxlength="200" />
+    <input asp-for="Service.NameEn" class="form-control" maxlength="200" dir="ltr" />
     <span asp-validation-for="Service.NameEn" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Service.NameAr" class="form-label"></label>
+    <input asp-for="Service.NameAr" class="form-control" maxlength="200" dir="rtl" lang="ar" />
+    <span asp-validation-for="Service.NameAr" class="text-danger"></span>
 </div>
 <div class="mb-3">
     <label asp-for="Service.ServiceCategoryId" class="form-label"></label>
     <select asp-for="Service.ServiceCategoryId" asp-items="Model.Categories" class="form-select" required>
-        <option value="">Select a category</option>
+        <option value="">@T["Select a category"]</option>
     </select>
     <span asp-validation-for="Service.ServiceCategoryId" class="text-danger"></span>
     @if (Model.Categories.Count == 0)
     {
-        <div class="form-text">No categories available. <a asp-controller="ServiceCategories" asp-action="Create">Create a category first.</a></div>
+        <div class="form-text">@T["No categories available."] <a asp-controller="ServiceCategories" asp-action="Create">@T["Create a category first."]</a></div>
     }
 </div>
 <div class="mb-3">

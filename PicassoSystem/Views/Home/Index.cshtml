@@ -3,28 +3,30 @@
     Layout = null;
 }
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ar" : "en")" dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Sign in · Picasso Center</title>
+  <title>@T["Sign in · Picasso Center"]</title>
   <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/localization.css" asp-append-version="true" />
 </head>
 <body>
   <header class="header">
     <div class="brand">
       <img src="~/Images/logo-header.png" asp-append-version="true" alt="" width="49" height="49">
-      <span class="brand-name">PICASSO CENTER</span>
+      <span class="brand-name">@T["Picasso Center"]</span>
     </div>
+    <partial name="_LanguageSwitcher" />
   </header>
 
   <main>
     <section class="login" aria-labelledby="login-title">
       <div class="intro">
-        <img class="hero-logo" src="~/Images/logo-header.png" asp-append-version="true" alt="Picasso Center" width="82" height="82">
-        <h1 id="login-title">Welcome back</h1>
-        <p class="subtitle">Sign in to your salon workspace.</p>
+        <img class="hero-logo" src="~/Images/logo-header.png" asp-append-version="true" alt="@T["Picasso Center"]" width="82" height="82">
+        <h1 id="login-title">@T["Welcome back"]</h1>
+        <p class="subtitle">@T["Sign in to your salon workspace."]</p>
       </div>
 
       <div class="form-card">
@@ -32,22 +34,22 @@
           <div asp-validation-summary="All" class="form-error" id="login-error" role="alert"></div>
 
           <div class="field">
-            <label asp-for="Identifier">Email or username</label>
-            <input class="input" asp-for="Identifier" maxlength="256" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Enter your email or username">
+            <label asp-for="Identifier">@T["Email or username"]</label>
+            <input class="input" asp-for="Identifier" maxlength="256" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="@T["Enter your email or username"]">
           </div>
 
           <div class="field">
-            <label asp-for="Password">Password</label>
+            <label asp-for="Password">@T["Password"]</label>
             <div class="password">
-              <input class="input" asp-for="Password" maxlength="1024" type="password" autocomplete="current-password" required placeholder="Enter your password">
-              <button class="reveal" id="reveal-password" type="button" aria-label="Show password" aria-pressed="false" aria-controls="Password">
+              <input class="input" asp-for="Password" maxlength="1024" type="password" autocomplete="current-password" required placeholder="@T["Enter your password"]">
+              <button class="reveal" id="reveal-password" type="button" aria-label="@T["Show password"]" aria-pressed="false" aria-controls="Password">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
 
           <button class="submit" type="submit">
-            <span>Sign in</span>
+            <span>@T["Sign in"]</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </button>
         </form>
@@ -55,13 +57,15 @@
 
       <p class="notice">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8.5" rx="2"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5"/></svg>
-        <span>Private workspace · Authorized staff only</span>
+        <span>@T["Private workspace · Authorized staff only"]</span>
       </p>
     </section>
   </main>
 
-  <footer>Picasso Center · Salon Management System</footer>
+  <footer>@T["Picasso Center · Salon Management System"]</footer>
 
+  <partial name="_ClientTranslations" />
+  <script src="~/js/site.js" asp-append-version="true"></script>
   <script src="~/js/login.js" asp-append-version="true"></script>
 </body>
 </html>

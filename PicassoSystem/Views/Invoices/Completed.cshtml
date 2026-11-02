@@ -1,0 +1,19 @@
+@model Application.DTOs.Invoices.InvoiceDetailDto
+@{
+    ViewData["Title"] = "Transaction completed";
+    Layout = User.IsInRole("Admin") ? "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml" : "~/Areas/Berber/Views/Shared/_BerberLayout.cshtml";
+}
+<section class="card p-4">
+    <h1>@T["Transaction completed"]</h1>
+    <p>@T["The saved invoice is ready to view or print."]</p>
+    <dl>
+        <dt>@T["Invoice"]</dt><dd><bdi>@Model.InvoiceNumber</bdi></dd>
+        <dt>@T["Employee"]</dt><dd>@Model.EmployeeName</dd>
+        <dt>@T["Total incl. VAT"]</dt><dd><bdi>@Model.TotalAmount.ToString("N2", CultureInfo.CurrentCulture)</bdi></dd>
+    </dl>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" asp-area="" asp-controller="Invoices" asp-action="Print" asp-route-id="@Model.Id" target="_blank" rel="noopener">@T["Print invoice"]</a>
+        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Invoices" asp-action="DownloadPdf" asp-route-id="@Model.Id" target="_blank" rel="noopener">@T["Download PDF"]</a>
+        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@Model.Id">@T["Invoice details"]</a>
+    </div>
+</section>

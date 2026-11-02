@@ -8,6 +8,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.Extensions.Localization;
+using Microsoft.AspNetCore.Mvc;
+using PicassoSystem;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -22,6 +26,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddIdentity<AppUser, IdentityRole<Guid>>(options =>
 {
     options.User.RequireUniqueEmail = false;
+    options.Password.RequiredLength = 6;
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredUniqueChars = 1;
     options.Lockout.AllowedForNewUsers = true;
     options.Lockout.MaxFailedAccessAttempts = 10;
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
@@ -58,15 +68,40 @@ builder.Services.AddRateLimiter(options =>
                 Math.Ceiling(retryAfter.TotalSeconds).ToString(CultureInfo.InvariantCulture);
         }
 
-        var message = "Too many attempts. Please try again later.";
+        var message = context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>()["Too many attempts. Please try again later."].Value;
         await context.HttpContext.Response.WriteAsync(message, cancellationToken);
     };
 });
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.SetDefaultCulture("en");
+    options.AddSupportedCultures("en", "ar-AE");
+    options.AddSupportedUICultures("en", "ar-AE");
+    options.RequestCultureProviders = new List<IRequestCultureProvider> { new CookieRequestCultureProvider() };
+});
+builder.Services.AddControllersWithViews().AddDataAnnotationsLocalization(options =>
+    options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
+builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizer<SharedResource>>((options, text) =>
+{
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((value, field) => text["The value '{0}' is not valid for {1}.", value, text[field]]);
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(field => text["The field {0} must be a number.", text[field]]);
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(value => text["A value is required."]);
+    options.ModelBindingMessageProvider.SetValueIsInvalidAccessor(value => text["The value '{0}' is invalid.", value]);
+    options.ModelBindingMessageProvider.SetMissingBindRequiredValueAccessor(field => text["The {0} field is required.", text[field]]);
+    options.ModelBindingMessageProvider.SetMissingKeyOrValueAccessor(() => text["A value is required."]);
+    options.ModelBindingMessageProvider.SetUnknownValueIsInvalidAccessor(field => text["The value is not valid for {0}.", text[field]]);
+    options.ModelBindingMessageProvider.SetNonPropertyAttemptedValueIsInvalidAccessor(value => text["The value '{0}' is invalid.", value]);
+    options.ModelBindingMessageProvider.SetNonPropertyUnknownValueIsInvalidAccessor(() => text["A value is required."]);
+    options.ModelBindingMessageProvider.SetNonPropertyValueMustBeANumberAccessor(() => text["Please enter a valid number."]);
+});
 builder.Services.AddScoped<IInvoiceRepository, InvoiceRepository>();
 builder.Services.AddScoped<IInvoiceService, InvoiceService>();
+builder.Services.AddScoped<IServiceSessionRepository, ServiceSessionRepository>();
+builder.Services.AddScoped<IServiceSessionService, ServiceSessionService>();
+builder.Services.AddSingleton<IInvoiceTaxRateService, InvoiceTaxRateService>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddScoped<IServiceCategoryRepository, ServiceCategoryRepository>();
@@ -76,6 +111,8 @@ builder.Services.AddScoped<IServiceService, ServiceService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IReportRepository, ReportRepository>();
 builder.Services.AddScoped<IReportService, ReportService>();
+builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+builder.Services.AddScoped<IAppointmentManagementService, AppointmentManagementService>();
 
 var app = builder.Build();
 
@@ -167,6 +204,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseRequestLocalization();
 app.UseRateLimiter();
 
 app.UseAuthentication();

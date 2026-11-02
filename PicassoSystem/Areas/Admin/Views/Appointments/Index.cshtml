@@ -1,0 +1,47 @@
+@model PicassoSystem.Models.AppointmentCalendarViewModel
+@{ ViewData["Title"] = "Appointments"; }
+<link rel="stylesheet" href="~/css/admin-appointments.css" asp-append-version="true" />
+<section id="appointments-calendar" class="appointments" data-time-zone="@Model.TimeZoneId" data-utc-offset-minutes="240"
+         data-week-url="@Url.Action("Week")" data-create-url="@Url.Action("Create")"
+         data-update-url="@Url.Action("Update")" data-delete-url="@Url.Action("Delete")">
+    <header class="appointment-heading"><div><p class="appointment-eyebrow">@T["Workspace"]</p><h1>@T["Appointments"]</h1><p>@T["Select a time first, then choose a barber. The barber filter is optional."]</p></div></header>
+    <div class="appointment-toolbar">
+        <div><label for="appointment-employee">@T["Barber filter (optional)"]</label><select id="appointment-employee"><option value="">@T["All barbers"]</option>
+            @foreach (var employee in Model.Employees)
+            { <option value="@employee.Id">@employee.Name@(employee.IsActive ? "" : " (" + T["Inactive"] + ")")</option> }
+        </select></div>
+        <div class="appointment-navigation"><button type="button" id="appointment-prev" aria-label="@T["Previous week"]">‹</button><button type="button" id="appointment-today">@T["Today"]</button><button type="button" id="appointment-next" aria-label="@T["Next week"]">›</button></div>
+        <h2 id="appointment-week" aria-live="polite"></h2>
+    </div>
+    <div class="appointment-help"><span>@T["Minimum duration: 1 hour · Select as many hours as you need"]</span><span>@T["Drag to select · On touch screens, tap the first and last slot"]</span></div>
+    @if (Model.Employees.Count == 0) { <p class="appointment-notice">@T["No employees found. Add an employee before creating an appointment."]</p> }
+    <p id="appointment-status" class="appointment-status" role="status" aria-live="polite">@T["Loading appointments…"]</p>
+    <div class="appointment-scroll" tabindex="0" role="region" aria-label="@T["Weekly appointment calendar. Scroll to see all days and hours."]">
+        <div id="appointment-grid" class="appointment-grid"></div>
+    </div>
+    <div class="appointment-legend"><span><i class="legend-booked"></i>@T["Booked · Click to manage"]</span><span><i class="legend-selection"></i>@T["Your selection"]</span><span id="appointment-time-zone"></span></div>
+    <dialog id="appointment-confirm" class="appointment-dialog" aria-labelledby="appointment-confirm-title">
+        <form id="appointment-form">
+            @Html.AntiForgeryToken()
+            <div class="appointment-dialog-heading"><h2 id="appointment-confirm-title">@T["Create appointment"]</h2><button type="button" data-close-dialog aria-label="@T["Close appointment"]">×</button></div>
+            <label for="appointment-edit-employee">@T["Barber"]</label><select id="appointment-edit-employee" required>
+                <option value="">@T["Select a barber"]</option>
+                @foreach (var employee in Model.Employees)
+                { <option value="@employee.Id">@employee.Name@(employee.IsActive ? "" : " (" + T["Inactive"] + ")")</option> }
+            </select>
+            <label for="appointment-edit-date">@T["Date"]</label><input id="appointment-edit-date" type="date" required />
+            <div class="appointment-time-fields"><div><label for="appointment-edit-start">@T["Start"]</label><input id="appointment-edit-start" type="time" step="60" required /></div><div><label for="appointment-edit-end">@T["End"]</label><input id="appointment-edit-end" type="time" step="60" required /></div></div>
+            <label class="appointment-next-day"><input type="checkbox" id="appointment-edit-next-day" /> @T["Ends the next day"]</label>
+            <label for="appointment-duration">@T["Quick duration"]</label><select id="appointment-duration"><option value="">@T["Custom duration"]</option>@for (var hours = 1; hours <= 6; hours++) { <option value="@hours">@T[hours == 1 ? "{0} hour" : "{0} hours", hours]</option> }</select>
+            <p id="appointment-confirm-summary"></p>
+            <p id="appointment-form-error" class="appointment-error" role="alert"></p>
+            <div class="appointment-dialog-actions"><button type="button" id="appointment-delete" class="appointment-danger" hidden>@T["Delete"]</button><button type="button" class="action-cancel" data-close-dialog>@T["Cancel"]</button><button type="submit" id="appointment-save" class="appointment-primary action-add">@T["Create appointment"]</button></div>
+        </form>
+    </dialog>
+    <dialog id="appointment-delete-confirm" class="appointment-dialog" aria-labelledby="appointment-delete-title">
+        <h2 id="appointment-delete-title">@T["Delete appointment?"]</h2><p id="appointment-delete-summary"></p><p>@T["This appointment will be permanently removed."]</p>
+        <p id="appointment-delete-error" class="appointment-error" role="alert"></p>
+        <div class="appointment-dialog-actions"><button type="button" id="appointment-delete-cancel">@T["Keep appointment"]</button><button type="button" id="appointment-delete-save" class="appointment-danger">@T["Delete appointment"]</button></div>
+    </dialog>
+</section>
+@section Scripts { <script src="~/js/admin-appointments.js" asp-append-version="true" defer></script> }

@@ -1,0 +1,8 @@
+@{
+    var arabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+<form class="language-switcher" asp-area="" asp-controller="Language" asp-action="Change" method="post">
+    <input type="hidden" name="returnUrl" value="@Context.Request.PathBase@Context.Request.Path@Context.Request.QueryString" />
+    <button type="submit" name="culture" value="@(arabic ? "en" : "ar")" lang="@(arabic ? "en" : "ar")" dir="@(arabic ? "ltr" : "rtl")"
+            aria-label="@T["Change language"]">@(arabic ? "English" : "العربية")</button>
+</form>

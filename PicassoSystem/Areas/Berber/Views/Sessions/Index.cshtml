@@ -1,0 +1,39 @@
+@model IReadOnlyList<Application.DTOs.ServiceSessions.BarberSessionHistoryDto>
+@{ ViewData["Title"] = "Session history"; }
+<link rel="stylesheet" href="~/css/barber-sessions.css" asp-append-version="true" />
+<section class="barber-history" aria-labelledby="session-history-title">
+    <h1 id="session-history-title">@T["Session history"]</h1>
+    @if (Model.Count == 0)
+    {
+        <p class="barber-history-empty">@T["No previous sessions yet."]</p>
+    }
+    <ul class="barber-history-list">
+        @foreach (var session in Model)
+        {
+            <li class="barber-history-card">
+                <div class="barber-history-customer">
+                    <span class="barber-history-label">@T["Customer name"]</span>
+                    <strong>@(string.IsNullOrWhiteSpace(session.CustomerName) ? T["Walk-in customer"].Value : session.CustomerName)</strong>
+                </div>
+                <div class="barber-history-price">
+                    <span class="barber-history-label">@T["Current total"]</span>
+                    <strong><bdi>@session.TotalAmount.ToString("N2", CultureInfo.CurrentCulture)</bdi></strong>
+                </div>
+                <div class="barber-history-actions">
+                    @if (session.InvoiceId.HasValue)
+                    {
+                        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@session.InvoiceId">@T["Invoice details"]</a>
+                        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Invoices" asp-action="DownloadPdf" asp-route-id="@session.InvoiceId" target="_blank" rel="noopener">@T["Download PDF"]</a>
+                        <a class="btn btn-outline-secondary" asp-area="" asp-controller="Invoices" asp-action="Print" asp-route-id="@session.InvoiceId" target="_blank" rel="noopener">@T["Print invoice"]</a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-outline-secondary" type="button" disabled>@T["Invoice details"]</button>
+                        <button class="btn btn-outline-secondary" type="button" disabled>@T["Download PDF"]</button>
+                        <button class="btn btn-outline-secondary" type="button" disabled>@T["Print invoice"]</button>
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+</section>

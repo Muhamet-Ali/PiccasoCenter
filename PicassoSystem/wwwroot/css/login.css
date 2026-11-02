@@ -20,7 +20,10 @@
     .input::placeholder{color:#a0a8b7;font-size:13px}
     .input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,76,181,.10)}
     .password{position:relative}
-    .password input{padding-inline-end:49px}
+    .password input{padding-left:14px;padding-right:53px}
+    html[dir="rtl"] .password input{padding-left:53px;padding-right:14px;text-align:right}
+    html[dir="rtl"] .login label{text-align:right}
+    html[dir="rtl"] .login input::placeholder{text-align:right;direction:rtl}
     .reveal{position:absolute;inset-inline-end:4px;top:4px;width:41px;height:41px;display:grid;place-items:center;border:0;background:transparent;border-radius:6px;color:#758096}
     .reveal:hover{background:var(--background);color:var(--ink)}
     .reveal svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

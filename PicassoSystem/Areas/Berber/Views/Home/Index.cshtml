@@ -1,7 +1,24 @@
-@{
-    ViewData["Title"] = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"
-        ? "لوحة الحلاق"
-        : "Barber panel";
+@model Application.DTOs.ServiceSessions.BarberDashboardDto
+@{ ViewData["Title"] = "Barber panel"; }
+<link rel="stylesheet" href="~/css/barber-dashboard.css" asp-append-version="true" />
+<div class="barber-dashboard">
+    @if (Model.Session != null)
+    {
+        <partial name="_SessionWorkspace" model="Model" />
+    }
+    else
+    {
+        <h1>@Model.EmployeeName</h1>
+        <section class="barber-start" id="new-transaction" aria-labelledby="barber-start-title">
+            <h2 id="barber-start-title">@T["Start a new visit"]</h2>
+            <form asp-action="Start" method="post" class="barber-session-form">
+                <label>@T["Customer name (optional)"]<input type="text" name="customerName" maxlength="200" autocomplete="off" /></label>
+                <button type="submit" class="ms-primary">@T["New session"]</button>
+            </form>
+        </section>
+    }
+    <div asp-validation-summary="All" class="ms-page-errors text-danger" role="alert"></div>
+</div>
+@section Scripts {
+    <script src="~/js/barber-dashboard.js" asp-append-version="true"></script>
 }
-
-<h1>@ViewData["Title"]</h1>

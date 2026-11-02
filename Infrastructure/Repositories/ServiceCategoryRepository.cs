@@ -24,6 +24,7 @@ namespace Infrastructure.Repositories
                 {
                     Id = category.Id,
                     NameEn = category.NameEn,
+                    NameAr = category.NameAr,
                     IsActive = category.IsActive,
                     ServiceCount = category.Services.Count()
                 })
@@ -37,6 +38,7 @@ namespace Infrastructure.Repositories
                 .Select(category => new ServiceCategoryEditDto
                 {
                     NameEn = category.NameEn,
+                    NameAr = category.NameAr,
                     IsActive = category.IsActive
                 })
                 .SingleOrDefaultAsync(cancellationToken);
@@ -51,6 +53,14 @@ namespace Infrastructure.Repositories
         {
             await _context.ServiceCategories.AddAsync(category, cancellationToken);
         }
+
+        public async Task<bool> HasServicesAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return await _context.Services.AsNoTracking()
+                .AnyAsync(service => service.ServiceCategoryId == id, cancellationToken);
+        }
+
+        public void Remove(ServiceCategory category) { _context.ServiceCategories.Remove(category); }
 
         public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
         {

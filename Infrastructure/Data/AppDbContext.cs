@@ -15,11 +15,22 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<ServiceSessionItem> ServiceSessionItems => Set<ServiceSessionItem>();
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
+    public DbSet<InvoiceTaxSetting> InvoiceTaxSettings => Set<InvoiceTaxSetting>();
     public DbSet<Appointment> Appointments => Set<Appointment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<InvoiceTaxSetting>(builder =>
+        {
+            builder.ToTable("InvoiceTaxSettings", t => t.HasCheckConstraint("CK_InvoiceTaxSettings_TaxRate", "[TaxRate] >= 0 AND [TaxRate] <= 100"));
+            builder.HasKey(e => e.Id);
+            builder.Property(e => e.Id).ValueGeneratedNever();
+            builder.Property(e => e.CreatedAt).HasColumnType("datetime2");
+            builder.Property(e => e.UpdatedAt).HasColumnType("datetime2");
+            builder.Property(e => e.TaxRate).HasPrecision(5, 2).HasDefaultValue(5m);
+        });
 
         modelBuilder.Entity<Employee>(builder =>
         {

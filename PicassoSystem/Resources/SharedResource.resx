@@ -1,0 +1,1204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="(next day)" xml:space="preserve">
+    <value>(next day)</value>
+  </data>
+  <data name="A value is required." xml:space="preserve">
+    <value>A value is required.</value>
+  </data>
+  <data name="Abu Dhabi (UTC+4)" xml:space="preserve">
+    <value>Abu Dhabi (UTC+4)</value>
+  </data>
+  <data name="Abu Dhabi time (UTC+4)." xml:space="preserve">
+    <value>Abu Dhabi time (UTC+4).</value>
+  </data>
+  <data name="Abu Dhabi · UTC+4" xml:space="preserve">
+    <value>Abu Dhabi · UTC+4</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="All barbers" xml:space="preserve">
+    <value>All barbers</value>
+  </data>
+  <data name="All barbers, including inactive employees." xml:space="preserve">
+    <value>All barbers, including inactive employees.</value>
+  </data>
+  <data name="All completed transactions to date" xml:space="preserve">
+    <value>All completed transactions to date</value>
+  </data>
+  <data name="All figures use stored transaction totals. All times are Abu Dhabi time (UTC+4)." xml:space="preserve">
+    <value>All figures use stored transaction totals. All times are Abu Dhabi time (UTC+4).</value>
+  </data>
+  <data name="All reports" xml:space="preserve">
+    <value>All reports</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="Appointment created." xml:space="preserve">
+    <value>Appointment created.</value>
+  </data>
+  <data name="Appointment deleted." xml:space="preserve">
+    <value>Appointment deleted.</value>
+  </data>
+  <data name="Appointment updated." xml:space="preserve">
+    <value>Appointment updated.</value>
+  </data>
+  <data name="Appointments" xml:space="preserve">
+    <value>Appointments</value>
+  </data>
+  <data name="Appointments must last at least one hour." xml:space="preserve">
+    <value>Appointments must last at least one hour.</value>
+  </data>
+  <data name="Arabic name" xml:space="preserve">
+    <value>Arabic name</value>
+  </data>
+  <data name="Are you sure you want to deactivate" xml:space="preserve">
+    <value>Are you sure you want to deactivate</value>
+  </data>
+  <data name="Are you sure you want to deactivate this barber?" xml:space="preserve">
+    <value>Are you sure you want to deactivate this barber?</value>
+  </data>
+  <data name="Are you sure you want to deactivate {0}?" xml:space="preserve">
+    <value>Are you sure you want to deactivate {0}?</value>
+  </data>
+  <data name="Average invoice incl. VAT" xml:space="preserve">
+    <value>Average invoice incl. VAT</value>
+  </data>
+  <data name="Barber" xml:space="preserve">
+    <value>Barber</value>
+  </data>
+  <data name="Barber created successfully." xml:space="preserve">
+    <value>Barber created successfully.</value>
+  </data>
+  <data name="Barber deactivated successfully. Invoice history has been preserved." xml:space="preserve">
+    <value>Barber deactivated successfully. Invoice history has been preserved.</value>
+  </data>
+  <data name="Barber management" xml:space="preserve">
+    <value>Barber management</value>
+  </data>
+  <data name="Barber not found." xml:space="preserve">
+    <value>Barber not found.</value>
+  </data>
+  <data name="Barber panel" xml:space="preserve">
+    <value>Barber panel</value>
+  </data>
+  <data name="Barber updated successfully." xml:space="preserve">
+    <value>Barber updated successfully.</value>
+  </data>
+  <data name="Barbers" xml:space="preserve">
+    <value>Barbers</value>
+  </data>
+  <data name="Booked · Click to manage" xml:space="preserve">
+    <value>Booked · Click to manage</value>
+  </data>
+  <data name="Busy hours" xml:space="preserve">
+    <value>Busy hours</value>
+  </data>
+  <data name="By completed invoice count this month." xml:space="preserve">
+    <value>By completed invoice count this month.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="Card collected" xml:space="preserve">
+    <value>Card collected</value>
+  </data>
+  <data name="Cash" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="Cash collected" xml:space="preserve">
+    <value>Cash collected</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Change language" xml:space="preserve">
+    <value>Change language</value>
+  </data>
+  <data name="Chart metric" xml:space="preserve">
+    <value>Chart metric</value>
+  </data>
+  <data name="Choose at least one free hour." xml:space="preserve">
+    <value>Choose at least one free hour.</value>
+  </data>
+  <data name="Close appointment" xml:space="preserve">
+    <value>Close appointment</value>
+  </data>
+  <data name="Close menu" xml:space="preserve">
+    <value>Close menu</value>
+  </data>
+  <data name="Complete period" xml:space="preserve">
+    <value>Complete period</value>
+  </data>
+  <data name="ConcurrencyFailure" xml:space="preserve">
+    <value>This record has changed. Refresh the page and try again.</value>
+  </data>
+  <data name="Create a category first." xml:space="preserve">
+    <value>Create a category first.</value>
+  </data>
+  <data name="Create appointment" xml:space="preserve">
+    <value>Create appointment</value>
+  </data>
+  <data name="Create barber" xml:space="preserve">
+    <value>Create barber</value>
+  </data>
+  <data name="Create category" xml:space="preserve">
+    <value>Create category</value>
+  </data>
+  <data name="Create service" xml:space="preserve">
+    <value>Create service</value>
+  </data>
+  <data name="Create service category" xml:space="preserve">
+    <value>Create service category</value>
+  </data>
+  <data name="Custom duration" xml:space="preserve">
+    <value>Custom duration</value>
+  </data>
+  <data name="Daily Report" xml:space="preserve">
+    <value>Daily Report</value>
+  </data>
+  <data name="Daily breakdown" xml:space="preserve">
+    <value>Daily breakdown</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="DefaultError" xml:space="preserve">
+    <value>An unexpected error occurred. Please try again.</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Delete appointment" xml:space="preserve">
+    <value>Delete appointment</value>
+  </data>
+  <data name="Delete appointment?" xml:space="preserve">
+    <value>Delete appointment?</value>
+  </data>
+  <data name="Delete barber" xml:space="preserve">
+    <value>Delete barber</value>
+  </data>
+  <data name="Delete category" xml:space="preserve">
+    <value>Delete category</value>
+  </data>
+  <data name="Delete service" xml:space="preserve">
+    <value>Delete service</value>
+  </data>
+  <data name="Delete service category" xml:space="preserve">
+    <value>Delete service category</value>
+  </data>
+  <data name="Development Mode" xml:space="preserve">
+    <value>Development Mode</value>
+  </data>
+  <data name="Development diagnostics are available only in the local development environment." xml:space="preserve">
+    <value>Development diagnostics are available only in the local development environment.</value>
+  </data>
+  <data name="Drag to select · On touch screens, tap the first and last slot" xml:space="preserve">
+    <value>Drag to select · On touch screens, tap the first and last slot</value>
+  </data>
+  <data name="DuplicateEmail" xml:space="preserve">
+    <value>This email is already in use.</value>
+  </data>
+  <data name="DuplicateRoleName" xml:space="preserve">
+    <value>This role name is already in use.</value>
+  </data>
+  <data name="DuplicateUserName" xml:space="preserve">
+    <value>This username is already in use.</value>
+  </data>
+  <data name="Edit / Delete" xml:space="preserve">
+    <value>Edit / Delete</value>
+  </data>
+  <data name="Edit appointment" xml:space="preserve">
+    <value>Edit appointment</value>
+  </data>
+  <data name="Email or username" xml:space="preserve">
+    <value>Email or username</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="Employee performance" xml:space="preserve">
+    <value>Employee performance</value>
+  </data>
+  <data name="Employee revenue excludes VAT." xml:space="preserve">
+    <value>Employee revenue excludes VAT.</value>
+  </data>
+  <data name="Employee revenue excluding VAT" xml:space="preserve">
+    <value>Employee revenue excluding VAT</value>
+  </data>
+  <data name="Employees" xml:space="preserve">
+    <value>Employees</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="End time is required." xml:space="preserve">
+    <value>End time is required.</value>
+  </data>
+  <data name="Ends the next day" xml:space="preserve">
+    <value>Ends the next day</value>
+  </data>
+  <data name="English name" xml:space="preserve">
+    <value>English name</value>
+  </data>
+  <data name="Enter your email or username" xml:space="preserve">
+    <value>Enter your email or username</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+  <data name="Enter your password (up to 1024 characters)." xml:space="preserve">
+    <value>Enter your password (up to 1024 characters).</value>
+  </data>
+  <data name="Enter your username or email (up to 256 characters)." xml:space="preserve">
+    <value>Enter your username or email (up to 256 characters).</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Error." xml:space="preserve">
+    <value>Error.</value>
+  </data>
+  <data name="Exact values are available in the table below. Hover or focus a bar for its value." xml:space="preserve">
+    <value>Exact values are available in the table below. Hover or focus a bar for its value.</value>
+  </data>
+  <data name="From {0} up to {1} (end exclusive)." xml:space="preserve">
+    <value>From {0} up to {1} (end exclusive).</value>
+  </data>
+  <data name="Future hours, days and months are not included." xml:space="preserve">
+    <value>Future hours, days and months are not included.</value>
+  </data>
+  <data name="Future periods are not available. Please select a current or past period." xml:space="preserve">
+    <value>Future periods are not available. Please select a current or past period.</value>
+  </data>
+  <data name="Hide password" xml:space="preserve">
+    <value>Hide password</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="Hourly breakdown" xml:space="preserve">
+    <value>Hourly breakdown</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Including VAT" xml:space="preserve">
+    <value>Including VAT</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Invalid email.</value>
+  </data>
+  <data name="InvalidRoleName" xml:space="preserve">
+    <value>Invalid role name.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>Invalid verification token.</value>
+  </data>
+  <data name="InvalidUserName" xml:space="preserve">
+    <value>Invalid username.</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Invoice</value>
+  </data>
+  <data name="Invoice count" xml:space="preserve">
+    <value>Invoice count</value>
+  </data>
+  <data name="Invoice totals include VAT." xml:space="preserve">
+    <value>Invoice totals include VAT.</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>Invoices</value>
+  </data>
+  <data name="Invoices from completed visits" xml:space="preserve">
+    <value>Invoices from completed visits</value>
+  </data>
+  <data name="Issued (UTC)" xml:space="preserve">
+    <value>Issued (UTC)</value>
+  </data>
+  <data name="Keep appointment" xml:space="preserve">
+    <value>Keep appointment</value>
+  </data>
+  <data name="Latest 5" xml:space="preserve">
+    <value>Latest 5</value>
+  </data>
+  <data name="Leave blank to keep the current password." xml:space="preserve">
+    <value>Leave blank to keep the current password.</value>
+  </data>
+  <data name="Linked services will be preserved. The category will remain in the list as inactive. You can reactivate it from Update." xml:space="preserve">
+    <value>Linked services will be preserved. The category will remain in the list as inactive. You can reactivate it from Update.</value>
+  </data>
+  <data name="Loading appointments…" xml:space="preserve">
+    <value>Loading appointments…</value>
+  </data>
+  <data name="LoginAlreadyAssociated" xml:space="preserve">
+    <value>This login is linked to another account.</value>
+  </data>
+  <data name="Main navigation" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="Manage active and inactive service categories." xml:space="preserve">
+    <value>Manage active and inactive service categories.</value>
+  </data>
+  <data name="Manage appointment, {0}, {1}, {2}" xml:space="preserve">
+    <value>Manage appointment, {0}, {1}, {2}</value>
+  </data>
+  <data name="Manage services, categories and prices." xml:space="preserve">
+    <value>Manage services, categories and prices.</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Minimum duration: 1 hour · Select as many hours as you need" xml:space="preserve">
+    <value>Minimum duration: 1 hour · Select as many hours as you need</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="Month boundaries: UTC" xml:space="preserve">
+    <value>Month boundaries: UTC</value>
+  </data>
+  <data name="Monthly Report" xml:space="preserve">
+    <value>Monthly Report</value>
+  </data>
+  <data name="Monthly breakdown" xml:space="preserve">
+    <value>Monthly breakdown</value>
+  </data>
+  <data name="Most services performed" xml:space="preserve">
+    <value>Most services performed</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Name is required and must not exceed 200 characters." xml:space="preserve">
+    <value>Name is required and must not exceed 200 characters.</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Next week" xml:space="preserve">
+    <value>Next week</value>
+  </data>
+  <data name="No appointments this week. Select a barber to create one." xml:space="preserve">
+    <value>No appointments this week. Select a barber to create one.</value>
+  </data>
+  <data name="No appointments this week. Select a free time to create one." xml:space="preserve">
+    <value>No appointments this week. Select a free time to create one.</value>
+  </data>
+  <data name="No barbers found." xml:space="preserve">
+    <value>No barbers found.</value>
+  </data>
+  <data name="No categories available." xml:space="preserve">
+    <value>No categories available.</value>
+  </data>
+  <data name="No completed invoices this month." xml:space="preserve">
+    <value>No completed invoices this month.</value>
+  </data>
+  <data name="No completed transactions in this period. Employee comparison is not available yet." xml:space="preserve">
+    <value>No completed transactions in this period. Employee comparison is not available yet.</value>
+  </data>
+  <data name="No completed transactions started in this period." xml:space="preserve">
+    <value>No completed transactions started in this period.</value>
+  </data>
+  <data name="No elapsed time in this period yet." xml:space="preserve">
+    <value>No elapsed time in this period yet.</value>
+  </data>
+  <data name="No employees found. Add an employee before creating an appointment." xml:space="preserve">
+    <value>No employees found. Add an employee before creating an appointment.</value>
+  </data>
+  <data name="No invoices yet." xml:space="preserve">
+    <value>No invoices yet.</value>
+  </data>
+  <data name="No service categories found." xml:space="preserve">
+    <value>No service categories found.</value>
+  </data>
+  <data name="No service quantities recorded for completed transactions in this period." xml:space="preserve">
+    <value>No service quantities recorded for completed transactions in this period.</value>
+  </data>
+  <data name="No services found." xml:space="preserve">
+    <value>No services found.</value>
+  </data>
+  <data name="No services recorded for completed transactions in this period." xml:space="preserve">
+    <value>No services recorded for completed transactions in this period.</value>
+  </data>
+  <data name="PICASSO" xml:space="preserve">
+    <value>PICASSO</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Password is required." xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>Incorrect password.</value>
+  </data>
+  <data name="PasswordRequiresDigit" xml:space="preserve">
+    <value>The password must contain a digit.</value>
+  </data>
+  <data name="PasswordRequiresLower" xml:space="preserve">
+    <value>The password must contain a lowercase letter.</value>
+  </data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>The password must contain a special character.</value>
+  </data>
+  <data name="PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>The password must contain more unique characters.</value>
+  </data>
+  <data name="PasswordRequiresUpper" xml:space="preserve">
+    <value>The password must contain an uppercase letter.</value>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>The password is shorter than the required length.</value>
+  </data>
+  <data name="Period to date" xml:space="preserve">
+    <value>Period to date</value>
+  </data>
+  <data name="Picasso Center" xml:space="preserve">
+    <value>Picasso Center</value>
+  </data>
+  <data name="Picasso Center · Salon Management System" xml:space="preserve">
+    <value>Picasso Center · Salon Management System</value>
+  </data>
+  <data name="Please enter a valid number." xml:space="preserve">
+    <value>Please enter a valid number.</value>
+  </data>
+  <data name="Please select a barber and valid start and end times." xml:space="preserve">
+    <value>Please select a barber and valid start and end times.</value>
+  </data>
+  <data name="Please select a barber." xml:space="preserve">
+    <value>Please select a barber.</value>
+  </data>
+  <data name="Please select a valid week." xml:space="preserve">
+    <value>Please select a valid week.</value>
+  </data>
+  <data name="Please select a year between 1900 and 9998." xml:space="preserve">
+    <value>Please select a year between 1900 and 9998.</value>
+  </data>
+  <data name="Please select an existing category." xml:space="preserve">
+    <value>Please select an existing category.</value>
+  </data>
+  <data name="Previous transactions will be preserved. The service will remain in the list as inactive. You can reactivate it from Update." xml:space="preserve">
+    <value>Previous transactions will be preserved. The service will remain in the list as inactive. You can reactivate it from Update.</value>
+  </data>
+  <data name="Previous week" xml:space="preserve">
+    <value>Previous week</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="Price (excluding VAT)" xml:space="preserve">
+    <value>Price (excluding VAT)</value>
+  </data>
+  <data name="Price excl. VAT" xml:space="preserve">
+    <value>Price excl. VAT</value>
+  </data>
+  <data name="Price must have at most two decimal places." xml:space="preserve">
+    <value>Price must have at most two decimal places.</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="Private workspace · Authorized staff only" xml:space="preserve">
+    <value>Private workspace · Authorized staff only</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Quick duration" xml:space="preserve">
+    <value>Quick duration</value>
+  </data>
+  <data name="Ranked by quantity. Revenue uses the stored line Amount, excluding VAT." xml:space="preserve">
+    <value>Ranked by quantity. Revenue uses the stored line Amount, excluding VAT.</value>
+  </data>
+  <data name="Ranked by revenue excluding VAT for transactions completed in the selected period. Service count is the sum of Quantity. Average invoice includes VAT and uses invoiced transactions only." xml:space="preserve">
+    <value>Ranked by revenue excluding VAT for transactions completed in the selected period. Service count is the sum of Quantity. Average invoice includes VAT and uses invoiced transactions only.</value>
+  </data>
+  <data name="Recent invoices" xml:space="preserve">
+    <value>Recent invoices</value>
+  </data>
+  <data name="RecoveryCodeRedemptionFailed" xml:space="preserve">
+    <value>Invalid recovery code.</value>
+  </data>
+  <data name="Report breakdown" xml:space="preserve">
+    <value>Report breakdown</value>
+  </data>
+  <data name="Report type" xml:space="preserve">
+    <value>Report type</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>Request ID:</value>
+  </data>
+  <data name="Revenue and VAT use completion time. Invoice count includes invoices linked to those completed transactions. Cash and card use payment time, for transactions completed before the report cutoff. Collections include VAT and may differ from revenue." xml:space="preserve">
+    <value>Revenue and VAT use completion time. Invoice count includes invoices linked to those completed transactions. Cash and card use payment time, for transactions completed before the report cutoff. Collections include VAT and may differ from revenue.</value>
+  </data>
+  <data name="Revenue and collections by calendar period. All dates use Abu Dhabi time (UTC+4)." xml:space="preserve">
+    <value>Revenue and collections by calendar period. All dates use Abu Dhabi time (UTC+4).</value>
+  </data>
+  <data name="Revenue before VAT" xml:space="preserve">
+    <value>Revenue before VAT</value>
+  </data>
+  <data name="Revenue excl. VAT" xml:space="preserve">
+    <value>Revenue excl. VAT</value>
+  </data>
+  <data name="Revenue excl. VAT. Exact values are available in the table below. Hover or focus a bar for its value." xml:space="preserve">
+    <value>Revenue excl. VAT. Exact values are available in the table below. Hover or focus a bar for its value.</value>
+  </data>
+  <data name="Salon management" xml:space="preserve">
+    <value>Salon management</value>
+  </data>
+  <data name="Salon overview" xml:space="preserve">
+    <value>Salon overview</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Scrollable report chart" xml:space="preserve">
+    <value>Scrollable report chart</value>
+  </data>
+  <data name="Select a category" xml:space="preserve">
+    <value>Select a category</value>
+  </data>
+  <data name="Select free time to create. Click an appointment to edit or delete." xml:space="preserve">
+    <value>Select free time to create. Click an appointment to edit or delete.</value>
+  </data>
+  <data name="Select the barber again to retry." xml:space="preserve">
+    <value>Select the barber again to retry.</value>
+  </data>
+  <data name="Selection cleared." xml:space="preserve">
+    <value>Selection cleared.</value>
+  </data>
+  <data name="Service" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Service categories" xml:space="preserve">
+    <value>Service categories</value>
+  </data>
+  <data name="Service category created successfully." xml:space="preserve">
+    <value>Service category created successfully.</value>
+  </data>
+  <data name="Service category deactivated successfully. Linked services have been preserved." xml:space="preserve">
+    <value>Service category deactivated successfully. Linked services have been preserved.</value>
+  </data>
+  <data name="Service category updated successfully." xml:space="preserve">
+    <value>Service category updated successfully.</value>
+  </data>
+  <data name="Service created successfully." xml:space="preserve">
+    <value>Service created successfully.</value>
+  </data>
+  <data name="Service deactivated successfully. Previous transactions have been preserved." xml:space="preserve">
+    <value>Service deactivated successfully. Previous transactions have been preserved.</value>
+  </data>
+  <data name="Service quantity" xml:space="preserve">
+    <value>Service quantity</value>
+  </data>
+  <data name="Service revenue, excluding VAT" xml:space="preserve">
+    <value>Service revenue, excluding VAT</value>
+  </data>
+  <data name="Service updated successfully." xml:space="preserve">
+    <value>Service updated successfully.</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Show password" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="Show report" xml:space="preserve">
+    <value>Show report</value>
+  </data>
+  <data name="Showing all barbers. Click an appointment to manage it, or select a barber to create one." xml:space="preserve">
+    <value>Showing all barbers. Click an appointment to manage it, or select a barber to create one.</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Sign in to your salon workspace." xml:space="preserve">
+    <value>Sign in to your salon workspace.</value>
+  </data>
+  <data name="Sign in · Picasso Center" xml:space="preserve">
+    <value>Sign in · Picasso Center</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Skip to content" xml:space="preserve">
+    <value>Skip to content</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Start selected. Tap the last slot to include. Minimum duration: 1 hour." xml:space="preserve">
+    <value>Start selected. Tap the last slot to include. Minimum duration: 1 hour.</value>
+  </data>
+  <data name="Start time is required." xml:space="preserve">
+    <value>Start time is required.</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="The appointment could not be saved. Refresh the calendar and try again." xml:space="preserve">
+    <value>The appointment could not be saved. Refresh the calendar and try again.</value>
+  </data>
+  <data name="The barber's sign-in account will be disabled. Previous invoices and transactions will be preserved. The barber will remain in the list as inactive." xml:space="preserve">
+    <value>The barber's sign-in account will be disabled. Previous invoices and transactions will be preserved. The barber will remain in the list as inactive.</value>
+  </data>
+  <data name="The field {0} is invalid." xml:space="preserve">
+    <value>The field {0} is invalid.</value>
+  </data>
+  <data name="The field {0} must be a number." xml:space="preserve">
+    <value>The field {0} must be a number.</value>
+  </data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve">
+    <value>The field {0} must be a string with a maximum length of {1}.</value>
+  </data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve">
+    <value>The field {0} must be between {1} and {2}.</value>
+  </data>
+  <data name="The five most recently issued invoices." xml:space="preserve">
+    <value>The five most recently issued invoices.</value>
+  </data>
+  <data name="The last interval is partial, ending at the report cutoff above." xml:space="preserve">
+    <value>The last interval is partial, ending at the report cutoff above.</value>
+  </data>
+  <data name="The linked account cannot be deleted as a barber." xml:space="preserve">
+    <value>The linked account cannot be deleted as a barber.</value>
+  </data>
+  <data name="The linked account cannot be updated as a barber." xml:space="preserve">
+    <value>The linked account cannot be updated as a barber.</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>The request could not be completed. Please try again.</value>
+  </data>
+  <data name="The selected barber no longer exists." xml:space="preserve">
+    <value>The selected barber no longer exists.</value>
+  </data>
+  <data name="The value '{0}' is invalid." xml:space="preserve">
+    <value>The value '{0}' is invalid.</value>
+  </data>
+  <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
+    <value>The value '{0}' is not valid for {1}.</value>
+  </data>
+  <data name="The value is not valid for {0}." xml:space="preserve">
+    <value>The value is not valid for {0}.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>The {0} field is required.</value>
+  </data>
+  <data name="These employees share the highest service quantity." xml:space="preserve">
+    <value>These employees share the highest service quantity.</value>
+  </data>
+  <data name="This appointment no longer exists. Refresh the calendar." xml:space="preserve">
+    <value>This appointment no longer exists. Refresh the calendar.</value>
+  </data>
+  <data name="This appointment will be permanently removed." xml:space="preserve">
+    <value>This appointment will be permanently removed.</value>
+  </data>
+  <data name="This barber already has an appointment in that time range. Please choose another time." xml:space="preserve">
+    <value>This barber already has an appointment in that time range. Please choose another time.</value>
+  </data>
+  <data name="This selection overlaps an appointment. Choose a free time." xml:space="preserve">
+    <value>This selection overlaps an appointment. Choose a free time.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Toggle navigation" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="Too many attempts. Please try again later." xml:space="preserve">
+    <value>Too many attempts. Please try again later.</value>
+  </data>
+  <data name="Top 5 services" xml:space="preserve">
+    <value>Top 5 services</value>
+  </data>
+  <data name="Top employees" xml:space="preserve">
+    <value>Top employees</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Total VAT" xml:space="preserve">
+    <value>Total VAT</value>
+  </data>
+  <data name="Total VAT collected" xml:space="preserve">
+    <value>Total VAT collected</value>
+  </data>
+  <data name="Total incl. VAT" xml:space="preserve">
+    <value>Total incl. VAT</value>
+  </data>
+  <data name="Total invoices" xml:space="preserve">
+    <value>Total invoices</value>
+  </data>
+  <data name="Total revenue" xml:space="preserve">
+    <value>Total revenue</value>
+  </data>
+  <data name="Transactions by start hour" xml:space="preserve">
+    <value>Transactions by start hour</value>
+  </data>
+  <data name="Transactions started in the selected period and completed before the report cutoff, grouped by start hour in Abu Dhabi (UTC+4). Only hours with activity are shown." xml:space="preserve">
+    <value>Transactions started in the selected period and completed before the report cutoff, grouped by start hour in Abu Dhabi (UTC+4). Only hours with activity are shown.</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Unable to sign in. Check your credentials or try again later." xml:space="preserve">
+    <value>Unable to sign in. Check your credentials or try again later.</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Update barber" xml:space="preserve">
+    <value>Update barber</value>
+  </data>
+  <data name="Update service" xml:space="preserve">
+    <value>Update service</value>
+  </data>
+  <data name="Update service category" xml:space="preserve">
+    <value>Update service category</value>
+  </data>
+  <data name="Use this page to detail your site's privacy policy." xml:space="preserve">
+    <value>Use this page to detail your site's privacy policy.</value>
+  </data>
+  <data name="UserAlreadyHasPassword" xml:space="preserve">
+    <value>This account already has a password.</value>
+  </data>
+  <data name="UserAlreadyInRole" xml:space="preserve">
+    <value>The user already has this role.</value>
+  </data>
+  <data name="UserLockoutNotEnabled" xml:space="preserve">
+    <value>Account lockout is not enabled.</value>
+  </data>
+  <data name="UserNotInRole" xml:space="preserve">
+    <value>The user does not have this role.</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Username is required and must not exceed 256 characters." xml:space="preserve">
+    <value>Username is required and must not exceed 256 characters.</value>
+  </data>
+  <data name="VAT" xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="VAT recorded on completed invoices" xml:space="preserve">
+    <value>VAT recorded on completed invoices</value>
+  </data>
+  <data name="View all barbers or select one to filter and create appointments. Click an appointment to edit or delete it." xml:space="preserve">
+    <value>View all barbers or select one to filter and create appointments. Click an appointment to edit or delete it.</value>
+  </data>
+  <data name="Weekly appointment calendar. Scroll to see all days and hours." xml:space="preserve">
+    <value>Weekly appointment calendar. Scroll to see all days and hours.</value>
+  </data>
+  <data name="Welcome back" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>Workspace</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Yearly Report" xml:space="preserve">
+    <value>Yearly Report</value>
+  </data>
+  <data name="Your salon’s revenue, invoices and team at a glance." xml:space="preserve">
+    <value>Your salon’s revenue, invoices and team at a glance.</value>
+  </data>
+  <data name="Your selection" xml:space="preserve">
+    <value>Your selection</value>
+  </data>
+  <data name="Your session may have expired. Refresh the page and sign in again." xml:space="preserve">
+    <value>Your session may have expired. Refresh the page and sign in again.</value>
+  </data>
+  <data name="{0} hour" xml:space="preserve">
+    <value>{0} hour</value>
+  </data>
+  <data name="{0} hours" xml:space="preserve">
+    <value>{0} hours</value>
+  </data>
+  <data name="{0} services" xml:space="preserve">
+    <value>{0} services</value>
+  </data>
+  <data name="{0} · {1} – {2} · Release to continue." xml:space="preserve">
+    <value>{0} · {1} – {2} · Release to continue.</value>
+  </data>
+  <data name="{0}, {1} to {2}" xml:space="preserve">
+    <value>{0}, {1} to {2}</value>
+  </data>
+  <data name="{0}: revenue excluding VAT {1}" xml:space="preserve">
+    <value>{0}: revenue excluding VAT {1}</value>
+  </data>
+  <data name="{0}: {1} transactions" xml:space="preserve">
+    <value>{0}: {1} transactions</value>
+  </data>
+  <data name="Switching to the Development environment displays more detailed error information." xml:space="preserve">
+    <value>Switching to the Development environment displays more detailed error information.</value>
+  </data>
+  <data name="Do not enable Development in deployed applications." xml:space="preserve">
+    <value>Do not enable Development in deployed applications.</value>
+  </data>
+  <data name="It may expose sensitive error details. For local debugging, set ASPNETCORE_ENVIRONMENT to Development and restart the app." xml:space="preserve">
+    <value>It may expose sensitive error details. For local debugging, set ASPNETCORE_ENVIRONMENT to Development and restart the app.</value>
+  </data>
+  <data name="All invoices, newest first." xml:space="preserve">
+    <value>All invoices, newest first.</value>
+  </data>
+  <data name="Issued (Abu Dhabi)" xml:space="preserve">
+    <value>Issued (Abu Dhabi)</value>
+  </data>
+  <data name="Customer name" xml:space="preserve">
+    <value>Customer name</value>
+  </data>
+  <data name="Print invoice" xml:space="preserve">
+    <value>Print invoice</value>
+  </data>
+  <data name="Invoice details" xml:space="preserve">
+    <value>Invoice details</value>
+  </data>
+  <data name="Amount excl. VAT" xml:space="preserve">
+    <value>Amount excl. VAT</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>Payments</value>
+  </data>
+  <data name="Payment method" xml:space="preserve">
+    <value>Payment method</value>
+  </data>
+  <data name="Paid at (Abu Dhabi)" xml:space="preserve">
+    <value>Paid at (Abu Dhabi)</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Transaction completed" xml:space="preserve">
+    <value>Transaction completed</value>
+  </data>
+  <data name="The saved invoice is ready to view or print." xml:space="preserve">
+    <value>The saved invoice is ready to view or print.</value>
+  </data>
+  <data name="Unknown payment method" xml:space="preserve">
+    <value>Unknown payment method</value>
+  </data>
+  <data name="80 mm receipt. Select your receipt printer and Actual size / 100%. To save a PDF, choose Save as PDF in the print dialog." xml:space="preserve">
+    <value>80 mm receipt. Select your receipt printer and Actual size / 100%. To save a PDF, choose Save as PDF in the print dialog.</value>
+  </data>
+  <data name="Download PDF" xml:space="preserve">
+    <value>Download PDF</value>
+  </data>
+  <data name="Preparing PDF…" xml:space="preserve">
+    <value>Preparing PDF…</value>
+  </data>
+  <data name="The PDF could not be downloaded. Please try again." xml:space="preserve">
+    <value>The PDF could not be downloaded. Please try again.</value>
+  </data>
+  <data name="Current VAT rate" xml:space="preserve">
+    <value>Current VAT rate</value>
+  </data>
+  <data name="VAT rate (%)" xml:space="preserve">
+    <value>VAT rate (%)</value>
+  </data>
+  <data name="Applies to new invoices only." xml:space="preserve">
+    <value>Applies to new invoices only.</value>
+  </data>
+  <data name="Update VAT rate" xml:space="preserve">
+    <value>Update VAT rate</value>
+  </data>
+  <data name="The new rate applies to future invoices. Existing invoices and payments remain unchanged." xml:space="preserve">
+    <value>The new rate applies to future invoices. Existing invoices and payments remain unchanged.</value>
+  </data>
+  <data name="VAT rate updated. Existing invoices have not changed." xml:space="preserve">
+    <value>VAT rate updated. Existing invoices have not changed.</value>
+  </data>
+  <data name="VAT rate must have at most two decimal places." xml:space="preserve">
+    <value>VAT rate must have at most two decimal places.</value>
+  </data>
+  <data name="The VAT settings could not be read." xml:space="preserve">
+    <value>The VAT settings could not be read.</value>
+  </data>
+  <data name="The VAT rate could not be saved. Please try again." xml:space="preserve">
+    <value>The VAT rate could not be saved. Please try again.</value>
+  </data>
+  <data name="Subtotal must be non-negative and have at most two decimal places." xml:space="preserve">
+    <value>Subtotal must be non-negative and have at most two decimal places.</value>
+  </data>
+  <data name="The invoice total exceeds the supported amount." xml:space="preserve">
+    <value>The invoice total exceeds the supported amount.</value>
+  </data>
+  <data name="Your workspace" xml:space="preserve">
+    <value>Your workspace</value>
+  </data>
+  <data name="Your transactions and appointments in one place." xml:space="preserve">
+    <value>Your transactions and appointments in one place.</value>
+  </data>
+  <data name="New transaction" xml:space="preserve">
+    <value>New transaction</value>
+  </data>
+  <data name="My transactions" xml:space="preserve">
+    <value>My transactions</value>
+  </data>
+  <data name="My appointments" xml:space="preserve">
+    <value>My appointments</value>
+  </data>
+  <data name="Start a new visit" xml:space="preserve">
+    <value>Start a new visit</value>
+  </data>
+  <data name="Select services, enter quantities and record payment." xml:space="preserve">
+    <value>Select services, enter quantities and record payment.</value>
+  </data>
+  <data name="Your activity" xml:space="preserve">
+    <value>Your activity</value>
+  </data>
+  <data name="Today's transactions" xml:space="preserve">
+    <value>Today's transactions</value>
+  </data>
+  <data name="Completed today" xml:space="preserve">
+    <value>Completed today</value>
+  </data>
+  <data name="Today's revenue" xml:space="preserve">
+    <value>Today's revenue</value>
+  </data>
+  <data name="This month's transactions" xml:space="preserve">
+    <value>This month's transactions</value>
+  </data>
+  <data name="Upcoming appointments" xml:space="preserve">
+    <value>Upcoming appointments</value>
+  </data>
+  <data name="Assigned to you" xml:space="preserve">
+    <value>Assigned to you</value>
+  </data>
+  <data name="Recent transactions" xml:space="preserve">
+    <value>Recent transactions</value>
+  </data>
+  <data name="Your last five transactions." xml:space="preserve">
+    <value>Your last five transactions.</value>
+  </data>
+  <data name="Your transactions" xml:space="preserve">
+    <value>Your transactions</value>
+  </data>
+  <data name="Your last five transactions will appear here." xml:space="preserve">
+    <value>Your last five transactions will appear here.</value>
+  </data>
+  <data name="Completed transactions and invoices" xml:space="preserve">
+    <value>Completed transactions and invoices</value>
+  </data>
+  <data name="Your assigned appointments." xml:space="preserve">
+    <value>Your assigned appointments.</value>
+  </data>
+  <data name="Your schedule" xml:space="preserve">
+    <value>Your schedule</value>
+  </data>
+  <data name="Your appointments will appear here." xml:space="preserve">
+    <value>Your appointments will appear here.</value>
+  </data>
+  <data name="Transaction entry is coming soon." xml:space="preserve">
+    <value>Transaction entry is coming soon.</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Selected services">
+    <value>Selected services</value>
+  </data>
+  <data name="Open session">
+    <value>Open session</value>
+  </data>
+  <data name="Your selected services will appear here.">
+    <value>Your selected services will appear here.</value>
+  </data>
+  <data name="Select a service to add it to this visit. Prices include VAT.">
+    <value>Select a service to add it to this visit. Prices include VAT.</value>
+  </data>
+  <data name="Finish session">
+    <value>Finish session</value>
+  </data>
+  <data name="View bill">
+    <value>View bill</value>
+  </data>
+  <data name="Return to dashboard">
+    <value>Return to dashboard</value>
+  </data>
+  <data name="Customer name (optional)">
+    <value>Customer name (optional)</value>
+  </data>
+  <data name="New session">
+    <value>New session</value>
+  </data>
+  <data name="No services are available.">
+    <value>No services are available.</value>
+  </data>
+  <data name="Remaining">
+    <value>Remaining</value>
+  </data>
+  <data name="This session is no longer open.">
+    <value>This session is no longer open.</value>
+  </data>
+  <data name="Remove">
+    <value>Remove</value>
+  </data>
+  <data name="items">
+    <value>items</value>
+  </data>
+  <data name="Current total">
+    <value>Current total</value>
+  </data>
+  <data name="Walk-in customer">
+    <value>Walk-in customer</value>
+  </data>
+  <data name="Already paid">
+    <value>Already paid</value>
+  </data>
+  <data name="Price (including VAT)">
+    <value>Price (including VAT)</value>
+  </data>
+  <data name="Session"><value>Session</value></data>
+  <data name="Session history"><value>Session history</value></data>
+  <data name="No previous sessions yet."><value>No previous sessions yet.</value></data>
+  <data name="Completed"><value>Completed</value></data>
+  <data name="Cancelled"><value>Cancelled</value></data>
+  <data name="Date (Abu Dhabi)"><value>Date (Abu Dhabi)</value></data>
+  <data name="Page navigation" xml:space="preserve"><value>Page navigation</value></data>
+  <data name="All" xml:space="preserve"><value>All</value></data>
+  <data name="Add {0}" xml:space="preserve"><value>Add {0}</value></data>
+  <data name="Added ×{0}" xml:space="preserve"><value>Added ×{0}</value></data>
+  <data name="Increase {0}" xml:space="preserve"><value>Increase {0}</value></data>
+  <data name="Decrease {0}" xml:space="preserve"><value>Decrease {0}</value></data>
+  <data name="Remove {0}" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="Open bill" xml:space="preserve"><value>Open bill</value></data>
+  <data name="Current bill" xml:space="preserve"><value>Current bill</value></data>
+  <data name="Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Payment" xml:space="preserve"><value>Payment</value></data>
+  <data name="Net amount" xml:space="preserve"><value>Net amount</value></data>
+  <data name="Price incl. VAT" xml:space="preserve"><value>Price incl. VAT</value></data>
+  <data name="Proceed to payment" xml:space="preserve"><value>Proceed to payment</value></data>
+  <data name="Complete &amp; invoice" xml:space="preserve"><value>Complete &amp; invoice</value></data>
+  <data name="Completing..." xml:space="preserve"><value>Completing...</value></data>
+  <data name="Back to bill" xml:space="preserve"><value>Back to bill</value></data>
+  <data name="Close bill" xml:space="preserve"><value>Close bill</value></data>
+  <data name="Search services or categories" xml:space="preserve"><value>Search services or categories</value></data>
+  <data name="Search services or categories..." xml:space="preserve"><value>Search services or categories...</value></data>
+  <data name="Clear search" xml:space="preserve"><value>Clear search</value></data>
+  <data name="Search results" xml:space="preserve"><value>Search results</value></data>
+  <data name="Load more results" xml:space="preserve"><value>Load more results</value></data>
+  <data name="Load more services" xml:space="preserve"><value>Load more services</value></data>
+  <data name="Loading..." xml:space="preserve"><value>Loading...</value></data>
+  <data name="Searching..." xml:space="preserve"><value>Searching...</value></data>
+  <data name="Matching services and categories" xml:space="preserve"><value>Matching services and categories</value></data>
+  <data name="Services: {0}" xml:space="preserve"><value>Services: {0}</value></data>
+  <data name="Search failed. Please try again." xml:space="preserve"><value>Search failed. Please try again.</value></data>
+  <data name="Could not load services. Try again." xml:space="preserve"><value>Could not load services. Try again.</value></data>
+  <data name="{0} service" xml:space="preserve"><value>{0} service</value></data>
+  <data name="{0} upcoming appointment" xml:space="preserve"><value>{0} upcoming appointment</value></data>
+  <data name="{0} upcoming appointments" xml:space="preserve"><value>{0} upcoming appointments</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Your bill is empty. Close this panel to add a service." xml:space="preserve"><value>Your bill is empty. Close this panel to add a service.</value></data>
+  <data name="The full total will be recorded using your selected payment method." xml:space="preserve"><value>The full total will be recorded using your selected payment method.</value></data>
+  <data name="Updating bill..." xml:space="preserve"><value>Updating bill...</value></data>
+  <data name="Bill updated." xml:space="preserve"><value>Bill updated.</value></data>
+  <data name="This session is no longer open. Refresh the page." xml:space="preserve"><value>This session is no longer open. Refresh the page.</value></data>
+  <data name="Your session could not be verified. Refresh the page before continuing." xml:space="preserve"><value>Your session could not be verified. Refresh the page before continuing.</value></data>
+  <data name="The request could not be completed." xml:space="preserve"><value>The request could not be completed.</value></data>
+  <data name="Could not confirm the update. Refresh before continuing." xml:space="preserve"><value>Could not confirm the update. Refresh before continuing.</value></data>
+  <data name="Could not verify your bill. Refresh the page before continuing." xml:space="preserve"><value>Could not verify your bill. Refresh the page before continuing.</value></data>
+  <data name="Only your upcoming appointments. Abu Dhabi time (UTC+4)." xml:space="preserve"><value>Only your upcoming appointments. Abu Dhabi time (UTC+4).</value></data>
+  <data name="No upcoming appointments" xml:space="preserve"><value>No upcoming appointments</value></data>
+  <data name="Your next assigned appointment will appear here." xml:space="preserve"><value>Your next assigned appointment will appear here.</value></data>
+  <data name="Delete appointment on {0}" xml:space="preserve"><value>Delete appointment on {0}</value></data>
+  <data name="Delete your appointment on {0} at {1}?" xml:space="preserve"><value>Delete your appointment on {0} at {1}?</value></data>
+  <data name="Could not verify the request. Refresh the page before trying again." xml:space="preserve"><value>Could not verify the request. Refresh the page before trying again.</value></data>
+  <data name="Could not update your appointments." xml:space="preserve"><value>Could not update your appointments.</value></data>
+  <data name="Could not refresh appointments. Please refresh the page before making changes." xml:space="preserve"><value>Could not refresh appointments. Please refresh the page before making changes.</value></data>
+  <data name="Please select a valid appointment." xml:space="preserve"><value>Please select a valid appointment.</value></data>
+  <data name="This appointment is no longer available." xml:space="preserve"><value>This appointment is no longer available.</value></data>
+  <data name="The appointment could not be deleted. Refresh and try again." xml:space="preserve"><value>The appointment could not be deleted. Refresh and try again.</value></data>
+  <data name="Please enter valid search values." xml:space="preserve"><value>Please enter valid search values.</value></data>
+  <data name="Please enter valid values." xml:space="preserve"><value>Please enter valid values.</value></data>
+  <data name="Customer name must be 200 characters or fewer." xml:space="preserve"><value>Customer name must be 200 characters or fewer.</value></data>
+  <data name="Your employee account is unavailable." xml:space="preserve"><value>Your employee account is unavailable.</value></data>
+  <data name="Quantity must be between 1 and 999." xml:space="preserve"><value>Quantity must be between 1 and 999.</value></data>
+  <data name="Please select a valid quantity between 0 and 999." xml:space="preserve"><value>Please select a valid quantity between 0 and 999.</value></data>
+  <data name="Maximum quantity is 999." xml:space="preserve"><value>Maximum quantity is 999.</value></data>
+  <data name="Select an available service." xml:space="preserve"><value>Select an available service.</value></data>
+  <data name="The bill changed in another window. Please review it and try again." xml:space="preserve"><value>The bill changed in another window. Please review it and try again.</value></data>
+  <data name="Select Cash or Card." xml:space="preserve"><value>Select Cash or Card.</value></data>
+  <data name="Add at least one service before finishing." xml:space="preserve"><value>Add at least one service before finishing.</value></data>
+  <data name="Payments exceed the session total." xml:space="preserve"><value>Payments exceed the session total.</value></data>
+  <data name="The session total exceeds the supported amount." xml:space="preserve"><value>The session total exceeds the supported amount.</value></data>
+  <data name="Please enter a search of 100 characters or fewer and a valid page." xml:space="preserve"><value>Please enter a search of 100 characters or fewer and a valid page.</value></data>
+  <data name="Enter a valid VAT-inclusive amount and VAT rate." xml:space="preserve"><value>Enter a valid VAT-inclusive amount and VAT rate.</value></data>
+  <data name="The VAT-inclusive total must be non-negative and have at most two decimal places." xml:space="preserve"><value>The VAT-inclusive total must be non-negative and have at most two decimal places.</value></data>
+  <data name="The original VAT-inclusive line prices cannot be recovered unambiguously from saved data. This bill has not been changed." xml:space="preserve"><value>The original VAT-inclusive line prices cannot be recovered unambiguously from saved data. This bill has not been changed.</value></data>
+  <data name="This bill has inconsistent saved VAT amounts. It has not been changed. Please ask the administrator to review it." xml:space="preserve"><value>This bill has inconsistent saved VAT amounts. It has not been changed. Please ask the administrator to review it.</value></data>
+  <data name="The saved line prices are ambiguous. Please ask the administrator to review this bill. No changes were saved." xml:space="preserve"><value>The saved line prices are ambiguous. Please ask the administrator to review this bill. No changes were saved.</value></data>
+  <data name="This bill has inconsistent saved VAT amounts. Please ask the administrator to review it. No changes were saved." xml:space="preserve"><value>This bill has inconsistent saved VAT amounts. Please ask the administrator to review it. No changes were saved.</value></data>
+  <data name="The original VAT-inclusive line prices cannot be recovered unambiguously from saved data. Saved totals have not been changed." xml:space="preserve"><value>The original VAT-inclusive line prices cannot be recovered unambiguously from saved data. Saved totals have not been changed.</value></data>
+  <data name="This invoice has inconsistent saved VAT amounts. Saved totals have not been changed. Please request an administrator review." xml:space="preserve"><value>This invoice has inconsistent saved VAT amounts. Saved totals have not been changed. Please request an administrator review.</value></data>
+  <data name="Tax invoice" xml:space="preserve"><value>Tax invoice</value></data>
+  <data name="Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Qty" xml:space="preserve"><value>Qty</value></data>
+  <data name="Thank you for your visit" xml:space="preserve"><value>Thank you for your visit</value></data>
+  <data name="Internal allocation" xml:space="preserve"><value>Internal allocation</value></data>
+  <data name="5% of cash and card collected in this report period is allocated internally." xml:space="preserve"><value>5% of cash and card collected in this report period is allocated internally.</value></data>
+  <data name="Total collected" xml:space="preserve"><value>Total collected</value></data>
+  <data name="Allocated amount" xml:space="preserve"><value>Allocated amount</value></data>
+  <data name="Amount after allocation" xml:space="preserve"><value>Amount after allocation</value></data>
+  <data name="Select a time first, then choose a barber. The barber filter is optional." xml:space="preserve"><value>Select a time first, then choose a barber. The barber filter is optional.</value></data>
+  <data name="Barber filter (optional)" xml:space="preserve"><value>Barber filter (optional)</value></data>
+  <data name="Select a barber" xml:space="preserve"><value>Select a barber</value></data>
+  <data name="Use Today or the period controls to retry." xml:space="preserve"><value>Use Today or the period controls to retry.</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="Delete permanently" xml:space="preserve"><value>Delete permanently</value></data>
+  <data name="This permanently removes the record. This action cannot be undone." xml:space="preserve"><value>This permanently removes the record. This action cannot be undone.</value></data>
+  <data name="Only services that are not used in any session can be permanently deleted." xml:space="preserve"><value>Only services that are not used in any session can be permanently deleted.</value></data>
+  <data name="Only empty categories can be permanently deleted. Linked services are not deleted." xml:space="preserve"><value>Only empty categories can be permanently deleted. Linked services are not deleted.</value></data>
+  <data name="This service is used in a session and cannot be permanently deleted. Deactivate it instead." xml:space="preserve"><value>This service is used in a session and cannot be permanently deleted. Deactivate it instead.</value></data>
+  <data name="This category contains services. Move or permanently delete those services first." xml:space="preserve"><value>This category contains services. Move or permanently delete those services first.</value></data>
+  <data name="Service permanently deleted." xml:space="preserve"><value>Service permanently deleted.</value></data>
+  <data name="Service category permanently deleted." xml:space="preserve"><value>Service category permanently deleted.</value></data>
+  <data name="Cancel and delete session" xml:space="preserve"><value>Cancel and delete session</value></data>
+  <data name="Cancel this session?" xml:space="preserve"><value>Cancel this session?</value></data>
+  <data name="All services, quantities, payments and this session will be permanently deleted. This cannot be undone. It will not appear in reports." xml:space="preserve"><value>All services, quantities, payments and this session will be permanently deleted. This cannot be undone. It will not appear in reports.</value></data>
+  <data name="Keep session" xml:space="preserve"><value>Keep session</value></data>
+  <data name="Yes, delete everything" xml:space="preserve"><value>Yes, delete everything</value></data>
+  <data name="Cancelling..." xml:space="preserve"><value>Cancelling...</value></data>
+  <data name="Please confirm that you want to delete this session." xml:space="preserve"><value>Please confirm that you want to delete this session.</value></data>
+  <data name="Invoiced sessions cannot be cancelled." xml:space="preserve"><value>Invoiced sessions cannot be cancelled.</value></data>
+  <data name="The session could not be cancelled. Refresh the page and try again." xml:space="preserve"><value>The session could not be cancelled. Refresh the page and try again.</value></data>
+  <data name="The bill is being updated. Please try again." xml:space="preserve"><value>The bill is being updated. Please try again.</value></data>
+  <data name="This session already has an invoice. Please refresh the page." xml:space="preserve"><value>This session already has an invoice. Please refresh the page.</value></data>
+  <data name="This service has historical transactions. Its names cannot be changed; create a new service instead." xml:space="preserve"><value>This service has historical transactions. Its names cannot be changed; create a new service instead.</value></data>
+  <data name="This barber has historical transactions. The name cannot be changed." xml:space="preserve"><value>This barber has historical transactions. The name cannot be changed.</value></data>
+  <data name="Revenue and VAT use completion time. Cash and card use payment time for sessions completed when this report is generated. Busy hours use visit start time. Collections include VAT and may differ from revenue." xml:space="preserve"><value>Revenue and VAT use completion time. Cash and card use payment time for sessions completed when this report is generated. Busy hours use visit start time. Collections include VAT and may differ from revenue.</value></data>
+</root>
