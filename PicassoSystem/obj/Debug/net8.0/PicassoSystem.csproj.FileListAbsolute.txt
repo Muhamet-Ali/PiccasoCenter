@@ -252,4 +252,4 @@ C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditFinalBuild\PicassoSystem.run
 C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditFinalBuild\PicassoSystem.dll
 C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditFinalBuild\PicassoSystem.pdb
 C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditFinalBuild\ar\PicassoSystem.resources.dll
-C:\Users\aliaa\source\repos\PicassoSystem\PicassoSystem\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\aliaa\source\repos\PicassoSystem\PicassoSystem\obj\Debug\net8.0\ar\PicassoSystem.resources.cs

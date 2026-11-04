@@ -1,4 +1,6 @@
 using Application.DTOs.Employees;
+using Application.DTOs.Appointments;
+using Application.DTOs.Invoices;
 using Application.Interfaces.Repositories;
 using Infrastructure.Data;
 using Domain.Enums;
@@ -26,6 +28,46 @@ namespace Infrastructure.Repositories
                         Name = employee.Name,
                         UserName = user.UserName ?? string.Empty
                     })
+                .SingleOrDefaultAsync(cancellationToken);
+        }
+
+        public async Task<EmployeeDetailDto?> GetDetailsByIdAsync(Guid id, DateTime utcNow, CancellationToken cancellationToken = default)
+        {
+            return await _context.Employees.AsNoTracking()
+                .Where(employee => employee.Id == id)
+                .Select(employee => new EmployeeDetailDto
+                {
+                    Id = employee.Id,
+                    Name = employee.Name,
+                    UserName = _context.Users.Where(user => user.Id == employee.AppUserId)
+                        .Select(user => user.UserName).SingleOrDefault() ?? string.Empty,
+                    IsActive = employee.IsActive,
+                    Invoices = employee.ServiceSessions.Where(session => session.Invoice != null)
+                        .OrderByDescending(session => session.Invoice!.IssuedAt)
+                        .ThenByDescending(session => session.Invoice!.CreatedAt)
+                        .ThenByDescending(session => session.Invoice!.Id)
+                        .Select(session => new InvoiceListDto
+                        {
+                            Id = session.Invoice!.Id,
+                            InvoiceNumber = session.Invoice.InvoiceNumber,
+                            IssuedAt = DateTime.SpecifyKind(session.Invoice.IssuedAt, DateTimeKind.Utc),
+                            EmployeeName = employee.Name,
+                            CustomerName = session.CustomerName,
+                            Subtotal = session.Subtotal,
+                            TaxAmount = session.TaxAmount,
+                            TotalAmount = session.TotalAmount
+                        }).ToList(),
+                    UpcomingAppointments = employee.Appointments.Where(appointment => appointment.EndsAt > utcNow)
+                        .OrderBy(appointment => appointment.StartsAt).ThenBy(appointment => appointment.Id)
+                        .Select(appointment => new AppointmentListDto
+                        {
+                            Id = appointment.Id,
+                            EmployeeId = appointment.EmployeeId,
+                            EmployeeName = employee.Name,
+                            StartsAt = DateTime.SpecifyKind(appointment.StartsAt, DateTimeKind.Utc),
+                            EndsAt = DateTime.SpecifyKind(appointment.EndsAt, DateTimeKind.Utc)
+                        }).ToList()
+                })
                 .SingleOrDefaultAsync(cancellationToken);
         }
 

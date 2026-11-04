@@ -27,6 +27,13 @@ namespace PicassoSystem.Areas.Admin.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> Details(Guid id, CancellationToken cancellationToken = default)
+        {
+            var model = await _employeeService.GetDetailsByIdAsync(id, cancellationToken);
+            return model == null ? NotFound() : View(model);
+        }
+
+        [HttpGet]
         public IActionResult Create()
         {
             return View(new EmployeeEditDto());
@@ -112,7 +119,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
                 if (result.Succeeded)
                 {
                     TempData["Success"] = "Barber updated successfully.";
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction(nameof(Details), new { id });
                 }
                 foreach (var error in result.Errors)
                     ModelState.AddModelError(string.Empty, !string.IsNullOrEmpty(error.Code) && !_text[error.Code].ResourceNotFound ? _text[error.Code] : _text[error.Description]);

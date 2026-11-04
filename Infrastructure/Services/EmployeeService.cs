@@ -12,17 +12,24 @@ namespace Infrastructure.Services
         private readonly IEmployeeRepository _employeeRepository;
         private readonly UserManager<AppUser> _userManager;
         private readonly AppDbContext _context;
+        private readonly TimeProvider _timeProvider;
 
-        public EmployeeService(IEmployeeRepository employeeRepository, UserManager<AppUser> userManager, AppDbContext context)
+        public EmployeeService(IEmployeeRepository employeeRepository, UserManager<AppUser> userManager, AppDbContext context, TimeProvider? timeProvider = null)
         {
             _employeeRepository = employeeRepository;
             _userManager = userManager;
             _context = context;
+            _timeProvider = timeProvider ?? TimeProvider.System;
         }
 
         public async Task<EmployeeEditDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return await _employeeRepository.GetByIdAsync(id, cancellationToken);
+        }
+
+        public async Task<EmployeeDetailDto?> GetDetailsByIdAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return await _employeeRepository.GetDetailsByIdAsync(id, _timeProvider.GetUtcNow().UtcDateTime, cancellationToken);
         }
 
         public async Task<IdentityResult> CreateAsync(EmployeeEditDto dto, CancellationToken cancellationToken = default)

@@ -27,7 +27,7 @@
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     }
     function paperHeight() {
-        return Math.min(5000, Math.max(10, Math.ceil(receipt.getBoundingClientRect().height * 25.4 / 96 * 10) / 10 + 1));
+        return Math.max(10, Math.ceil(receipt.getBoundingClientRect().height * 25.4 / 96 * 10) / 10 + 5);
     }
     function preparePrintPage() {
         let style = document.getElementById('receipt-page-size');
@@ -36,7 +36,8 @@
             style.id = 'receipt-page-size';
             document.head.append(style);
         }
-        style.textContent = `@page { size: 80mm ${paperHeight()}mm; margin: 0; }`;
+        const height = paperHeight();
+        style.textContent = `@page { size: 80mm ${height}mm; margin: 0; } @media print { html, body { width: 80mm; min-height: ${height}mm; } .receipt { min-height: ${height}mm; } }`;
     }
     function setBusy(value) {
         busy = value;

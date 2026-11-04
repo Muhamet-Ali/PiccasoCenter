@@ -38,4 +38,3 @@ C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditTests\Domain.pdb
 C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditFinalBuild\Domain.deps.json
 C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditFinalBuild\Domain.dll
 C:\Users\aliaa\AppData\Local\Temp\PiccasoReportAuditFinalBuild\Domain.pdb
-C:\Users\aliaa\source\repos\PicassoSystem\Domain\obj\Debug\net8.0\Domain.csproj.Up2Date
