@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PicassoSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+894235f910ff3d7213640de5357462d24eb7352f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c7be33f1002f951d29e566c6da68b654e0adcc2")]
 [assembly: System.Reflection.AssemblyProductAttribute("PicassoSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PicassoSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
