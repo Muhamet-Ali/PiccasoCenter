@@ -1,7 +1,7 @@
 @model Application.DTOs.Reports.ReportDto
 @{
     var culture = CultureInfo.CurrentCulture;
-    string Number(decimal value) => value.ToString("N2", culture);
+    string Number(decimal value) => AdminFormat.MoneyText(value);
     var maxRevenue = Model.Employees.Select(item => item.NetRevenue).DefaultIfEmpty(0m).Max();
     var maxTransactions = Model.BusyHours.Select(item => item.TransactionCount).DefaultIfEmpty(0).Max();
     string Width(decimal value, decimal maximum) => (maximum > 0 ? value / maximum * 100 : 0).ToString("0.####", CultureInfo.InvariantCulture) + "%";

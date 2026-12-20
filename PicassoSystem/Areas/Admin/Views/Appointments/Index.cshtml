@@ -5,6 +5,11 @@
          data-week-url="@Url.Action("Week")" data-create-url="@Url.Action("Create")"
          data-update-url="@Url.Action("Update")" data-delete-url="@Url.Action("Delete")">
     <header class="appointment-heading"><div><p class="appointment-eyebrow">@T["Workspace"]</p><h1>@T["Appointments"]</h1><p>@T["Select a time first, then choose a barber. The barber filter is optional."]</p></div></header>
+    <div class="ui-kpis is-three" aria-label="@T["Appointment summary"]">
+        <article class="ui-kpi is-primary"><span class="ui-kpi-icon">@AdminIcons.Get("clock")</span><div><p class="ui-kpi-label">@T["Today's appointments"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.WeekSummary.Today.Count)</bdi></p><p class="ui-kpi-note">@T["Abu Dhabi (UTC+4)"]</p></div></article>
+        <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("calendar")</span><div><p class="ui-kpi-label">@T["This week's appointments"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.WeekSummary.WeekCount)</bdi></p><p class="ui-kpi-note">@T["Monday to Sunday"]</p></div></article>
+        <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("activity")</span><div><p class="ui-kpi-label">@T["Busiest day this week"]</p><p class="ui-kpi-value is-text"><bdi>@(Model.WeekSummary.BusiestDay is DateTime busiest ? busiest.ToString("dddd", CultureInfo.CurrentCulture) : "—")</bdi></p><p class="ui-kpi-note">@(Model.WeekSummary.BusiestDayCount > 0 ? T["{0} appointments", AdminFormat.Number(Model.WeekSummary.BusiestDayCount)] : T["No appointments this week."])</p></div></article>
+    </div>
     <div class="appointment-toolbar">
         <div><label for="appointment-employee">@T["Barber filter (optional)"]</label><select id="appointment-employee"><option value="">@T["All barbers"]</option>
             @foreach (var employee in Model.Employees)
@@ -15,6 +20,7 @@
     </div>
     <div class="appointment-help"><span>@T["Minimum duration: 1 hour · Select as many hours as you need"]</span><span>@T["Drag to select · On touch screens, tap the first and last slot"]</span></div>
     @if (Model.Employees.Count == 0) { <p class="appointment-notice">@T["No employees found. Add an employee before creating an appointment."]</p> }
+    <p class="ui-info" id="ui-week-empty" hidden="@(Model.WeekSummary.WeekCount != 0)">@AdminIcons.Get("calendar")<span>@T["No appointments this week — drag across the calendar to create one."]</span></p>
     <p id="appointment-status" class="appointment-status" role="status" aria-live="polite">@T["Loading appointments…"]</p>
     <div class="appointment-scroll" tabindex="0" role="region" aria-label="@T["Weekly appointment calendar. Scroll to see all days and hours."]">
         <div id="appointment-grid" class="appointment-grid"></div>

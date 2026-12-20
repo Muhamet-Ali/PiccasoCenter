@@ -26,7 +26,10 @@ namespace Infrastructure.Repositories
                     NameEn = category.NameEn,
                     NameAr = category.NameAr,
                     IsActive = category.IsActive,
-                    ServiceCount = category.Services.Count()
+                    ServiceCount = category.Services.Count(),
+                    MinPrice = category.Services.Min(service => (decimal?)service.Price),
+                    MaxPrice = category.Services.Max(service => (decimal?)service.Price),
+                    PriceTotal = category.Services.Sum(service => (decimal?)service.Price) ?? 0m
                 })
                 .ToListAsync(cancellationToken);
         }

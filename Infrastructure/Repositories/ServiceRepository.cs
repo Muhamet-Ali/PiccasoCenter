@@ -33,6 +33,20 @@ namespace Infrastructure.Repositories
                 .ToListAsync(cancellationToken);
         }
 
+        public async Task<IReadOnlyList<ServiceSalesDto>> GetSoldQuantitiesAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
+        {
+            return await _context.ServiceSessionItems.AsNoTracking()
+                .Where(item => item.ServiceSession.Status == Domain.Enums.ServiceSessionStatus.Completed
+                    && item.ServiceSession.CompletedAt >= startsAtUtc && item.ServiceSession.CompletedAt < endsAtUtc)
+                .GroupBy(item => item.ServiceId)
+                .Select(group => new ServiceSalesDto
+                {
+                    ServiceId = group.Key,
+                    Quantity = group.Sum(item => item.Quantity)
+                })
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task<ServiceEditDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return await _context.Services.AsNoTracking()

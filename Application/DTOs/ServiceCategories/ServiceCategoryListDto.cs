@@ -7,5 +7,8 @@ namespace Application.DTOs.ServiceCategories
         public string NameAr { get; set; } = string.Empty;
         public bool IsActive { get; set; }
         public int ServiceCount { get; set; }
+        public decimal? MinPrice { get; set; }
+        public decimal? MaxPrice { get; set; }
+        public decimal PriceTotal { get; set; }
     }
 }

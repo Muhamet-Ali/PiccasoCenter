@@ -1,18 +1,128 @@
-@model decimal
+@model Application.DTOs.Reports.ReportOverviewDto
+@using System.Text.Json
 @{
     ViewData["Title"] = "Reports";
+    var culture = CultureInfo.CurrentCulture;
+    var totals = Model.Totals;
+    var days = Model.Trend.Days;
+    // Haftanın günleri pazartesiden başlar; değerler son 30 günün fatura sayısıdır.
+    var weekdayOrder = new[] { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday };
+    var weekdayValues = Model.WeekdayInvoiceCounts.Count == 7 ? weekdayOrder.Select(day => Model.WeekdayInvoiceCounts[(int)day]).ToList() : new List<int>();
+    string Chart(object value) => JsonSerializer.Serialize(value);
 }
 <link rel="stylesheet" href="~/css/admin-reports.css" asp-append-version="true" />
 
-<h1>@T["Reports"]</h1>
-<p class="text-muted mb-4">@T["Revenue and collections by calendar period. All dates use Abu Dhabi time (UTC+4)."]</p>
-<div class="d-flex flex-wrap align-items-center gap-3">
-    <article class="card p-3 report-tax-total" aria-label="@T["Total VAT collected"]">
-        <span>@T["Total VAT collected"]</span>
-        <strong>@Model.ToString("N2", CultureInfo.CurrentCulture)</strong>
-        <small class="text-muted">@T["All completed transactions to date"]</small>
-    </article>
-    <a asp-action="Report" asp-route-type="Daily" class="btn btn-primary">@T["Daily Report"]</a>
-    <a asp-action="Report" asp-route-type="Monthly" class="btn btn-primary">@T["Monthly Report"]</a>
-    <a asp-action="Report" asp-route-type="Yearly" class="btn btn-primary">@T["Yearly Report"]</a>
+<header class="ui-page-head">
+    <div>
+        <p class="ui-eyebrow">@T["Analytics"]</p>
+        <h1>@T["Reports"]</h1>
+        <p class="ui-subtitle">@T["Revenue and collections by calendar period. All dates use Abu Dhabi time (UTC+4)."]</p>
+    </div>
+</header>
+
+<nav class="ui-segments" aria-label="@T["Report type"]">
+    <span class="ui-segment is-active" aria-current="page">@T["Overview"]</span>
+    <a class="ui-segment" asp-action="Report" asp-route-type="Daily">@T["Daily Report"]</a>
+    <a class="ui-segment" asp-action="Report" asp-route-type="Monthly">@T["Monthly Report"]</a>
+    <a class="ui-segment" asp-action="Report" asp-route-type="Yearly">@T["Yearly Report"]</a>
+</nav>
+
+<section class="ui-kpis" aria-label="@T["All completed transactions to date"]">
+    <article class="ui-kpi is-primary"><span class="ui-kpi-icon">@AdminIcons.Get("revenue")</span><div><p class="ui-kpi-label">@T["Total revenue"]</p><p class="ui-kpi-value">@AdminFormat.Money(totals.GrossRevenue)</p><p class="ui-kpi-note">@T["Including VAT"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("wallet")</span><div><p class="ui-kpi-label">@T["Revenue excl. VAT"]</p><p class="ui-kpi-value">@AdminFormat.Money(totals.NetRevenue)</p><p class="ui-kpi-note">@T["Service revenue, excluding VAT"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("percent")</span><div><p class="ui-kpi-label">@T["Total VAT collected"]</p><p class="ui-kpi-value">@AdminFormat.Money(totals.Tax)</p><p class="ui-kpi-note">@T["All completed transactions to date"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("invoice")</span><div><p class="ui-kpi-label">@T["Invoices"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(totals.InvoiceCount)</bdi></p><p class="ui-kpi-note">@T["All completed transactions to date"]</p></div></article>
+</section>
+
+<h2 class="ui-section-title">@T["Last 30 days"]</h2>
+<div class="ui-grid is-halves">
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Daily revenue"]</h2><p>@T["Including VAT, by completion day."]</p></div></div>
+        <div class="ui-panel-body">
+            @if (days.Any(day => day.GrossRevenue > 0))
+            {
+                <div class="ui-chart" data-chart="@Chart(new { type = "line", money = true, label = T["Revenue incl. VAT"].Value, labels = days.Select(day => day.Date.ToString("dd MMM", culture)), values = days.Select(day => day.GrossRevenue) })"><canvas role="img" aria-label="@T["Daily revenue"]"></canvas></div>
+            }
+            else
+            { <div class="ui-empty">@AdminIcons.Get("chart")<p>@T["No revenue recorded in the last 30 days."]</p></div> }
+        </div>
+    </section>
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Revenue by category"]</h2><p>@T["Service line amounts, excluding VAT."]</p></div></div>
+        <div class="ui-panel-body">
+            @if (Model.Categories.Count > 0)
+            {
+                <div class="ui-chart" data-chart="@Chart(new { type = "doughnut", money = true, label = T["Revenue excl. VAT"].Value, labels = Model.Categories.Select(item => AdminFormat.LocalName(item.NameEn, item.NameAr)), values = Model.Categories.Select(item => item.NetRevenue) })"><canvas role="img" aria-label="@T["Revenue by category"]"></canvas></div>
+            }
+            else
+            { <div class="ui-empty">@AdminIcons.Get("folder")<p>@T["No category sales in the last 30 days."]</p></div> }
+        </div>
+    </section>
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Revenue by barber"]</h2><p>@T["Excluding VAT."]</p></div></div>
+        <div class="ui-panel-body">
+            @if (Model.Employees.Count > 0)
+            {
+                <div class="ui-chart" data-chart="@Chart(new { type = "bar", horizontal = true, money = true, label = T["Revenue excl. VAT"].Value, labels = Model.Employees.Select(item => item.EmployeeName), values = Model.Employees.Select(item => item.NetRevenue) })"><canvas role="img" aria-label="@T["Revenue by barber"]"></canvas></div>
+            }
+            else
+            { <div class="ui-empty">@AdminIcons.Get("users")<p>@T["No barber revenue in the last 30 days."]</p></div> }
+        </div>
+    </section>
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Busiest days of the week"]</h2><p>@T["Invoice count by weekday."]</p></div></div>
+        <div class="ui-panel-body">
+            @if (weekdayValues.Any(value => value > 0))
+            {
+                <div class="ui-chart" data-chart="@Chart(new { type = "bar", money = false, label = T["Invoices"].Value, labels = weekdayOrder.Select(day => culture.DateTimeFormat.GetAbbreviatedDayName(day)), values = weekdayValues })"><canvas role="img" aria-label="@T["Busiest days of the week"]"></canvas></div>
+            }
+            else
+            { <div class="ui-empty">@AdminIcons.Get("activity")<p>@T["No invoices in the last 30 days."]</p></div> }
+        </div>
+    </section>
+</div>
+
+<div class="ui-grid is-halves">
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Top 5 services"]</h2><p>@T["Ranked by quantity. Revenue uses the stored line Amount, excluding VAT."]</p></div></div>
+        @if (Model.TopServices.Count == 0)
+        {
+            <div class="ui-panel-body"><div class="ui-empty">@AdminIcons.Get("scissors")<p>@T["No services recorded for completed transactions in this period."]</p></div></div>
+        }
+        else
+        {
+            <div class="ui-table-wrap">
+                <table class="ui-table">
+                    <thead><tr><th scope="col">@T["Service"]</th><th scope="col" class="ui-num">@T["Quantity"]</th><th scope="col" class="ui-num">@T["Revenue excl. VAT"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var service in Model.TopServices)
+                        {
+                            <tr><td>@AdminFormat.LocalName(service.ServiceName, service.ServiceNameAr)</td><td class="ui-num"><bdi>@AdminFormat.Number(service.Quantity)</bdi></td><td class="ui-num">@AdminFormat.Money(service.NetRevenue)</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Top earning barbers"]</h2><p>@T["Excluding VAT."]</p></div></div>
+        @if (Model.Employees.Count == 0)
+        {
+            <div class="ui-panel-body"><div class="ui-empty">@AdminIcons.Get("trophy")<p>@T["No barber revenue in the last 30 days."]</p></div></div>
+        }
+        else
+        {
+            <div class="ui-table-wrap">
+                <table class="ui-table">
+                    <thead><tr><th scope="col">@T["Employee"]</th><th scope="col" class="ui-num">@T["Invoices"]</th><th scope="col" class="ui-num">@T["Revenue excl. VAT"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var employee in Model.Employees.Take(5))
+                        {
+                            <tr><td><span class="ui-avatar is-small" aria-hidden="true">@AdminFormat.Initials(employee.EmployeeName)</span> @employee.EmployeeName</td><td class="ui-num"><bdi>@AdminFormat.Number(employee.InvoiceCount)</bdi></td><td class="ui-num">@AdminFormat.Money(employee.NetRevenue)</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
 </div>

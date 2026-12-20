@@ -134,6 +134,60 @@ namespace Infrastructure.Repositories
                 .ToListAsync(cancellationToken);
         }
 
+        public async Task<ReportBucketDto> GetTotalsAsync(DateTime endsAtUtc, CancellationToken cancellationToken = default)
+        {
+            var totals = await _context.ServiceSessions.AsNoTracking()
+                .Where(session => session.Status == ServiceSessionStatus.Completed && session.CompletedAt < endsAtUtc)
+                .GroupBy(session => 1)
+                .Select(group => new ReportBucketDto
+                {
+                    NetRevenue = group.Sum(session => session.Subtotal),
+                    Tax = group.Sum(session => session.TaxAmount),
+                    GrossRevenue = group.Sum(session => session.TotalAmount),
+                    InvoiceCount = group.Count(session => session.Invoice != null)
+                })
+                .SingleOrDefaultAsync(cancellationToken);
+            return totals ?? new ReportBucketDto();
+        }
+
+        public async Task<IReadOnlyList<DailyRevenueDto>> GetDailyRevenueAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
+        {
+            // Günler Abu Dabi (UTC+4) takvimine göre gruplanır.
+            return await _context.ServiceSessions.AsNoTracking()
+                .Where(session => session.Status == ServiceSessionStatus.Completed
+                    && session.CompletedAt >= startsAtUtc && session.CompletedAt < endsAtUtc)
+                .GroupBy(session => session.CompletedAt!.Value.AddHours(4).Date)
+                .OrderBy(group => group.Key)
+                .Select(group => new DailyRevenueDto
+                {
+                    Date = group.Key,
+                    NetRevenue = group.Sum(session => session.Subtotal),
+                    Tax = group.Sum(session => session.TaxAmount),
+                    GrossRevenue = group.Sum(session => session.TotalAmount),
+                    InvoiceCount = group.Count(session => session.Invoice != null)
+                })
+                .ToListAsync(cancellationToken);
+        }
+
+        public async Task<IReadOnlyList<CategoryRevenueDto>> GetCategoryRevenueAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
+        {
+            return await _context.ServiceSessionItems.AsNoTracking()
+                .Where(item => item.ServiceSession.Status == ServiceSessionStatus.Completed
+                    && item.ServiceSession.CompletedAt >= startsAtUtc && item.ServiceSession.CompletedAt < endsAtUtc)
+                .GroupBy(item => new { item.Service.ServiceCategoryId, item.Service.ServiceCategory.NameEn, item.Service.ServiceCategory.NameAr })
+                .OrderByDescending(group => group.Sum(item => item.Amount))
+                .ThenBy(group => group.Key.NameEn)
+                .Select(group => new CategoryRevenueDto
+                {
+                    CategoryId = group.Key.ServiceCategoryId,
+                    NameEn = group.Key.NameEn,
+                    NameAr = group.Key.NameAr,
+                    Quantity = group.Sum(item => item.Quantity),
+                    NetRevenue = group.Sum(item => item.Amount)
+                })
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task<IReadOnlyList<ReportBucketDto>> GetPaymentsAsync(ReportType type, DateTime startsAtUtc, DateTime endsAtUtc, DateTime completedBeforeUtc, CancellationToken cancellationToken = default)
         {
             // Ödemeler ayrı toplanır; nakit/kart bölünmesi ciroyu çoğaltmaz.

@@ -1,52 +1,74 @@
 @model IReadOnlyList<Application.DTOs.ServiceCategories.ServiceCategoryListDto>
 @{
     ViewData["Title"] = "Service categories";
+    var totalServices = Model.Sum(category => category.ServiceCount);
+    var averagePrice = totalServices > 0 ? Model.Sum(category => category.PriceTotal) / totalServices : 0m;
 }
 
-<div class="mb-4">
-    <h1>@T["Service categories"]</h1>
-    <p class="text-muted">@T["Manage active and inactive service categories."]</p>
-    <a asp-action="Create" class="btn btn-primary action-add">@T["Create category"]</a>
-</div>
+<header class="ui-page-head">
+    <div>
+        <p class="ui-eyebrow">@T["Catalog"]</p>
+        <h1>@T["Service categories"]</h1>
+        <p class="ui-subtitle">@T["Manage active and inactive service categories."]</p>
+    </div>
+    <div class="ui-page-actions">
+        <a asp-action="Create" class="btn btn-primary">@AdminIcons.Get("plus")<span>@T["Create category"]</span></a>
+    </div>
+</header>
 @if (TempData["Success"] is string message)
 {
     <div class="alert alert-success" role="status">@T[message]</div>
 }
-<section class="card" aria-label="@T["Service categories"]">
-    <div class="table-responsive">
-        <table class="table align-middle mb-0">
-            <thead>
-                <tr>
-                    <th scope="col" class="px-3">@T["Name"]</th>
-                    <th scope="col">@T["Services"]</th>
-                    <th scope="col">@T["Status"]</th>
-                    <th scope="col" class="text-end px-3">@T["Actions"]</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (Model.Count == 0)
-                {
-                    <tr><td colspan="4" class="text-center text-muted p-4">@T["No service categories found."]</td></tr>
-                }
-                @foreach (var category in Model)
-                {
-                    <tr>
-                        <td class="px-3">@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" && !string.IsNullOrWhiteSpace(category.NameAr) ? category.NameAr : category.NameEn)</td>
-                        <td>@category.ServiceCount</td>
-                        <td><span class="badge @(category.IsActive ? "bg-success" : "bg-secondary")">@T[category.IsActive ? "Active" : "Inactive"]</span></td>
-                        <td class="text-end px-3">
-                            <div class="d-inline-flex flex-wrap justify-content-end gap-2">
-                                <a asp-action="Update" asp-route-id="@category.Id" class="btn btn-sm btn-outline-primary action-edit">@T["Update"]</a>
-                                @if (category.IsActive)
-                                {
-                                    <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-sm btn-outline-danger">@T["Deactivate"]</a>
-                                }
-                                <a asp-action="HardDelete" asp-route-id="@category.Id" class="btn btn-sm btn-danger">@T["Delete permanently"]</a>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+
+<section class="ui-kpis is-three" aria-label="@T["Catalog summary"]">
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("folder")</span><div><p class="ui-kpi-label">@T["Categories"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Count)</bdi></p><p class="ui-kpi-note">@T["{0} active", AdminFormat.Number(Model.Count(category => category.IsActive))]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("scissors")</span><div><p class="ui-kpi-label">@T["Total services"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(totalServices)</bdi></p><p class="ui-kpi-note">@T["Across all categories"]</p></div></article>
+    <article class="ui-kpi is-primary"><span class="ui-kpi-icon">@AdminIcons.Get("tag")</span><div><p class="ui-kpi-label">@T["Average service price"]</p><p class="ui-kpi-value">@AdminFormat.Money(averagePrice)</p><p class="ui-kpi-note">@T["Including VAT"]</p></div></article>
 </section>
+
+@if (Model.Count == 0)
+{
+    <section class="ui-panel"><div class="ui-panel-body"><div class="ui-empty">@AdminIcons.Get("folder")<p>@T["No service categories found."]</p></div></div></section>
+}
+else
+{
+    <section class="ui-cards" aria-label="@T["Service categories"]">
+        @foreach (var category in Model)
+        {
+            <article class="ui-card @(category.IsActive ? "" : "is-inactive")">
+                <div class="ui-card-head">
+                    <span class="ui-card-icon">@AdminIcons.Get("folder")</span>
+                    <div class="ui-card-title">
+                        <h2>@AdminFormat.LocalName(category.NameEn, category.NameAr)</h2>
+                        <span class="ui-status @(category.IsActive ? "is-active" : "")">@T[category.IsActive ? "Active" : "Inactive"]</span>
+                    </div>
+                    <div class="dropdown ui-more">
+                        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@T["More actions"]">⋯</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (category.IsActive)
+                            {
+                                <li><a class="dropdown-item" asp-action="Delete" asp-route-id="@category.Id">@T["Deactivate"]</a></li>
+                            }
+                            <li><a class="dropdown-item text-danger" asp-action="HardDelete" asp-route-id="@category.Id">@T["Delete permanently"]</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <dl class="ui-stats">
+                    <div><dt>@T["Services"]</dt><dd><bdi>@AdminFormat.Number(category.ServiceCount)</bdi></dd></div>
+                    <div><dt>@T["Price range"]</dt><dd>
+                        @if (category.MinPrice is decimal min && category.MaxPrice is decimal max)
+                        {
+                            <bdi class="ui-money">@(min == max ? AdminFormat.MoneyText(min) : min.ToString("N2", CultureInfo.CurrentCulture) + " – " + AdminFormat.MoneyText(max))</bdi>
+                        }
+                        else
+                        { <span class="ui-muted">—</span> }
+                    </dd></div>
+                </dl>
+                <div class="ui-card-actions">
+                    <a asp-action="Update" asp-route-id="@category.Id" class="btn btn-sm btn-outline-primary action-edit">@T["Update"]</a>
+                    <a asp-controller="Services" asp-action="Index" class="btn btn-sm btn-link">@T["View services"]</a>
+                </div>
+            </article>
+        }
+    </section>
+}

@@ -1,84 +1,186 @@
 ﻿@model PicassoSystem.Models.AdminDashboardViewModel
+@using System.Text.Json
 @{
-    var displayCulture = CultureInfo.CurrentCulture;
+    var culture = CultureInfo.CurrentCulture;
     ViewData["Title"] = "Dashboard";
+    var averageInvoice = Model.Summary.InvoiceCount > 0 ? Model.Summary.GrossRevenue / Model.Summary.InvoiceCount : 0m;
+    var hasTrend = Model.Trend.Days.Any(day => day.GrossRevenue > 0);
+    var trendChart = JsonSerializer.Serialize(new
+    {
+        type = "line",
+        money = true,
+        label = T["Revenue incl. VAT"].Value,
+        labels = Model.Trend.Days.Select(day => day.Date.ToString("dd MMM", culture)),
+        values = Model.Trend.Days.Select(day => day.GrossRevenue)
+    });
 }
 <link rel="stylesheet" href="~/css/admin-dashboard.css" asp-append-version="true" />
-<div class="admin-dashboard" id="admin-dashboard" lang="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ar" : "en")" dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
-<div class="dashboard">
 
-  <div class="page-title">
-    <div><p class="eyebrow">@T["Salon overview"]</p><h1>@T["Dashboard"]</h1><p class="subtitle">@T["Your salon’s revenue, invoices and team at a glance."]</p></div>
-    <a class="create-appointment" asp-area="Admin" asp-controller="Appointments" asp-action="Index"><span aria-hidden="true">+</span> <span>@T["Create appointment"]</span></a>
-  </div>
-  @if (TempData["Success"] is string success)
-  { <div class="alert alert-success" role="status">@T[success]</div> }
-  @if (Model.TaxRateError != null)
-  { <div class="alert alert-danger" role="alert">@Model.TaxRateError</div> }
-  <section class="stats" aria-label="@T["Salon overview"]">
-    <article class="stat primary"><p class="stat-label">@T["Total revenue"]</p><div class="value"><bdi>@Model.Summary.GrossRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">@T["Including VAT"]</p></article>
-    <article class="stat">
-      <p class="stat-label">@T["Total VAT"]</p>
-      <div class="value"><bdi>@Model.Summary.TotalTax.ToString("N2", displayCulture)</bdi></div>
-      <p class="stat-note">@T["VAT recorded on completed invoices"]</p>
-      <div class="tax-rate-row"><span>@T["Current VAT rate"]: <strong id="current-tax-rate"><bdi>@(Model.CurrentTaxRate.HasValue ? Model.CurrentTaxRate.Value.ToString("0.##", displayCulture) + "%" : "—")</bdi></strong></span><button type="button" id="tax-rate-update">@T["Update"]</button></div>
-      <p class="stat-note">@T["Applies to new invoices only."]</p>
+<header class="ui-page-head">
+    <div>
+        <p class="ui-eyebrow">@T["Salon overview"]</p>
+        <h1>@T["Dashboard"]</h1>
+        <p class="ui-subtitle">@T["Your salon’s revenue, invoices and team at a glance."]</p>
+    </div>
+    <div class="ui-page-actions">
+        <a class="btn btn-primary" asp-area="Admin" asp-controller="Appointments" asp-action="Index">@AdminIcons.Get("plus")<span>@T["Create appointment"]</span></a>
+    </div>
+</header>
+
+@if (TempData["Success"] is string success)
+{ <div class="alert alert-success" role="status">@T[success]</div> }
+@if (Model.TaxRateError != null)
+{ <div class="alert alert-danger" role="alert">@Model.TaxRateError</div> }
+
+<section class="ui-kpis" aria-label="@T["Salon overview"]">
+    <article class="ui-kpi is-primary">
+        <span class="ui-kpi-icon">@AdminIcons.Get("revenue")</span>
+        <div><p class="ui-kpi-label">@T["Total revenue"]</p><p class="ui-kpi-value">@AdminFormat.Money(Model.Summary.GrossRevenue)</p><p class="ui-kpi-note">@T["Including VAT"]</p></div>
     </article>
-    <article class="stat"><p class="stat-label">@T["Revenue before VAT"]</p><div class="value"><bdi>@Model.Summary.EmployeeRevenue.ToString("N2", displayCulture)</bdi></div><p class="stat-note">@T["Service revenue, excluding VAT"]</p></article>
-    <article class="stat"><p class="stat-label">@T["Total invoices"]</p><div class="value"><bdi>@Model.Summary.InvoiceCount.ToString("N0", displayCulture)</bdi></div><p class="stat-note">@T["Invoices from completed visits"]</p></article>
-  </section>
-  <dialog id="tax-rate-dialog" class="tax-rate-dialog" aria-labelledby="tax-rate-title" data-open="@(ViewData["OpenTaxRateEditor"] is true ? "true" : "false")">
+    <article class="ui-kpi">
+        <span class="ui-kpi-icon">@AdminIcons.Get("percent")</span>
+        <div>
+            <p class="ui-kpi-label">@T["Total VAT"]</p>
+            <p class="ui-kpi-value">@AdminFormat.Money(Model.Summary.TotalTax)</p>
+            <p class="ui-kpi-note">@T["Current VAT rate"]: <strong id="current-tax-rate"><bdi>@(Model.CurrentTaxRate.HasValue ? Model.CurrentTaxRate.Value.ToString("0.##", culture) + "%" : "—")</bdi></strong>
+                <button type="button" id="tax-rate-update" class="ui-link-button">@T["Update"]</button></p>
+        </div>
+    </article>
+    <article class="ui-kpi">
+        <span class="ui-kpi-icon">@AdminIcons.Get("wallet")</span>
+        <div><p class="ui-kpi-label">@T["Revenue before VAT"]</p><p class="ui-kpi-value">@AdminFormat.Money(Model.Summary.EmployeeRevenue)</p><p class="ui-kpi-note">@T["Service revenue, excluding VAT"]</p></div>
+    </article>
+    <article class="ui-kpi">
+        <span class="ui-kpi-icon">@AdminIcons.Get("invoice")</span>
+        <div><p class="ui-kpi-label">@T["Total invoices"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Summary.InvoiceCount)</bdi></p><p class="ui-kpi-note">@T["Invoices from completed visits"]</p></div>
+    </article>
+</section>
+
+<section class="ui-kpis is-compact" aria-label="@T["Revenue snapshot"]">
+    <article class="ui-kpi">
+        <span class="ui-kpi-icon">@AdminIcons.Get("clock")</span>
+        <div><p class="ui-kpi-label">@T["Today's revenue"]</p><p class="ui-kpi-value">@AdminFormat.Money(Model.Trend.TodayRevenue)</p><p class="ui-kpi-note">@T["Including VAT"]</p></div>
+    </article>
+    <article class="ui-kpi">
+        <span class="ui-kpi-icon">@AdminIcons.Get("calendar")</span>
+        <div><p class="ui-kpi-label">@T["This month's revenue"]</p><p class="ui-kpi-value">@AdminFormat.Money(Model.Trend.MonthRevenue)</p><p class="ui-kpi-note"><bdi>@Model.RankingMonth.ToString("MMMM yyyy", culture)</bdi></p></div>
+    </article>
+    <article class="ui-kpi">
+        <span class="ui-kpi-icon">@AdminIcons.Get("trend")</span>
+        <div><p class="ui-kpi-label">@T["Average invoice"]</p><p class="ui-kpi-value">@AdminFormat.Money(averageInvoice)</p><p class="ui-kpi-note">@T["Including VAT"]</p></div>
+    </article>
+</section>
+
+<dialog id="tax-rate-dialog" class="tax-rate-dialog" aria-labelledby="tax-rate-title" data-open="@(ViewData["OpenTaxRateEditor"] is true ? "true" : "false")">
     <form asp-area="Admin" asp-controller="Home" asp-action="UpdateTaxRate" method="post">
-      <h2 id="tax-rate-title">@T["Update VAT rate"]</h2>
-      <p>@T["The new rate applies to future invoices. Existing invoices and payments remain unchanged."]</p>
-      <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-      <label asp-for="TaxRateForm.TaxRate" class="form-label"></label>
-      <input asp-for="TaxRateForm.TaxRate" class="form-control" type="number" min="0" max="100" step="0.01" required />
-      <span asp-validation-for="TaxRateForm.TaxRate" class="text-danger"></span>
-      <div class="tax-rate-actions"><button type="button" id="tax-rate-cancel">@T["Cancel"]</button><button type="submit">@T["Save changes"]</button></div>
+        <h2 id="tax-rate-title">@T["Update VAT rate"]</h2>
+        <p>@T["The new rate applies to future invoices. Existing invoices and payments remain unchanged."]</p>
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <label asp-for="TaxRateForm.TaxRate" class="form-label"></label>
+        <input asp-for="TaxRateForm.TaxRate" class="form-control" type="number" min="0" max="100" step="0.01" required />
+        <span asp-validation-for="TaxRateForm.TaxRate" class="text-danger"></span>
+        <div class="tax-rate-actions"><button type="button" id="tax-rate-cancel">@T["Cancel"]</button><button type="submit">@T["Save changes"]</button></div>
     </form>
-  </dialog>
+</dialog>
 
-  <div class="content">
-    <section class="panel"><div class="panel-heading"><div><h2>@T["Recent invoices"]</h2><p>@T["The five most recently issued invoices."]</p></div><span class="badge">@T["Latest 5"]</span></div>
-      <div class="table-wrap"><table><thead><tr><th>@T["Invoice"]</th><th>@T["Employee"]</th><th>@T["Issued (UTC)"]</th><th class="amount">@T["Total incl. VAT"]</th></tr></thead><tbody>
-@if (Model.LatestInvoices.Count == 0)
-{
-    <tr><td colspan="4">@T["No invoices yet."]</td></tr>
-}
-@foreach (var invoice in Model.LatestInvoices)
-{
-    <tr>
-        <td><span class="invoice-link">@invoice.InvoiceNumber</span></td>
-        <td>@invoice.EmployeeName</td>
-        <td><bdi data-dashboard-date="@invoice.IssuedAt.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)">@invoice.IssuedAt.ToString("dd MMM yyyy", displayCulture)</bdi><small><bdi>@invoice.IssuedAt.ToString("HH:mm", CultureInfo.InvariantCulture) UTC</bdi></small></td>
-        <td class="amount"><bdi>@invoice.TotalAmount.ToString("N2", displayCulture)</bdi></td>
-    </tr>
-}
-</tbody></table></div><div class="panel-footer">@T["Invoice totals include VAT."]</div>
+<div class="ui-grid is-wide-narrow">
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Revenue in the last 30 days"]</h2><p>@T["Daily revenue including VAT, Abu Dhabi time."]</p></div></div>
+        <div class="ui-panel-body">
+            @if (hasTrend)
+            {
+                <div class="ui-chart" data-chart="@trendChart"><canvas role="img" aria-label="@T["Revenue in the last 30 days"]"></canvas></div>
+            }
+            else
+            {
+                <div class="ui-empty">@AdminIcons.Get("chart")<p>@T["No revenue recorded in the last 30 days."]</p></div>
+            }
+        </div>
     </section>
-    <section class="panel"><div class="panel-heading"><div><h2>@T["Top employees"]</h2><p>@T["By completed invoice count this month."]</p></div><span class="badge"><bdi data-dashboard-month="@Model.RankingMonth.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture)">@Model.RankingMonth.ToString("MMMM yyyy", displayCulture)</bdi></span></div>
-      <ol class="ranking">
-@if (Model.TopEmployees.Count == 0)
-{
-    <li>@T["No completed invoices this month."]</li>
-}
-@for (var index = 0; index < Model.TopEmployees.Count; index++)
-{
-    var employee = Model.TopEmployees[index];
-    <li>
-        <span class="rank">@(index + 1)</span>
-        <span class="avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(employee.EmployeeName) ? "—" : StringInfo.GetNextTextElement(employee.EmployeeName.Trim()))</span>
-        <div class="person"><strong>@employee.EmployeeName</strong><small><bdi>@employee.Revenue.ToString("N2", displayCulture)</bdi></small></div>
-        <span class="count"><bdi>@employee.InvoiceCount.ToString("N0", displayCulture)</bdi><small>@T["Invoices"]</small></span>
-    </li>
-}
-</ol><div class="panel-footer"><span>@T["Employee revenue excludes VAT."]</span> <span>@T["Month boundaries: UTC"]</span></div>
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Today's appointments"]</h2><p><bdi>@Model.Trend.TodayLocal.ToString("dddd, dd MMM", culture)</bdi></p></div><span class="ui-badge"><bdi>@AdminFormat.Number(Model.TodayAppointments.Count)</bdi></span></div>
+        <div class="ui-panel-body">
+            @if (Model.TodayAppointments.Count == 0)
+            {
+                <div class="ui-empty">
+                    @AdminIcons.Get("calendar")
+                    <p>@T["No appointments today."]</p>
+                    <a class="btn btn-sm btn-primary" asp-area="Admin" asp-controller="Appointments" asp-action="Index">@AdminIcons.Get("plus")<span>@T["Create appointment"]</span></a>
+                </div>
+            }
+            else
+            {
+                <ul class="ui-list">
+                    @foreach (var appointment in Model.TodayAppointments)
+                    {
+                        <li>
+                            <span class="ui-time"><bdi>@AdminFormat.Date(appointment.StartsAt, "HH:mm")–@AdminFormat.Date(appointment.EndsAt, "HH:mm")</bdi></span>
+                            <span class="ui-avatar is-small" aria-hidden="true">@AdminFormat.Initials(appointment.EmployeeName)</span>
+                            <strong>@appointment.EmployeeName</strong>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
     </section>
-  </div>
+</div>
 
+<div class="ui-grid is-wide-narrow">
+    <section class="ui-panel">
+        <div class="ui-panel-head"><div><h2>@T["Recent invoices"]</h2><p>@T["The five most recently issued invoices."]</p></div><a class="btn btn-sm btn-outline-primary" asp-area="Admin" asp-controller="Invoices" asp-action="Index">@T["View all"]</a></div>
+        @if (Model.LatestInvoices.Count == 0)
+        {
+            <div class="ui-panel-body"><div class="ui-empty">@AdminIcons.Get("invoice")<p>@T["No invoices yet."]</p></div></div>
+        }
+        else
+        {
+            <div class="ui-table-wrap">
+                <table class="ui-table">
+                    <thead><tr><th scope="col">@T["Invoice"]</th><th scope="col">@T["Employee"]</th><th scope="col">@T["Issued (Abu Dhabi)"]</th><th scope="col" class="ui-num">@T["Total incl. VAT"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var invoice in Model.LatestInvoices)
+                        {
+                            <tr>
+                                <td><a asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@invoice.Id">@AdminFormat.InvoiceChip(invoice.InvoiceNumber)</a></td>
+                                <td>@invoice.EmployeeName</td>
+                                <td><bdi>@AdminFormat.Date(invoice.IssuedAt)</bdi></td>
+                                <td class="ui-num">@AdminFormat.Money(invoice.TotalAmount)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    <section class="ui-panel">
+        <div class="ui-panel-head">
+            <div><h2>@T["Top employees"]</h2><p>@T[Model.TopEmployeesAllTime ? "No invoices this month yet — showing all-time leaders." : "By completed invoice count this month."]</p></div>
+            <span class="ui-badge">@if (Model.TopEmployeesAllTime) { @T["All time"] } else { <bdi>@Model.RankingMonth.ToString("MMMM yyyy", culture)</bdi> }</span>
+        </div>
+        <div class="ui-panel-body">
+            @if (Model.TopEmployees.Count == 0)
+            {
+                <div class="ui-empty">@AdminIcons.Get("trophy")<p>@T["No completed invoices yet."]</p></div>
+            }
+            else
+            {
+                <ol class="ui-ranking">
+                    @for (var index = 0; index < Model.TopEmployees.Count; index++)
+                    {
+                        var employee = Model.TopEmployees[index];
+                        <li>
+                            <span class="ui-rank">@(index + 1)</span>
+                            <span class="ui-avatar" aria-hidden="true">@AdminFormat.Initials(employee.EmployeeName)</span>
+                            <div class="ui-person"><strong>@employee.EmployeeName</strong><small>@AdminFormat.Money(employee.Revenue) · @T["excl. VAT"]</small></div>
+                            <span class="ui-count"><bdi>@AdminFormat.Number(employee.InvoiceCount)</bdi><small>@T["Invoices"]</small></span>
+                        </li>
+                    }
+                </ol>
+            }
+        </div>
+    </section>
 </div>
-</div>
+
 @section Scripts {
     <script src="~/js/admin-tax-rate.js" asp-append-version="true"></script>
 }

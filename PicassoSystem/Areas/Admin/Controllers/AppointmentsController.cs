@@ -35,7 +35,8 @@ namespace PicassoSystem.Areas.Admin.Controllers
             return View(new AppointmentCalendarViewModel
             {
                 Employees = await _employeeService.GetAllAsync(cancellationToken),
-                TimeZoneId = "Asia/Dubai"
+                TimeZoneId = "Asia/Dubai",
+                WeekSummary = await _appointmentService.GetCurrentWeekSummaryAsync(cancellationToken)
             });
         }
 

@@ -148,5 +148,13 @@ namespace Infrastructure.Services
         {
             return await _employeeRepository.GetAllAsync(cancellationToken);
         }
+
+        public async Task<IReadOnlyList<EmployeeActivityDto>> GetMonthlyActivityAsync(CancellationToken cancellationToken = default)
+        {
+            // Ay sınırları Abu Dabi (UTC+4) takvimine göredir.
+            var local = _timeProvider.GetUtcNow().UtcDateTime.AddHours(4);
+            var monthStartUtc = DateTime.SpecifyKind(new DateTime(local.Year, local.Month, 1).AddHours(-4), DateTimeKind.Utc);
+            return await _employeeRepository.GetActivityAsync(monthStartUtc, monthStartUtc.AddMonths(1), cancellationToken);
+        }
     }
 }

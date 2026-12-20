@@ -26,7 +26,12 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
-            return View(await _serviceService.GetAllAsync(cancellationToken));
+            var sales = await _serviceService.GetMonthlySalesAsync(cancellationToken);
+            return View(new ServiceIndexViewModel
+            {
+                Services = await _serviceService.GetAllAsync(cancellationToken),
+                MonthlySales = sales.ToDictionary(item => item.ServiceId, item => item.Quantity)
+            });
         }
 
         [HttpGet]

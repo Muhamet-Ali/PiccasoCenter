@@ -1,39 +1,90 @@
 @model IReadOnlyList<Application.DTOs.Invoices.InvoiceListDto>
-@{ ViewData["Title"] = "Invoices"; }
-<div class="mb-4">
-    <h1>@T["Invoices"]</h1>
-    <p class="text-muted">@T["All invoices, newest first."]</p>
-</div>
+@{
+    ViewData["Title"] = "Invoices";
+    var nowLocal = AdminFormat.ToLocal(DateTime.UtcNow);
+    var monthRevenue = Model.Where(invoice => AdminFormat.ToLocal(invoice.IssuedAt) is var local && local.Year == nowLocal.Year && local.Month == nowLocal.Month)
+        .Sum(invoice => invoice.TotalAmount);
+    var employees = Model.Select(invoice => invoice.EmployeeName).Distinct().OrderBy(name => name).ToList();
+}
+<header class="ui-page-head">
+    <div>
+        <p class="ui-eyebrow">@T["Finance"]</p>
+        <h1>@T["Invoices"]</h1>
+        <p class="ui-subtitle">@T["All invoices, newest first."]</p>
+    </div>
+</header>
 @if (TempData["Success"] is string message)
 {
     <div class="alert alert-success" role="status">@T[message]</div>
 }
-<section class="card" aria-label="@T["Invoices"]">
-    <div class="table-responsive">
-        <table class="table align-middle mb-0">
-            <thead><tr>
-                <th scope="col" class="px-3">@T["Invoice"]</th>
-                <th scope="col">@T["Issued (Abu Dhabi)"]</th>
-                <th scope="col">@T["Employee"]</th>
-                <th scope="col">@T["Revenue excl. VAT"]</th>
-                <th scope="col">@T["VAT"]</th>
-                <th scope="col" class="px-3">@T["Total incl. VAT"]</th>
-            </tr></thead>
-            <tbody>
-                @if (Model.Count == 0)
-                { <tr><td colspan="6" class="text-center text-muted p-4">@T["No invoices yet."]</td></tr> }
-                @foreach (var invoice in Model)
-                {
-                    <tr>
-                        <td class="px-3"><a asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@invoice.Id"><bdi>@invoice.InvoiceNumber</bdi></a></td>
-                        <td><bdi>@invoice.IssuedAt.AddHours(4).ToString("dd MMM yyyy HH:mm", CultureInfo.CurrentCulture)</bdi></td>
-                        <td>@invoice.EmployeeName</td>
-                        <td><bdi>@invoice.Subtotal.ToString("N2", CultureInfo.CurrentCulture)</bdi></td>
-                        <td><bdi>@invoice.TaxAmount.ToString("N2", CultureInfo.CurrentCulture)</bdi></td>
-                        <td class="px-3"><bdi>@invoice.TotalAmount.ToString("N2", CultureInfo.CurrentCulture)</bdi></td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+
+<section class="ui-kpis" aria-label="@T["Invoice summary"]">
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("invoice")</span><div><p class="ui-kpi-label">@T["Total invoices"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Count)</bdi></p><p class="ui-kpi-note">@T["All time"]</p></div></article>
+    <article class="ui-kpi is-primary"><span class="ui-kpi-icon">@AdminIcons.Get("revenue")</span><div><p class="ui-kpi-label">@T["Total revenue"]</p><p class="ui-kpi-value">@AdminFormat.Money(Model.Sum(invoice => invoice.TotalAmount))</p><p class="ui-kpi-note">@T["Including VAT"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("percent")</span><div><p class="ui-kpi-label">@T["Total VAT"]</p><p class="ui-kpi-value">@AdminFormat.Money(Model.Sum(invoice => invoice.TaxAmount))</p><p class="ui-kpi-note">@T["VAT recorded on completed invoices"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("calendar")</span><div><p class="ui-kpi-label">@T["This month's revenue"]</p><p class="ui-kpi-value">@AdminFormat.Money(monthRevenue)</p><p class="ui-kpi-note"><bdi>@nowLocal.ToString("MMMM yyyy", CultureInfo.CurrentCulture)</bdi></p></div></article>
+</section>
+
+<section class="ui-panel" aria-label="@T["Invoices"]" data-table-filter>
+    <form class="ui-filters" role="search" onsubmit="return false">
+        <div class="ui-field is-search">
+            <label for="invoice-search">@T["Search"]</label>
+            <input id="invoice-search" class="form-control" type="search" data-filter="search" placeholder="@T["Invoice no., barber or customer"]" autocomplete="off" />
+        </div>
+        <div class="ui-field">
+            <label for="invoice-from">@T["From"]</label>
+            <input id="invoice-from" class="form-control" type="date" data-filter="from" />
+        </div>
+        <div class="ui-field">
+            <label for="invoice-to">@T["To"]</label>
+            <input id="invoice-to" class="form-control" type="date" data-filter="to" />
+        </div>
+        <div class="ui-field">
+            <label for="invoice-employee">@T["Barber"]</label>
+            <select id="invoice-employee" class="form-select" data-filter="employee">
+                <option value="">@T["All barbers"]</option>
+                @foreach (var name in employees)
+                { <option value="@name">@name</option> }
+            </select>
+        </div>
+        <button type="reset" class="btn btn-outline-secondary">@T["Clear"]</button>
+    </form>
+    @if (Model.Count == 0)
+    {
+        <div class="ui-panel-body"><div class="ui-empty">@AdminIcons.Get("invoice")<p>@T["No invoices yet."]</p></div></div>
+    }
+    else
+    {
+        <div class="ui-table-wrap is-scroll">
+            <table class="ui-table is-striped">
+                <thead><tr>
+                    <th scope="col">@T["Invoice"]</th>
+                    <th scope="col">@T["Issued (Abu Dhabi)"]</th>
+                    <th scope="col">@T["Employee"]</th>
+                    <th scope="col">@T["Customer"]</th>
+                    <th scope="col" class="ui-num">@T["Revenue excl. VAT"]</th>
+                    <th scope="col" class="ui-num">@T["VAT"]</th>
+                    <th scope="col" class="ui-num">@T["Total incl. VAT"]</th>
+                </tr></thead>
+                <tbody>
+                    @foreach (var invoice in Model)
+                    {
+                        var local = AdminFormat.ToLocal(invoice.IssuedAt);
+                        <tr data-search="@($"{invoice.InvoiceNumber} {invoice.EmployeeName} {invoice.CustomerName}".ToLowerInvariant())"
+                            data-date="@local.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" data-employee="@invoice.EmployeeName">
+                            <td><a asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@invoice.Id">@AdminFormat.InvoiceChip(invoice.InvoiceNumber)</a></td>
+                            <td><bdi>@AdminFormat.Date(invoice.IssuedAt)</bdi></td>
+                            <td>@invoice.EmployeeName</td>
+                            <td>@(string.IsNullOrWhiteSpace(invoice.CustomerName) ? "—" : invoice.CustomerName)</td>
+                            <td class="ui-num">@AdminFormat.Money(invoice.Subtotal)</td>
+                            <td class="ui-num">@AdminFormat.Money(invoice.TaxAmount)</td>
+                            <td class="ui-num is-strong">@AdminFormat.Money(invoice.TotalAmount)</td>
+                        </tr>
+                    }
+                    <tr class="ui-no-match" hidden><td colspan="7"><div class="ui-empty">@AdminIcons.Get("search")<p>@T["No invoices match these filters."]</p></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="ui-pager" aria-label="@T["Pagination"]" data-page-size="20"></nav>
+    }
 </section>

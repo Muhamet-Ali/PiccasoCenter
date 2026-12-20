@@ -1201,4 +1201,85 @@
   <data name="This service has historical transactions. Its names cannot be changed; create a new service instead." xml:space="preserve"><value>لهذه الخدمة معاملات سابقة. لا يمكن تغيير اسمها؛ أنشئ خدمة جديدة بدلاً من ذلك.</value></data>
   <data name="This barber has historical transactions. The name cannot be changed." xml:space="preserve"><value>لهذا الحلاق معاملات سابقة. لا يمكن تغيير الاسم.</value></data>
   <data name="Revenue and VAT use completion time. Cash and card use payment time for sessions completed when this report is generated. Busy hours use visit start time. Collections include VAT and may differ from revenue." xml:space="preserve"><value>تُحسب الإيرادات والضريبة حسب وقت إكمال الجلسة. يُحسب النقد والبطاقات حسب وقت الدفع للجلسات المكتملة عند إنشاء التقرير. تُحسب ساعات الازدحام حسب وقت بدء الزيارة. يشمل التحصيل الضريبة وقد يختلف عن الإيرادات.</value></data>
+  <data name="Across all categories" xml:space="preserve"><value>عبر جميع الفئات</value></data>
+  <data name="Active barbers" xml:space="preserve"><value>الحلاقون النشطون</value></data>
+  <data name="Active services" xml:space="preserve"><value>الخدمات النشطة</value></data>
+  <data name="All time" xml:space="preserve"><value>كل الأوقات</value></data>
+  <data name="Analytics" xml:space="preserve"><value>التحليلات</value></data>
+  <data name="Appointment summary" xml:space="preserve"><value>ملخص المواعيد</value></data>
+  <data name="Available to barbers" xml:space="preserve"><value>متاحة للحلاقين</value></data>
+  <data name="Average invoice" xml:space="preserve"><value>متوسط الفاتورة</value></data>
+  <data name="Average price" xml:space="preserve"><value>متوسط السعر</value></data>
+  <data name="Average service price" xml:space="preserve"><value>متوسط سعر الخدمة</value></data>
+  <data name="Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Best seller this month" xml:space="preserve"><value>الأكثر مبيعاً هذا الشهر</value></data>
+  <data name="Busiest day this week" xml:space="preserve"><value>أكثر الأيام ازدحاماً هذا الأسبوع</value></data>
+  <data name="Busiest days of the week" xml:space="preserve"><value>أكثر أيام الأسبوع ازدحاماً</value></data>
+  <data name="Can sign in and serve customers" xml:space="preserve"><value>يمكنهم تسجيل الدخول وخدمة العملاء</value></data>
+  <data name="Catalog" xml:space="preserve"><value>الكتالوج</value></data>
+  <data name="Catalog summary" xml:space="preserve"><value>ملخص الكتالوج</value></data>
+  <data name="Categories" xml:space="preserve"><value>الفئات</value></data>
+  <data name="Clear" xml:space="preserve"><value>مسح</value></data>
+  <data name="Daily revenue" xml:space="preserve"><value>الإيرادات اليومية</value></data>
+  <data name="Daily revenue including VAT, Abu Dhabi time." xml:space="preserve"><value>الإيرادات اليومية شاملة الضريبة، بتوقيت أبوظبي.</value></data>
+  <data name="Excluding VAT." xml:space="preserve"><value>غير شاملة الضريبة.</value></data>
+  <data name="Finance" xml:space="preserve"><value>المالية</value></data>
+  <data name="From" xml:space="preserve"><value>من</value></data>
+  <data name="Including VAT, by completion day." xml:space="preserve"><value>شاملة الضريبة، حسب يوم الإكمال.</value></data>
+  <data name="Including inactive" xml:space="preserve"><value>بما في ذلك غير النشطين</value></data>
+  <data name="Invoice count by weekday." xml:space="preserve"><value>عدد الفواتير حسب يوم الأسبوع.</value></data>
+  <data name="Invoice no., barber or customer" xml:space="preserve"><value>رقم الفاتورة أو الحلاق أو العميل</value></data>
+  <data name="Invoice summary" xml:space="preserve"><value>ملخص الفواتير</value></data>
+  <data name="Last 30 days" xml:space="preserve"><value>آخر 30 يوماً</value></data>
+  <data name="Last invoice" xml:space="preserve"><value>آخر فاتورة</value></data>
+  <data name="Monday to Sunday" xml:space="preserve"><value>من الاثنين إلى الأحد</value></data>
+  <data name="Monthly revenue excludes VAT. Month boundaries use Abu Dhabi time (UTC+4)." xml:space="preserve"><value>الإيرادات الشهرية غير شاملة الضريبة. حدود الشهر بتوقيت أبوظبي (UTC+4).</value></data>
+  <data name="More actions" xml:space="preserve"><value>إجراءات أخرى</value></data>
+  <data name="Next page" xml:space="preserve"><value>الصفحة التالية</value></data>
+  <data name="No appointments this week — drag across the calendar to create one." xml:space="preserve"><value>لا توجد مواعيد هذا الأسبوع — اسحب على التقويم لإنشاء موعد.</value></data>
+  <data name="No appointments this week." xml:space="preserve"><value>لا توجد مواعيد هذا الأسبوع.</value></data>
+  <data name="No appointments today." xml:space="preserve"><value>لا توجد مواعيد اليوم.</value></data>
+  <data name="No barber revenue in the last 30 days." xml:space="preserve"><value>لا توجد إيرادات للحلاقين في آخر 30 يوماً.</value></data>
+  <data name="No category sales in the last 30 days." xml:space="preserve"><value>لا توجد مبيعات للفئات في آخر 30 يوماً.</value></data>
+  <data name="No completed invoices yet." xml:space="preserve"><value>لا توجد فواتير مكتملة بعد.</value></data>
+  <data name="No invoices in the last 30 days." xml:space="preserve"><value>لا توجد فواتير في آخر 30 يوماً.</value></data>
+  <data name="No invoices match these filters." xml:space="preserve"><value>لا توجد فواتير مطابقة لهذه المرشحات.</value></data>
+  <data name="No invoices this month yet — showing all-time leaders." xml:space="preserve"><value>لا توجد فواتير هذا الشهر بعد — يتم عرض الأفضل على الإطلاق.</value></data>
+  <data name="No revenue recorded in the last 30 days." xml:space="preserve"><value>لم تُسجل إيرادات في آخر 30 يوماً.</value></data>
+  <data name="No sales this month yet." xml:space="preserve"><value>لا توجد مبيعات هذا الشهر بعد.</value></data>
+  <data name="No upcoming appointments." xml:space="preserve"><value>لا توجد مواعيد قادمة.</value></data>
+  <data name="Not sold this month" xml:space="preserve"><value>لم تُبع هذا الشهر</value></data>
+  <data name="Overview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="Pagination" xml:space="preserve"><value>التنقل بين الصفحات</value></data>
+  <data name="Previous page" xml:space="preserve"><value>الصفحة السابقة</value></data>
+  <data name="Price range" xml:space="preserve"><value>نطاق السعر</value></data>
+  <data name="Revenue by barber" xml:space="preserve"><value>الإيرادات حسب الحلاق</value></data>
+  <data name="Revenue by category" xml:space="preserve"><value>الإيرادات حسب الفئة</value></data>
+  <data name="Revenue in the last 30 days" xml:space="preserve"><value>الإيرادات في آخر 30 يوماً</value></data>
+  <data name="Revenue incl. VAT" xml:space="preserve"><value>الإيرادات شاملة الضريبة</value></data>
+  <data name="Revenue snapshot" xml:space="preserve"><value>لمحة عن الإيرادات</value></data>
+  <data name="Revenue this month" xml:space="preserve"><value>إيرادات هذا الشهر</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Service line amounts, excluding VAT." xml:space="preserve"><value>مبالغ بنود الخدمات، غير شاملة الضريبة.</value></data>
+  <data name="Showing {0}–{1} of {2}" xml:space="preserve"><value>عرض {0}–{1} من {2}</value></data>
+  <data name="Team" xml:space="preserve"><value>الفريق</value></data>
+  <data name="Team summary" xml:space="preserve"><value>ملخص الفريق</value></data>
+  <data name="The chart could not be loaded. Check the internet connection." xml:space="preserve"><value>تعذر تحميل الرسم البياني. تحقق من الاتصال بالإنترنت.</value></data>
+  <data name="This month's revenue" xml:space="preserve"><value>إيرادات هذا الشهر</value></data>
+  <data name="This week's appointments" xml:space="preserve"><value>مواعيد هذا الأسبوع</value></data>
+  <data name="To" xml:space="preserve"><value>إلى</value></data>
+  <data name="Today's appointments" xml:space="preserve"><value>مواعيد اليوم</value></data>
+  <data name="Top earner this month" xml:space="preserve"><value>الأعلى دخلاً هذا الشهر</value></data>
+  <data name="Top earning barbers" xml:space="preserve"><value>الحلاقون الأعلى دخلاً</value></data>
+  <data name="Total barbers" xml:space="preserve"><value>إجمالي الحلاقين</value></data>
+  <data name="Total services" xml:space="preserve"><value>إجمالي الخدمات</value></data>
+  <data name="View all" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="View details" xml:space="preserve"><value>عرض التفاصيل</value></data>
+  <data name="View services" xml:space="preserve"><value>عرض الخدمات</value></data>
+  <data name="excl. VAT" xml:space="preserve"><value>غير شامل الضريبة</value></data>
+  <data name="incl. VAT" xml:space="preserve"><value>شامل الضريبة</value></data>
+  <data name="{0} active" xml:space="preserve"><value>{0} نشطة</value></data>
+  <data name="Sold {0} times" xml:space="preserve"><value>بيعت {0} مرة</value></data>
+  <data name="Sold {0} times this month" xml:space="preserve"><value>بيعت {0} مرة هذا الشهر</value></data>
+  <data name="{0} appointments" xml:space="preserve"><value>{0} مواعيد</value></data>
 </root>

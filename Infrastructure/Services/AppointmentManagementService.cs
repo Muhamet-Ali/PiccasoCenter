@@ -49,6 +49,26 @@ namespace Infrastructure.Services
             return await _appointmentRepository.GetWeekAsync(employeeId, startsAtUtc, endsAtUtc, cancellationToken);
         }
 
+        public async Task<AppointmentWeekSummaryDto> GetCurrentWeekSummaryAsync(CancellationToken cancellationToken = default)
+        {
+            // Takvimle aynı hafta: Abu Dabi (UTC+4) saatine göre pazartesi başlar.
+            var today = _timeProvider.GetUtcNow().UtcDateTime.AddHours(4).Date;
+            var weekStart = today.AddDays(-(((int)today.DayOfWeek + 6) % 7));
+            var weekStartUtc = DateTime.SpecifyKind(weekStart.AddHours(-4), DateTimeKind.Utc);
+            var appointments = await _appointmentRepository.GetWeekAsync(null, weekStartUtc, weekStartUtc.AddDays(7), cancellationToken);
+            var busiest = appointments
+                .GroupBy(appointment => appointment.StartsAt.AddHours(4).Date)
+                .OrderByDescending(group => group.Count()).ThenBy(group => group.Key)
+                .FirstOrDefault();
+            return new AppointmentWeekSummaryDto
+            {
+                Today = appointments.Where(appointment => appointment.StartsAt.AddHours(4).Date == today).ToList(),
+                WeekCount = appointments.Count,
+                BusiestDay = busiest?.Key,
+                BusiestDayCount = busiest?.Count() ?? 0
+            };
+        }
+
         public async Task<Guid> CreateAsync(AppointmentEditDto dto, CancellationToken cancellationToken = default)
         {
             Validate(dto);

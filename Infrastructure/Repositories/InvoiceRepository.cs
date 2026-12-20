@@ -145,6 +145,7 @@ namespace Infrastructure.Repositories
                 .Take(5)
                 .Select(invoice => new LatestInvoiceDto
                 {
+                    Id = invoice.Id,
                     InvoiceNumber = invoice.InvoiceNumber,
                     IssuedAt = invoice.IssuedAt,
                     EmployeeName = invoice.ServiceSession.Employee.Name,

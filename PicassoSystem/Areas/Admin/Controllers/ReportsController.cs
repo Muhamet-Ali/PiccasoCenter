@@ -25,7 +25,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
-            return View(await _reportService.GetTotalTaxAsync(cancellationToken));
+            return View(await _reportService.GetOverviewAsync(cancellationToken));
         }
 
         [HttpGet]

@@ -21,6 +21,50 @@ namespace Infrastructure.Services
             return await _reportRepository.GetTotalTaxAsync(_timeProvider.GetUtcNow().UtcDateTime, cancellationToken);
         }
 
+        public async Task<RevenueTrendDto> GetRevenueTrendAsync(CancellationToken cancellationToken = default)
+        {
+            var nowUtc = _timeProvider.GetUtcNow().UtcDateTime;
+            var today = nowUtc.AddHours(4).Date;
+            var monthStart = new DateTime(today.Year, today.Month, 1);
+            // Son 30 gün ile ayın başı birlikte kapsanır; bugün ve ay toplamı aynı satırlardan hesaplanır.
+            var firstDay = today.AddDays(-29) < monthStart ? today.AddDays(-29) : monthStart;
+            var rows = await _reportRepository.GetDailyRevenueAsync(
+                DateTime.SpecifyKind(firstDay.AddHours(-4), DateTimeKind.Utc), nowUtc, cancellationToken);
+            var byDate = rows.ToDictionary(row => row.Date.Date);
+            var days = new List<DailyRevenueDto>();
+            for (var day = today.AddDays(-29); day <= today; day = day.AddDays(1))
+                days.Add(byDate.TryGetValue(day, out var row) ? row : new DailyRevenueDto { Date = day });
+
+            return new RevenueTrendDto
+            {
+                TodayLocal = today,
+                TodayRevenue = byDate.TryGetValue(today, out var todayRow) ? todayRow.GrossRevenue : 0m,
+                MonthRevenue = rows.Where(row => row.Date >= monthStart).Sum(row => row.GrossRevenue),
+                Days = days
+            };
+        }
+
+        public async Task<ReportOverviewDto> GetOverviewAsync(CancellationToken cancellationToken = default)
+        {
+            var nowUtc = _timeProvider.GetUtcNow().UtcDateTime;
+            var trend = await GetRevenueTrendAsync(cancellationToken);
+            var startUtc = DateTime.SpecifyKind(trend.TodayLocal.AddDays(-29).AddHours(-4), DateTimeKind.Utc);
+            var employees = await _reportRepository.GetEmployeeRevenueAsync(startUtc, nowUtc, cancellationToken);
+            var weekdays = new int[7];
+            foreach (var day in trend.Days)
+                weekdays[(int)day.Date.DayOfWeek] += day.InvoiceCount;
+
+            return new ReportOverviewDto
+            {
+                Totals = await _reportRepository.GetTotalsAsync(nowUtc, cancellationToken),
+                Trend = trend,
+                WeekdayInvoiceCounts = weekdays,
+                Categories = await _reportRepository.GetCategoryRevenueAsync(startUtc, nowUtc, cancellationToken),
+                Employees = employees.Take(8).ToList(),
+                TopServices = await _reportRepository.GetTopServicesAsync(startUtc, nowUtc, cancellationToken)
+            };
+        }
+
         public async Task<ReportDto> GetReportAsync(ReportRequestDto request, CancellationToken cancellationToken = default)
         {
             Validator.ValidateObject(request, new ValidationContext(request), validateAllProperties: true);

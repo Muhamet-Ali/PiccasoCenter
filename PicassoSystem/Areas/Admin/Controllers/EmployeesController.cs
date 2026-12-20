@@ -23,7 +23,12 @@ namespace PicassoSystem.Areas.Admin.Controllers
         public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
             var employees = await _employeeService.GetAllAsync(cancellationToken);
-            return View(employees);
+            var activity = await _employeeService.GetMonthlyActivityAsync(cancellationToken);
+            return View(new PicassoSystem.Models.EmployeeIndexViewModel
+            {
+                Employees = employees,
+                Activity = activity.ToDictionary(item => item.EmployeeId)
+            });
         }
 
         [HttpGet]

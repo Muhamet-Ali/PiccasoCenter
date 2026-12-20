@@ -48,6 +48,8 @@ public sealed class AuthorizationHttpTests
     {
         public Task<decimal> GetTotalTaxAsync(CancellationToken ct=default)=>Task.FromResult(0m);
         public Task<ReportDto> GetReportAsync(ReportRequestDto request,CancellationToken ct=default)=>Task.FromResult(new ReportDto{Request=request});
+        public Task<RevenueTrendDto> GetRevenueTrendAsync(CancellationToken ct=default)=>Task.FromResult(new RevenueTrendDto());
+        public Task<ReportOverviewDto> GetOverviewAsync(CancellationToken ct=default)=>Task.FromResult(new ReportOverviewDto());
     }
     private sealed class AuditAuth:AuthenticationHandler<AuthenticationSchemeOptions>
     {

@@ -12,5 +12,6 @@ namespace Application.Interfaces.Repositories
         Task<bool> HasHistoryAsync(Guid id, CancellationToken cancellationToken = default);
         Task SaveChangesAsync(CancellationToken cancellationToken = default);
         Task<IReadOnlyList<EmployeeListDto>> GetAllAsync(CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<EmployeeActivityDto>> GetActivityAsync(DateTime monthStartUtc, DateTime monthEndUtc, CancellationToken cancellationToken = default);
     }
 }

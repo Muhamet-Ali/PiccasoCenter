@@ -28,16 +28,16 @@
     <div class="card-header bg-white py-3"><h2 class="h5 mb-0">@T["Invoices"]</h2></div>
     <div class="table-responsive">
         <table class="table align-middle mb-0">
-            <thead><tr><th scope="col" class="px-3">@T["Invoice"]</th><th scope="col">@T["Issued (UTC)"]</th><th scope="col" class="px-3">@T["Total incl. VAT"]</th></tr></thead>
+            <thead><tr><th scope="col" class="px-3">@T["Invoice"]</th><th scope="col">@T["Issued (Abu Dhabi)"]</th><th scope="col" class="px-3">@T["Total incl. VAT"]</th></tr></thead>
             <tbody>
                 @if (Model.Invoices.Count == 0)
                 { <tr><td colspan="3" class="text-center text-muted p-4">@T["No invoices yet."]</td></tr> }
                 @foreach (var invoice in Model.Invoices)
                 {
                     <tr>
-                        <td class="px-3"><a asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@invoice.Id"><bdi>@invoice.InvoiceNumber</bdi></a></td>
-                        <td><bdi>@invoice.IssuedAt.ToString("dd MMM yyyy HH:mm", CultureInfo.CurrentCulture)</bdi></td>
-                        <td class="px-3"><bdi>@invoice.TotalAmount.ToString("N2", CultureInfo.CurrentCulture)</bdi></td>
+                        <td class="px-3"><a asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@invoice.Id">@AdminFormat.InvoiceChip(invoice.InvoiceNumber)</a></td>
+                        <td><bdi>@AdminFormat.Date(invoice.IssuedAt)</bdi></td>
+                        <td class="px-3 ui-num">@AdminFormat.Money(invoice.TotalAmount)</td>
                     </tr>
                 }
             </tbody>
@@ -59,7 +59,7 @@
             <ul class="list-group list-group-flush">
                 @foreach (var appointment in Model.UpcomingAppointments)
                 {
-                    <li class="list-group-item px-0"><bdi>@appointment.StartsAt.ToString("dd MMM yyyy HH:mm", CultureInfo.CurrentCulture) – @appointment.EndsAt.ToString("HH:mm", CultureInfo.CurrentCulture) UTC</bdi></li>
+                    <li class="list-group-item px-0"><bdi>@AdminFormat.Date(appointment.StartsAt) – @AdminFormat.Date(appointment.EndsAt, "HH:mm")</bdi></li>
                 }
             </ul>
         }

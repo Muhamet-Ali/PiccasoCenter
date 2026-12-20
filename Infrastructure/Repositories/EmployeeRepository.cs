@@ -108,5 +108,23 @@ namespace Infrastructure.Repositories
                 })
                 .ToListAsync(cancellationToken);
         }
+
+        public async Task<IReadOnlyList<EmployeeActivityDto>> GetActivityAsync(DateTime monthStartUtc, DateTime monthEndUtc, CancellationToken cancellationToken = default)
+        {
+            return await _context.Employees
+                .AsNoTracking()
+                .Select(employee => new EmployeeActivityDto
+                {
+                    EmployeeId = employee.Id,
+                    MonthRevenue = employee.ServiceSessions
+                        .Where(session => session.Status == ServiceSessionStatus.Completed
+                            && session.CompletedAt >= monthStartUtc && session.CompletedAt < monthEndUtc)
+                        .Sum(session => (decimal?)session.Subtotal) ?? 0m,
+                    LastInvoiceAt = employee.ServiceSessions
+                        .Where(session => session.Status == ServiceSessionStatus.Completed && session.Invoice != null)
+                        .Max(session => (DateTime?)session.Invoice!.IssuedAt)
+                })
+                .ToListAsync(cancellationToken);
+        }
     }
 }

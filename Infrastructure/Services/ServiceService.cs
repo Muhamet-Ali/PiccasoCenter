@@ -10,16 +10,27 @@ namespace Infrastructure.Services
     {
         private readonly IServiceRepository _serviceRepository;
         private readonly IServiceCategoryRepository _categoryRepository;
+        private readonly TimeProvider _timeProvider;
 
-        public ServiceService(IServiceRepository serviceRepository, IServiceCategoryRepository categoryRepository)
+        public ServiceService(IServiceRepository serviceRepository, IServiceCategoryRepository categoryRepository, TimeProvider? timeProvider = null)
         {
             _serviceRepository = serviceRepository;
             _categoryRepository = categoryRepository;
+            _timeProvider = timeProvider ?? TimeProvider.System;
         }
 
         public async Task<IReadOnlyList<ServiceListDto>> GetAllAsync(CancellationToken cancellationToken = default)
         {
             return await _serviceRepository.GetAllAsync(cancellationToken);
+        }
+
+        public async Task<IReadOnlyList<ServiceSalesDto>> GetMonthlySalesAsync(CancellationToken cancellationToken = default)
+        {
+            // Ay sınırları Abu Dabi (UTC+4) takvimine göredir.
+            var nowUtc = _timeProvider.GetUtcNow().UtcDateTime;
+            var local = nowUtc.AddHours(4);
+            var monthStartUtc = DateTime.SpecifyKind(new DateTime(local.Year, local.Month, 1).AddHours(-4), DateTimeKind.Utc);
+            return await _serviceRepository.GetSoldQuantitiesAsync(monthStartUtc, nowUtc, cancellationToken);
         }
 
         public async Task<ServiceEditDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)

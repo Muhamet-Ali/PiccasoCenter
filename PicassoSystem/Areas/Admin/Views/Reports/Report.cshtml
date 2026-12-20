@@ -5,7 +5,7 @@
     var today = DateTime.UtcNow.AddHours(4);
     var type = Model.Request.Type;
     ViewData["Title"] = $"{type} Report";
-    string Number(decimal value) => value.ToString("N2", culture);
+    string Number(decimal value) => AdminFormat.MoneyText(value);
     string Label(int bucket) => type == ReportType.Daily ? $"{bucket:00}:00"
         : type == ReportType.Monthly ? bucket.ToString(culture)
         : culture.DateTimeFormat.GetAbbreviatedMonthName(bucket);
@@ -15,10 +15,12 @@
 <div class="mb-4">
     <a asp-action="Index" class="btn btn-outline-secondary action-back">@T["All reports"]</a>
     <h1 class="mt-2">@T[$"{type} Report"]</h1>
-    <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="@T["Report type"]">
-        <a asp-action="Report" asp-route-type="Daily" class="btn btn-sm btn-outline-primary">@T["Daily Report"]</a>
-        <a asp-action="Report" asp-route-type="Monthly" class="btn btn-sm btn-outline-primary">@T["Monthly Report"]</a>
-        <a asp-action="Report" asp-route-type="Yearly" class="btn btn-sm btn-outline-primary">@T["Yearly Report"]</a>
+    <nav class="ui-segments" aria-label="@T["Report type"]">
+        <a asp-action="Index" class="ui-segment">@T["Overview"]</a>
+        @foreach (var reportType in new[] { ReportType.Daily, ReportType.Monthly, ReportType.Yearly })
+        {
+            <a asp-action="Report" asp-route-type="@reportType" class="ui-segment @(reportType == type ? "is-active" : "")" aria-current="@(reportType == type ? "page" : null)">@T[$"{reportType} Report"]</a>
+        }
     </nav>
     <form asp-action="Report" method="get" class="report-filters">
         <input type="hidden" name="type" value="@type" />

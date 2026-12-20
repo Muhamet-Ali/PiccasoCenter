@@ -16,14 +16,19 @@ namespace PicassoSystem.Areas.Admin.Controllers
     {
         private readonly IInvoiceService _invoiceService;
         private readonly IInvoiceTaxRateService _taxRateService;
+        private readonly IReportService _reportService;
+        private readonly IAppointmentManagementService _appointmentService;
         private readonly IStringLocalizer<SharedResource> _text;
         private readonly ILogger<HomeController> _logger;
 
         public HomeController(IInvoiceService invoiceService, IInvoiceTaxRateService taxRateService,
+            IReportService reportService, IAppointmentManagementService appointmentService,
             IStringLocalizer<SharedResource> text, ILogger<HomeController> logger)
         {
             _invoiceService = invoiceService;
             _taxRateService = taxRateService;
+            _reportService = reportService;
+            _appointmentService = appointmentService;
             _text = text;
             _logger = logger;
         }
@@ -61,15 +66,25 @@ namespace PicassoSystem.Areas.Admin.Controllers
 
         private async Task<AdminDashboardViewModel> CreateDashboardModelAsync(TaxRateEditDto? taxRateForm, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
-            var monthStart = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+            // Ay sınırları raporlarla aynı şekilde Abu Dabi (UTC+4) takvimine göredir.
+            var nowLocal = DateTime.UtcNow.AddHours(4);
+            var monthStart = new DateTime(nowLocal.Year, nowLocal.Month, 1);
+            var monthStartUtc = DateTime.SpecifyKind(monthStart.AddHours(-4), DateTimeKind.Utc);
             var model = new AdminDashboardViewModel
             {
                 RankingMonth = monthStart,
-                TopEmployees = await _invoiceService.GetTopEmployeesAsync(monthStart, monthStart.AddMonths(1), cancellationToken),
+                TopEmployees = await _invoiceService.GetTopEmployeesAsync(monthStartUtc, monthStartUtc.AddMonths(1), cancellationToken),
                 Summary = await _invoiceService.GetDashboardSummaryAsync(cancellationToken),
-                LatestInvoices = await _invoiceService.GetLatestFiveAsync(cancellationToken)
+                LatestInvoices = await _invoiceService.GetLatestFiveAsync(cancellationToken),
+                Trend = await _reportService.GetRevenueTrendAsync(cancellationToken),
+                TodayAppointments = (await _appointmentService.GetCurrentWeekSummaryAsync(cancellationToken)).Today
             };
+            if (model.TopEmployees.Count == 0)
+            {
+                model.TopEmployees = await _invoiceService.GetTopEmployeesAsync(
+                    new DateTime(1900, 1, 1, 0, 0, 0, DateTimeKind.Utc), DateTime.UtcNow.AddDays(1), cancellationToken);
+                model.TopEmployeesAllTime = true;
+            }
             try
             {
                 model.CurrentTaxRate = await _taxRateService.GetCurrentRateAsync(cancellationToken);

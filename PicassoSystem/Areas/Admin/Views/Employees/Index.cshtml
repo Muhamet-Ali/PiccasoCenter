@@ -1,56 +1,74 @@
-@model IReadOnlyList<Application.DTOs.Employees.EmployeeListDto>
+@model PicassoSystem.Models.EmployeeIndexViewModel
 @{
     ViewData["Title"] = "Barber management";
+    var top = Model.Employees
+        .Select(employee => new { employee.Name, Revenue = Model.Activity.TryGetValue(employee.Id, out var activity) ? activity.MonthRevenue : 0m })
+        .Where(item => item.Revenue > 0)
+        .OrderByDescending(item => item.Revenue)
+        .FirstOrDefault();
 }
 
-<div class="mb-4">
-    <h1>@T["Barber management"]</h1>
-    <p class="text-muted">@T["All barbers, including inactive employees."]</p>
-    <a asp-action="Create" class="btn btn-primary action-add">@T["Create barber"]</a>
-</div>
+<header class="ui-page-head">
+    <div>
+        <p class="ui-eyebrow">@T["Team"]</p>
+        <h1>@T["Barber management"]</h1>
+        <p class="ui-subtitle">@T["All barbers, including inactive employees."]</p>
+    </div>
+    <div class="ui-page-actions">
+        <a asp-action="Create" class="btn btn-primary">@AdminIcons.Get("plus")<span>@T["Create barber"]</span></a>
+    </div>
+</header>
 
 @if (TempData["Success"] is string message)
 {
     <div class="alert alert-success" role="status">@T[message]</div>
 }
 
-<section class="card" aria-label="@T["Barbers"]">
-    <div class="card-header bg-white py-3">
-        <h2 class="h5 mb-0">@T["Barbers"] <span class="badge bg-secondary">@Model.Count</span></h2>
-    </div>
-    <div class="table-responsive">
-        <table class="table align-middle mb-0">
-            <thead>
-                <tr>
-                    <th scope="col" class="px-3">@T["Name"]</th>
-                    <th scope="col">@T["Total invoices"]</th>
-                    <th scope="col">@T["Status"]</th>
-                    <th scope="col" class="text-end px-3">@T["Actions"]</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (Model.Count == 0)
-                {
-                    <tr><td colspan="4" class="text-center text-muted p-4">@T["No barbers found."]</td></tr>
-                }
-                @foreach (var employee in Model)
-                {
-                    <tr>
-                        <td class="px-3"><a asp-action="Details" asp-route-id="@employee.Id">@employee.Name</a></td>
-                        <td>@employee.InvoiceCount.ToString("N0", CultureInfo.CurrentCulture)</td>
-                        <td><span class="badge @(employee.IsActive ? "bg-success" : "bg-secondary")">@T[employee.IsActive ? "Active" : "Inactive"]</span></td>
-                        <td class="text-end px-3">
-                            <div class="d-inline-flex gap-2">
-                                <a asp-action="Update" asp-route-id="@employee.Id" class="btn btn-sm btn-outline-primary action-edit">@T["Update"]</a>
-                                @if (employee.IsActive)
-                                {
-                                    <a asp-action="Delete" asp-route-id="@employee.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a>
-                                }
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+<section class="ui-kpis is-three" aria-label="@T["Team summary"]">
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("users")</span><div><p class="ui-kpi-label">@T["Total barbers"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Employees.Count)</bdi></p><p class="ui-kpi-note">@T["Including inactive"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("user-check")</span><div><p class="ui-kpi-label">@T["Active barbers"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Employees.Count(employee => employee.IsActive))</bdi></p><p class="ui-kpi-note">@T["Can sign in and serve customers"]</p></div></article>
+    <article class="ui-kpi is-primary"><span class="ui-kpi-icon">@AdminIcons.Get("trophy")</span><div><p class="ui-kpi-label">@T["Top earner this month"]</p><p class="ui-kpi-value is-text">@(top?.Name ?? "—")</p><p class="ui-kpi-note">@if (top != null) { @AdminFormat.Money(top.Revenue) <span>· @T["excl. VAT"]</span> } else { @T["No completed invoices this month."] }</p></div></article>
 </section>
+
+@if (Model.Employees.Count == 0)
+{
+    <section class="ui-panel"><div class="ui-panel-body"><div class="ui-empty">@AdminIcons.Get("users")<p>@T["No barbers found."]</p></div></div></section>
+}
+else
+{
+    <section class="ui-cards" aria-label="@T["Barbers"]">
+        @foreach (var employee in Model.Employees)
+        {
+            Model.Activity.TryGetValue(employee.Id, out var activity);
+            <article class="ui-card @(employee.IsActive ? "" : "is-inactive")">
+                <div class="ui-card-head">
+                    <span class="ui-avatar is-large" aria-hidden="true">@AdminFormat.Initials(employee.Name)</span>
+                    <div class="ui-card-title">
+                        <h2><a asp-action="Details" asp-route-id="@employee.Id">@employee.Name</a></h2>
+                        <span class="ui-status @(employee.IsActive ? "is-active" : "")">@T[employee.IsActive ? "Active" : "Inactive"]</span>
+                    </div>
+                    @if (employee.IsActive)
+                    {
+                        <div class="dropdown ui-more">
+                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@T["More actions"]">⋯</button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-action="Details" asp-route-id="@employee.Id">@T["View details"]</a></li>
+                                <li><a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@employee.Id">@T["Deactivate"]</a></li>
+                            </ul>
+                        </div>
+                    }
+                </div>
+                <dl class="ui-stats">
+                    <div><dt>@T["Total invoices"]</dt><dd><bdi>@AdminFormat.Number(employee.InvoiceCount)</bdi></dd></div>
+                    <div><dt>@T["Revenue this month"]</dt><dd>@AdminFormat.Money(activity?.MonthRevenue ?? 0m)</dd></div>
+                    <div class="is-wide"><dt>@T["Last invoice"]</dt><dd><bdi>@(activity?.LastInvoiceAt is DateTime last ? AdminFormat.Date(last) : "—")</bdi></dd></div>
+                </dl>
+                <div class="ui-card-actions">
+                    <a asp-action="Update" asp-route-id="@employee.Id" class="btn btn-sm btn-outline-primary action-edit">@T["Update"]</a>
+                    <a asp-action="Details" asp-route-id="@employee.Id" class="btn btn-sm btn-link">@T["View details"]</a>
+                </div>
+            </article>
+        }
+    </section>
+    <p class="ui-footnote">@T["Monthly revenue excludes VAT. Month boundaries use Abu Dhabi time (UTC+4)."]</p>
+}
