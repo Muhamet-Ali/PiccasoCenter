@@ -119,6 +119,26 @@ public sealed class ServiceRegressionTests
         Assert.Equal("Admin,Berber",typeof(PicassoSystem.Controllers.InvoicesController).GetCustomAttribute<AuthorizeAttribute>()!.Roles);
     }
     [Fact]
+    public async Task Admin_invoice_hides_deleted_names_without_changing_amounts()
+    {
+        var service=DispatchProxy.Create<Application.Interfaces.Services.IInvoiceService,DeletedInvoiceStore>();
+        var controller=new PicassoSystem.Controllers.InvoicesController(service);
+        var identity=new System.Security.Claims.ClaimsIdentity(new[]{new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.Role,"Admin")},"Test");
+        controller.ControllerContext=new ControllerContext { HttpContext=new Microsoft.AspNetCore.Http.DefaultHttpContext { User=new System.Security.Claims.ClaimsPrincipal(identity) } };
+        var view=Assert.IsType<ViewResult>(await controller.Details(Guid.NewGuid()));
+        var invoice=Assert.IsType<Application.DTOs.Invoices.InvoiceDetailDto>(view.Model);
+        Assert.Equal("—",invoice.EmployeeName);Assert.Equal("—",invoice.Items[0].NameEn);Assert.Equal(100m,invoice.TotalAmount);Assert.Equal(100m,invoice.Items[0].Amount);
+    }
+    [Fact]
+    public async Task Deleting_service_preserves_entity_and_hides_it()
+    {
+        var repository=DispatchProxy.Create<IServiceRepository,HistoryStore>();var data=(HistoryStore)(object)repository;
+        var category=DispatchProxy.Create<IServiceCategoryRepository,HistoryStore>();
+        var service=new ServiceService(repository,category);
+        Assert.True(await service.HardDeleteAsync(data.Service.Id));
+        Assert.False(data.Service.IsActive);Assert.Equal(1,data.Saves);
+    }
+    [Fact]
     public async Task Historical_service_cannot_be_renamed_but_price_and_active_flag_can_change()
     {
         var repository=DispatchProxy.Create<IServiceRepository,HistoryStore>();var data=(HistoryStore)(object)repository;
@@ -144,6 +164,15 @@ public sealed class ServiceRegressionTests
         Assert.Equal(quantity,store.Row.Items.Single().Quantity);Assert.Equal((decimal)total,store.Row.TotalAmount);
         await service.ChangeQuantityAsync(store.Owner,id,store.Haircut,10,quantity);Assert.Equal(350m,store.Row.TotalAmount);
         await service.ChangeQuantityAsync(store.Owner,id,store.Haircut,2,10);Assert.Equal(70m,store.Row.TotalAmount);
+    }
+}
+
+public class DeletedInvoiceStore : DispatchProxy
+{
+    protected override object? Invoke(MethodInfo? method,object?[]? args)
+    {
+        if(method!.Name=="GetByIdAsync") return Task.FromResult<Application.DTOs.Invoices.InvoiceDetailDto?>(new() { EmployeeName="Deleted barber",EmployeeIsActive=false,TotalAmount=100m,Items=new[]{new Application.DTOs.Invoices.InvoiceItemDto { NameEn="Deleted service",IsActive=false,Amount=100m }} });
+        throw new InvalidOperationException(method.Name);
     }
 }
 

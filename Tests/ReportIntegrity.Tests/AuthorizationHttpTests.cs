@@ -26,6 +26,7 @@ public sealed class AuthorizationHttpTests
         builder.Services.AddControllersWithViews().AddApplicationPart(typeof(PicassoSystem.Areas.Admin.Controllers.ReportsController).Assembly);
         builder.Services.AddLocalization(o=>o.ResourcesPath="Resources");builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
         builder.Services.AddSingleton<IReportService,EmptyReportService>();
+        builder.Services.AddSingleton<IEmployeeService,EmptyEmployeeService>();
         builder.Services.AddAuthentication("Audit").AddScheme<AuthenticationSchemeOptions,AuditAuth>("Audit",_=>{});builder.Services.AddAuthorization();
         await using var app=builder.Build();app.UseRouting();app.UseAuthentication();app.UseAuthorization();
         app.MapControllerRoute("areas","{area:exists}/{controller=Home}/{action=Index}/{id?}");app.MapControllerRoute("default","{controller=Home}/{action=Index}/{id?}");
@@ -37,7 +38,7 @@ public sealed class AuthorizationHttpTests
             Assert.Equal(HttpStatusCode.Unauthorized,(await client.GetAsync("/Invoices/Details/"+Guid.NewGuid())).StatusCode);
             client.DefaultRequestHeaders.Add("X-Audit-Role","Berber");
             Assert.Equal(HttpStatusCode.Forbidden,(await client.GetAsync("/Admin/Reports")).StatusCode);
-            Assert.Equal(HttpStatusCode.Forbidden,(await client.PostAsync("/Admin/Services/HardDelete/"+Guid.NewGuid(),new StringContent(""))).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound,(await client.PostAsync("/Admin/Services/HardDelete/"+Guid.NewGuid(),new StringContent(""))).StatusCode);
             client.DefaultRequestHeaders.Remove("X-Audit-Role");client.DefaultRequestHeaders.Add("X-Audit-Role","Admin");
             Assert.Equal(HttpStatusCode.OK,(await client.GetAsync("/Admin/Reports")).StatusCode);
             Assert.Equal(HttpStatusCode.Forbidden,(await client.PostAsync("/Berber/Home/Cancel",new StringContent(""))).StatusCode);
@@ -50,6 +51,17 @@ public sealed class AuthorizationHttpTests
         public Task<ReportDto> GetReportAsync(ReportRequestDto request,CancellationToken ct=default)=>Task.FromResult(new ReportDto{Request=request});
         public Task<RevenueTrendDto> GetRevenueTrendAsync(CancellationToken ct=default)=>Task.FromResult(new RevenueTrendDto());
         public Task<ReportOverviewDto> GetOverviewAsync(CancellationToken ct=default)=>Task.FromResult(new ReportOverviewDto());
+        public Task<IReadOnlyList<EmployeePerformanceDto>> GetEmployeeRevenueAsync(DateTime start,DateTime end,CancellationToken ct=default)=>Task.FromResult<IReadOnlyList<EmployeePerformanceDto>>(Array.Empty<EmployeePerformanceDto>());
+    }
+    private sealed class EmptyEmployeeService:IEmployeeService
+    {
+        public Task<IReadOnlyList<Application.DTOs.Employees.EmployeeListDto>> GetAllAsync(CancellationToken ct=default)=>Task.FromResult<IReadOnlyList<Application.DTOs.Employees.EmployeeListDto>>(Array.Empty<Application.DTOs.Employees.EmployeeListDto>());
+        public Task<IReadOnlyList<Application.DTOs.Employees.EmployeeActivityDto>> GetMonthlyActivityAsync(CancellationToken ct=default)=>throw new NotImplementedException();
+        public Task<Application.DTOs.Employees.EmployeeEditDto?> GetByIdAsync(Guid id,CancellationToken ct=default)=>throw new NotImplementedException();
+        public Task<Application.DTOs.Employees.EmployeeDetailDto?> GetDetailsByIdAsync(Guid id,CancellationToken ct=default)=>throw new NotImplementedException();
+        public Task<Microsoft.AspNetCore.Identity.IdentityResult> CreateAsync(Application.DTOs.Employees.EmployeeEditDto dto,CancellationToken ct=default)=>throw new NotImplementedException();
+        public Task<Microsoft.AspNetCore.Identity.IdentityResult> UpdateAsync(Guid id,Application.DTOs.Employees.EmployeeEditDto dto,CancellationToken ct=default)=>throw new NotImplementedException();
+        public Task<Microsoft.AspNetCore.Identity.IdentityResult> DeleteAsync(Guid id,CancellationToken ct=default)=>throw new NotImplementedException();
     }
     private sealed class AuditAuth:AuthenticationHandler<AuthenticationSchemeOptions>
     {

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sign in · Picasso Center</title>
+  <style>
+    :root{--blue:#234cb5;--blue-hover:#193d98;--ink:#14203b;--muted:#69748a;--line:#e3e8f0;--background:#f7f9fc;--logo-blue:#187db9}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:var(--background);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .header{min-height:88px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(22px,6vw,96px)}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand img{width:49px;height:49px;object-fit:contain}
+    .brand-name{font-size:14px;font-weight:700;letter-spacing:2.2px}
+    .language{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:30px;background:white;direction:ltr}
+    .language button{border:0;background:transparent;color:var(--muted);padding:9px 16px;min-height:38px;border-radius:25px;font-size:13px;font-weight:600}
+    .language button[aria-pressed="true"]{background:var(--blue);color:white}
+    main{flex:1;display:flex;justify-content:center;align-items:center;padding:48px 22px 56px}
+    .login{width:100%;max-width:400px}
+    .intro{text-align:center;margin-bottom:31px}
+    .hero-logo{width:82px;height:82px;object-fit:contain;margin-bottom:17px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;line-height:1.18;letter-spacing:-1.1px;margin:0 0 11px;font-weight:600}
+    .subtitle{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+    .form-card{background:white;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 8px 30px rgba(25,45,80,.035)}
+    .field{margin-bottom:21px}
+    label{display:block;font-size:13px;line-height:1.5;font-weight:600;margin-bottom:8px}
+    .input{width:100%;height:49px;padding:0 14px;border:1px solid #d8dfeb;border-radius:9px;background:white;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+    .input::placeholder{color:#a0a8b7;font-size:13px}
+    .input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,76,181,.10)}
+    .password{position:relative}
+    .password input{padding-inline-end:49px}
+    .reveal{position:absolute;inset-inline-end:4px;top:4px;width:41px;height:41px;display:grid;place-items:center;border:0;background:transparent;border-radius:6px;color:#758096}
+    .reveal:hover{background:var(--background);color:var(--ink)}
+    .reveal svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .submit{width:100%;height:49px;border:0;border-radius:9px;background:var(--blue);color:white;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:13px;transition:background .15s}
+    .submit:hover{background:var(--blue-hover)}
+    .submit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    button:focus-visible{outline:3px solid #8baff1;outline-offset:3px}
+    .notice{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:#8a93a5;margin:21px 0 0}
+    .notice svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .form-error{font-size:13px;color:#b42318;line-height:1.6;margin:0 0 18px}
+    [hidden]{display:none!important}
+    footer{margin:0 clamp(22px,6vw,96px);border-top:1px solid var(--line);padding:22px 0;text-align:center;font-size:12px;color:#8993a6}
+    html[dir="rtl"] body{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+    html[dir="rtl"] h1{font-family:Tahoma,"Segoe UI",Arial,sans-serif;font-size:32px;letter-spacing:0}
+    html[dir="rtl"] .brand-name{letter-spacing:0;font-size:15px}
+    html[dir="rtl"] .submit svg{transform:rotate(180deg)}
+    @media(max-width:520px){.header{min-height:76px;padding:15px 20px;gap:12px}.brand{gap:9px}.brand img{width:38px;height:38px}.brand-name{font-size:11px;letter-spacing:1.3px}.language button{padding:7px 12px;min-height:34px;font-size:12px}main{padding:35px 20px 40px}.intro{margin-bottom:25px}.hero-logo{width:68px;height:68px;margin-bottom:15px}h1{font-size:34px}.form-card{padding:25px 22px}.notice{font-size:11px}footer{padding:18px 0}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <!-- Dosya uzantılıysa adresi örneğin /images/logo-header.png yap. -->
+      <img src="/images/logo-header" alt="" width="49" height="49">
+      <span class="brand-name" data-i18n="brand">PICASSO CENTER</span>
+    </div>
+    <nav class="language" aria-label="Language">
+      <button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" lang="ar" data-lang="ar" aria-pressed="false">العربية</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="login" aria-labelledby="login-title">
+      <div class="intro">
+        <img class="hero-logo" src="/images/logo-header" alt="Picasso Center" width="82" height="82">
+        <h1 id="login-title" data-i18n="title">Welcome back</h1>
+        <p class="subtitle" data-i18n="subtitle">Sign in to your salon workspace.</p>
+      </div>
+
+      <div class="form-card">
+        <!-- MVC'ye aktarırken action'ı mevcut giriş endpoint'ine bağla ve antiforgery token ekle. -->
+        <form id="login-form" action="/Account/Login" method="post">
+          <input id="language-value" type="hidden" name="Language" value="en">
+          <!-- Giriş hatasını sunucudan bu alana bağla; kimlik doğrulama JavaScript'te yapılmaz. -->
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+
+          <div class="field">
+            <label for="identifier" data-i18n="identifier">Email or username</label>
+            <input class="input" id="identifier" name="UserName" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Enter your email or username" data-placeholder="identifierPlaceholder">
+          </div>
+
+          <div class="field">
+            <label for="password" data-i18n="password">Password</label>
+            <div class="password">
+              <input class="input" id="password" name="Password" type="password" autocomplete="current-password" required placeholder="Enter your password" data-placeholder="passwordPlaceholder">
+              <button class="reveal" id="reveal-password" type="button" aria-label="Show password" aria-pressed="false" aria-controls="password">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="submit" type="submit">
+            <span data-i18n="signIn">Sign in</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <p class="notice">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8.5" rx="2"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5"/></svg>
+        <span data-i18n="staff">Private workspace · Authorized staff only</span>
+      </p>
+    </section>
+  </main>
+
+  <footer data-i18n="footer">Picasso Center · Salon Management System</footer>
+
+  <script>
+    const translations = {
+      en: {brand:'PICASSO CENTER', title:'Welcome back', subtitle:'Sign in to your salon workspace.', identifier:'Email or username', identifierPlaceholder:'Enter your email or username', password:'Password', passwordPlaceholder:'Enter your password', signIn:'Sign in', staff:'Private workspace · Authorized staff only', footer:'Picasso Center · Salon Management System', show:'Show password', hide:'Hide password', pageTitle:'Sign in · Picasso Center', language:'Language'},
+      ar: {brand:'مركز بيكاسو', title:'مرحباً بعودتك', subtitle:'سجّل دخولك إلى نظام إدارة الصالون.', identifier:'البريد الإلكتروني أو اسم المستخدم', identifierPlaceholder:'أدخل البريد الإلكتروني أو اسم المستخدم', password:'كلمة المرور', passwordPlaceholder:'أدخل كلمة المرور', signIn:'تسجيل الدخول', staff:'نظام خاص · للموظفين المصرّح لهم فقط', footer:'مركز بيكاسو · نظام إدارة الصالون', show:'إظهار كلمة المرور', hide:'إخفاء كلمة المرور', pageTitle:'تسجيل الدخول · مركز بيكاسو', language:'اللغة'}
+    };
+    let currentLanguage = 'en';
+    const passwordInput = document.getElementById('password');
+    const revealButton = document.getElementById('reveal-password');
+    function setLanguage(language) {
+      if (!translations[language]) return;
+      currentLanguage = language;
+      const words = translations[language];
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+      document.title = words.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(element => element.textContent = words[element.dataset.i18n]);
+      document.querySelectorAll('[data-placeholder]').forEach(element => element.placeholder = words[element.dataset.placeholder]);
+      document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
+      document.querySelector('.language').setAttribute('aria-label', words.language);
+      document.getElementById('language-value').value = language;
+      revealButton.setAttribute('aria-label', passwordInput.type === 'password' ? words.show : words.hide);
+    }
+    document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+    revealButton.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      revealButton.setAttribute('aria-pressed', String(show));
+      revealButton.setAttribute('aria-label', translations[currentLanguage][show ? 'hide' : 'show']);
+    });
+  </script>
+</body>
+</html>

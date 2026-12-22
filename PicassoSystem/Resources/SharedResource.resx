@@ -1282,4 +1282,6 @@
   <data name="Sold {0} times" xml:space="preserve"><value>Sold {0} times</value></data>
   <data name="Sold {0} times this month" xml:space="preserve"><value>Sold {0} times this month</value></data>
   <data name="{0} appointments" xml:space="preserve"><value>{0} appointments</value></data>
+  <data name="Appointments cannot be scheduled in the past." xml:space="preserve"><value>Appointments cannot be scheduled in the past.</value></data>
+  <data name="Active barbers. Deleted barbers are hidden; their invoice history is kept." xml:space="preserve"><value>Active barbers. Deleted barbers are hidden; their invoice history is kept.</value></data>
 </root>

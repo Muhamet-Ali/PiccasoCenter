@@ -34,7 +34,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         {
             return View(new AppointmentCalendarViewModel
             {
-                Employees = await _employeeService.GetAllAsync(cancellationToken),
+                Employees = (await _employeeService.GetAllAsync(cancellationToken)).Where(employee => employee.IsActive).ToList(),
                 TimeZoneId = "Asia/Dubai",
                 WeekSummary = await _appointmentService.GetCurrentWeekSummaryAsync(cancellationToken)
             });
@@ -60,7 +60,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         public async Task<IActionResult> Create(AppointmentEditDto model, CancellationToken cancellationToken = default)
         {
             if (!ModelState.IsValid)
-                return BadRequest(new { message = _text["Please select a barber and valid start and end times."].Value });
+                return InvalidModel();
             try
             {
                 var id = await _appointmentService.CreateAsync(model, cancellationToken);
@@ -76,7 +76,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         public async Task<IActionResult> Update(Guid id, AppointmentEditDto model, CancellationToken cancellationToken = default)
         {
             if (!ModelState.IsValid)
-                return BadRequest(new { message = _text["Please select a barber and valid start and end times."].Value });
+                return InvalidModel();
             try
             {
                 if (!await _appointmentService.UpdateAsync(id, model, cancellationToken))
@@ -100,6 +100,15 @@ namespace PicassoSystem.Areas.Admin.Controllers
             }
             catch (DbUpdateException exception) { return SaveError(exception); }
             catch (SqlException exception) { return SaveError(exception); }
+        }
+
+        // Müşteri adı/telefon hatası varsa genel saat mesajı yerine o alanın mesajı gösterilir.
+        private IActionResult InvalidModel()
+        {
+            var customerError = new[] { nameof(AppointmentEditDto.CustomerName), nameof(AppointmentEditDto.CustomerPhone) }
+                .Select(key => ModelState[key]?.Errors.FirstOrDefault()?.ErrorMessage)
+                .FirstOrDefault(message => !string.IsNullOrEmpty(message));
+            return BadRequest(new { message = _text[customerError ?? "Please select a barber and valid start and end times."].Value });
         }
 
         private IActionResult SaveError(Exception exception)

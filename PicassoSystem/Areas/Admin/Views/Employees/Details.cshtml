@@ -59,7 +59,13 @@
             <ul class="list-group list-group-flush">
                 @foreach (var appointment in Model.UpcomingAppointments)
                 {
-                    <li class="list-group-item px-0"><bdi>@AdminFormat.Date(appointment.StartsAt) – @AdminFormat.Date(appointment.EndsAt, "HH:mm")</bdi></li>
+                    <li class="list-group-item px-0">
+                        <bdi>@AdminFormat.Date(appointment.StartsAt) – @AdminFormat.Date(appointment.EndsAt, "HH:mm")</bdi>
+                        @if (appointment.CustomerName != null || appointment.CustomerPhone != null)
+                        {
+                            <div class="small text-muted">@appointment.CustomerName@(appointment.CustomerName != null && appointment.CustomerPhone != null ? " · " : "")<bdi dir="ltr">@appointment.CustomerPhone</bdi></div>
+                        }
+                    </li>
                 }
             </ul>
         }

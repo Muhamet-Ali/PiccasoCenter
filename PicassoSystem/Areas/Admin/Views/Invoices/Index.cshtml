@@ -4,7 +4,7 @@
     var nowLocal = AdminFormat.ToLocal(DateTime.UtcNow);
     var monthRevenue = Model.Where(invoice => AdminFormat.ToLocal(invoice.IssuedAt) is var local && local.Year == nowLocal.Year && local.Month == nowLocal.Month)
         .Sum(invoice => invoice.TotalAmount);
-    var employees = Model.Select(invoice => invoice.EmployeeName).Distinct().OrderBy(name => name).ToList();
+    var employees = (IReadOnlyList<Application.DTOs.Employees.EmployeeListDto>)ViewBag.Employees;
 }
 <header class="ui-page-head">
     <div>
@@ -43,8 +43,8 @@
             <label for="invoice-employee">@T["Barber"]</label>
             <select id="invoice-employee" class="form-select" data-filter="employee">
                 <option value="">@T["All barbers"]</option>
-                @foreach (var name in employees)
-                { <option value="@name">@name</option> }
+                @foreach (var employee in employees)
+                { <option value="@employee.Id">@employee.Name</option> }
             </select>
         </div>
         <button type="reset" class="btn btn-outline-secondary">@T["Clear"]</button>
@@ -71,7 +71,7 @@
                     {
                         var local = AdminFormat.ToLocal(invoice.IssuedAt);
                         <tr data-search="@($"{invoice.InvoiceNumber} {invoice.EmployeeName} {invoice.CustomerName}".ToLowerInvariant())"
-                            data-date="@local.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" data-employee="@invoice.EmployeeName">
+                            data-date="@local.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" data-employee="@invoice.EmployeeId">
                             <td><a asp-area="" asp-controller="Invoices" asp-action="Details" asp-route-id="@invoice.Id">@AdminFormat.InvoiceChip(invoice.InvoiceNumber)</a></td>
                             <td><bdi>@AdminFormat.Date(invoice.IssuedAt)</bdi></td>
                             <td>@invoice.EmployeeName</td>

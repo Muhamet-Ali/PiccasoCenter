@@ -3,7 +3,7 @@
     ViewData["Title"] = "Services";
     var services = Model.Services;
     var groups = services
-        .GroupBy(service => new { service.CategoryName, service.CategoryNameAr })
+        .GroupBy(service => new { service.CategoryId, service.CategoryName, service.CategoryNameAr })
         .OrderBy(group => AdminFormat.LocalName(group.Key.CategoryName, group.Key.CategoryNameAr))
         .ToList();
     var bestSeller = services
@@ -13,6 +13,7 @@
         .FirstOrDefault();
 }
 
+<link rel="stylesheet" href="~/css/admin-catalog-list.css" asp-append-version="true" />
 <header class="ui-page-head">
     <div>
         <p class="ui-eyebrow">@T["Catalog"]</p>
@@ -29,7 +30,7 @@
 }
 
 <section class="ui-kpis" aria-label="@T["Catalog summary"]">
-    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("scissors")</span><div><p class="ui-kpi-label">@T["Total services"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(services.Count)</bdi></p><p class="ui-kpi-note">@T["Including inactive"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("scissors")</span><div><p class="ui-kpi-label">@T["Total services"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(services.Count)</bdi></p><p class="ui-kpi-note">@T["Active services"]</p></div></article>
     <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("user-check")</span><div><p class="ui-kpi-label">@T["Active services"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(services.Count(service => service.IsActive))</bdi></p><p class="ui-kpi-note">@T["Available to barbers"]</p></div></article>
     <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("tag")</span><div><p class="ui-kpi-label">@T["Average price"]</p><p class="ui-kpi-value">@AdminFormat.Money(services.Count > 0 ? services.Average(service => service.Price) : 0m)</p><p class="ui-kpi-note">@T["Including VAT"]</p></div></article>
     <article class="ui-kpi is-primary"><span class="ui-kpi-icon">@AdminIcons.Get("star")</span><div><p class="ui-kpi-label">@T["Best seller this month"]</p><p class="ui-kpi-value is-text">@(bestSeller == null ? "—" : AdminFormat.LocalName(bestSeller.Service.NameEn, bestSeller.Service.NameAr))</p><p class="ui-kpi-note">@(bestSeller == null ? T["No sales this month yet."] : T["Sold {0} times", AdminFormat.Number(bestSeller.Sold)])</p></div></article>
@@ -43,32 +44,16 @@
 {
     <section class="ui-group" aria-label="@AdminFormat.LocalName(group.Key.CategoryName, group.Key.CategoryNameAr)">
         <h2 class="ui-group-title">@AdminIcons.Get("folder")<span>@AdminFormat.LocalName(group.Key.CategoryName, group.Key.CategoryNameAr)</span><span class="ui-badge"><bdi>@AdminFormat.Number(group.Count())</bdi></span></h2>
-        <div class="ui-cards is-services">
+        <div class="catalog-list">
             @foreach (var service in group.OrderBy(item => AdminFormat.LocalName(item.NameEn, item.NameAr)))
             {
                 var sold = Model.MonthlySales.GetValueOrDefault(service.Id);
-                <article class="ui-card ui-service @(service.IsActive ? "" : "is-inactive")">
-                    <div class="ui-service-main">
-                        <h3>@AdminFormat.LocalName(service.NameEn, service.NameAr)</h3>
-                        <span class="ui-status @(service.IsActive ? "is-active" : "")">@T[service.IsActive ? "Active" : "Inactive"]</span>
-                        <p class="ui-muted">@(sold > 0 ? T["Sold {0} times this month", AdminFormat.Number(sold)] : T["Not sold this month"])</p>
-                    </div>
-                    <div class="ui-price">
-                        @AdminFormat.Money(service.Price)
-                        <small>@T["incl. VAT"]</small>
-                    </div>
-                    <div class="ui-card-actions">
+                <article class="catalog-row">
+                    <div class="catalog-row-main"><h3>@AdminFormat.LocalName(service.NameEn, service.NameAr)</h3><p>@(sold > 0 ? T["Sold {0} times this month", AdminFormat.Number(sold)] : T["Not sold this month"])</p></div>
+                    <div class="catalog-row-meta"><span>@T["Price"]</span><strong>@AdminFormat.Money(service.Price)</strong></div>
+                    <div class="catalog-row-actions">
                         <a asp-action="Update" asp-route-id="@service.Id" class="btn btn-sm btn-outline-primary action-edit">@T["Update"]</a>
-                        <div class="dropdown ui-more">
-                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@T["More actions"]">⋯</button>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                @if (service.IsActive)
-                                {
-                                    <li><a class="dropdown-item" asp-action="Delete" asp-route-id="@service.Id">@T["Deactivate"]</a></li>
-                                }
-                                <li><a class="dropdown-item text-danger" asp-action="HardDelete" asp-route-id="@service.Id">@T["Delete permanently"]</a></li>
-                            </ul>
-                        </div>
+                        <a asp-action="Delete" asp-route-id="@service.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a>
                     </div>
                 </article>
             }

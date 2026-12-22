@@ -7,6 +7,7 @@ namespace Application.Interfaces.Services
         Task<decimal> GetTotalTaxAsync(CancellationToken cancellationToken = default);
         Task<RevenueTrendDto> GetRevenueTrendAsync(CancellationToken cancellationToken = default);
         Task<ReportOverviewDto> GetOverviewAsync(CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<EmployeePerformanceDto>> GetEmployeeRevenueAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default);
         Task<ReportDto> GetReportAsync(ReportRequestDto request, CancellationToken cancellationToken = default);
     }
 }

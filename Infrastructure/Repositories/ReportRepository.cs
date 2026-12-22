@@ -46,7 +46,7 @@ namespace Infrastructure.Repositories
         {
             // Fatura ve ciro hizmet satırlarına join edilmez; her hesap bir kez sayılır.
             return await _context.ServiceSessions.AsNoTracking()
-                .Where(session => session.Status == ServiceSessionStatus.Completed
+                .Where(session => session.Employee.IsActive && session.Status == ServiceSessionStatus.Completed
                     && session.CompletedAt >= startsAtUtc && session.CompletedAt < endsAtUtc)
                 .GroupBy(session => new { session.EmployeeId, session.Employee.Name })
                 .OrderByDescending(group => group.Sum(session => session.Subtotal))
@@ -66,7 +66,7 @@ namespace Infrastructure.Repositories
         public async Task<IReadOnlyList<EmployeePerformanceDto>> GetEmployeeQuantitiesAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
         {
             return await _context.ServiceSessionItems.AsNoTracking()
-                .Where(item => item.ServiceSession.Status == ServiceSessionStatus.Completed
+                .Where(item => item.ServiceSession.Employee.IsActive && item.ServiceSession.Status == ServiceSessionStatus.Completed
                     && item.ServiceSession.CompletedAt >= startsAtUtc && item.ServiceSession.CompletedAt < endsAtUtc)
                 .GroupBy(item => item.ServiceSession.EmployeeId)
                 .Select(group => new EmployeePerformanceDto
@@ -80,7 +80,7 @@ namespace Infrastructure.Repositories
         public async Task<IReadOnlyList<ServiceAnalysisDto>> GetTopServicesAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
         {
             return await _context.ServiceSessionItems.AsNoTracking()
-                .Where(item => item.ServiceSession.Status == ServiceSessionStatus.Completed
+                .Where(item => item.Service.IsActive && item.Service.ServiceCategory.IsActive && item.ServiceSession.Status == ServiceSessionStatus.Completed
                     && item.ServiceSession.CompletedAt >= startsAtUtc && item.ServiceSession.CompletedAt < endsAtUtc)
                 .GroupBy(item => new { item.ServiceId, item.Service.NameEn, item.Service.NameAr })
                 .OrderByDescending(group => group.Sum(item => item.Quantity))
@@ -172,7 +172,7 @@ namespace Infrastructure.Repositories
         public async Task<IReadOnlyList<CategoryRevenueDto>> GetCategoryRevenueAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
         {
             return await _context.ServiceSessionItems.AsNoTracking()
-                .Where(item => item.ServiceSession.Status == ServiceSessionStatus.Completed
+                .Where(item => item.Service.IsActive && item.Service.ServiceCategory.IsActive && item.ServiceSession.Status == ServiceSessionStatus.Completed
                     && item.ServiceSession.CompletedAt >= startsAtUtc && item.ServiceSession.CompletedAt < endsAtUtc)
                 .GroupBy(item => new { item.Service.ServiceCategoryId, item.Service.ServiceCategory.NameEn, item.Service.ServiceCategory.NameAr })
                 .OrderByDescending(group => group.Sum(item => item.Amount))

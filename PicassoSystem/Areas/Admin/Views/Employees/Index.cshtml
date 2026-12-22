@@ -12,7 +12,7 @@
     <div>
         <p class="ui-eyebrow">@T["Team"]</p>
         <h1>@T["Barber management"]</h1>
-        <p class="ui-subtitle">@T["All barbers, including inactive employees."]</p>
+        <p class="ui-subtitle">@T["Active barbers. Deleted barbers are hidden; their invoice history is kept."]</p>
     </div>
     <div class="ui-page-actions">
         <a asp-action="Create" class="btn btn-primary">@AdminIcons.Get("plus")<span>@T["Create barber"]</span></a>
@@ -25,8 +25,8 @@
 }
 
 <section class="ui-kpis is-three" aria-label="@T["Team summary"]">
-    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("users")</span><div><p class="ui-kpi-label">@T["Total barbers"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Employees.Count)</bdi></p><p class="ui-kpi-note">@T["Including inactive"]</p></div></article>
-    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("user-check")</span><div><p class="ui-kpi-label">@T["Active barbers"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Employees.Count(employee => employee.IsActive))</bdi></p><p class="ui-kpi-note">@T["Can sign in and serve customers"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("user-check")</span><div><p class="ui-kpi-label">@T["Active barbers"]</p><p class="ui-kpi-value"><bdi>@AdminFormat.Number(Model.Employees.Count)</bdi></p><p class="ui-kpi-note">@T["Can sign in and serve customers"]</p></div></article>
+    <article class="ui-kpi"><span class="ui-kpi-icon">@AdminIcons.Get("revenue")</span><div><p class="ui-kpi-label">@T["This month's revenue"]</p><p class="ui-kpi-value">@AdminFormat.Money(Model.Employees.Sum(employee => Model.Activity.TryGetValue(employee.Id, out var activity) ? activity.MonthRevenue : 0m))</p><p class="ui-kpi-note">@T["excl. VAT"]</p></div></article>
     <article class="ui-kpi is-primary"><span class="ui-kpi-icon">@AdminIcons.Get("trophy")</span><div><p class="ui-kpi-label">@T["Top earner this month"]</p><p class="ui-kpi-value is-text">@(top?.Name ?? "—")</p><p class="ui-kpi-note">@if (top != null) { @AdminFormat.Money(top.Revenue) <span>· @T["excl. VAT"]</span> } else { @T["No completed invoices this month."] }</p></div></article>
 </section>
 
@@ -53,7 +53,7 @@ else
                             <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@T["More actions"]">⋯</button>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" asp-action="Details" asp-route-id="@employee.Id">@T["View details"]</a></li>
-                                <li><a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@employee.Id">@T["Deactivate"]</a></li>
+                                <li><a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@employee.Id">@T["Delete"]</a></li>
                             </ul>
                         </div>
                     }

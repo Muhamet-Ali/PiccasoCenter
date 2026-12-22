@@ -21,6 +21,11 @@ namespace Infrastructure.Services
             return await _reportRepository.GetTotalTaxAsync(_timeProvider.GetUtcNow().UtcDateTime, cancellationToken);
         }
 
+        public async Task<IReadOnlyList<EmployeePerformanceDto>> GetEmployeeRevenueAsync(DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
+        {
+            return await _reportRepository.GetEmployeeRevenueAsync(startsAtUtc, endsAtUtc, cancellationToken);
+        }
+
         public async Task<RevenueTrendDto> GetRevenueTrendAsync(CancellationToken cancellationToken = default)
         {
             var nowUtc = _timeProvider.GetUtcNow().UtcDateTime;
@@ -60,7 +65,7 @@ namespace Infrastructure.Services
                 Trend = trend,
                 WeekdayInvoiceCounts = weekdays,
                 Categories = await _reportRepository.GetCategoryRevenueAsync(startUtc, nowUtc, cancellationToken),
-                Employees = employees.Take(8).ToList(),
+                Employees = employees,
                 TopServices = await _reportRepository.GetTopServicesAsync(startUtc, nowUtc, cancellationToken)
             };
         }

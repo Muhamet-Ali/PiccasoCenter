@@ -57,13 +57,7 @@ namespace Infrastructure.Services
 
         public async Task<bool> HardDeleteAsync(Guid id, CancellationToken cancellationToken = default)
         {
-            var category = await _categoryRepository.GetTrackedByIdAsync(id, cancellationToken);
-            if (category == null) return false;
-            if (await _categoryRepository.HasServicesAsync(id, cancellationToken))
-                throw new ValidationException("This category contains services. Move or permanently delete those services first.");
-            _categoryRepository.Remove(category);
-            await _categoryRepository.SaveChangesAsync(cancellationToken);
-            return true;
+            return await DeleteAsync(id, cancellationToken);
         }
 
         public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)

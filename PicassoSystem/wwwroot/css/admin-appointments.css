@@ -61,7 +61,7 @@
 .appointment-dialog #appointment-confirm-summary { margin: 14px 0; }
 .appointment-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
 .appointment-dialog .appointment-primary { background: var(--green); color: white; border-color: var(--green); }
-.appointment-block strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appointment-block strong, .appointment-block span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .appointment-navigation button, .appointment-dialog button { min-height: 44px; min-width: 44px; }
 .appointment-navigation { margin-inline-start: auto; margin-inline-end: 0; }
 .appointment-dialog input:focus, .appointment-dialog select:focus { outline: 2px solid var(--green); outline-offset: 2px; }

@@ -53,20 +53,13 @@
             @if (Model.Categories.Count > 0)
             {
                 <div class="ui-chart" data-chart="@Chart(new { type = "doughnut", money = true, label = T["Revenue excl. VAT"].Value, labels = Model.Categories.Select(item => AdminFormat.LocalName(item.NameEn, item.NameAr)), values = Model.Categories.Select(item => item.NetRevenue) })"><canvas role="img" aria-label="@T["Revenue by category"]"></canvas></div>
+                <div class="ui-table-wrap"><table class="ui-table"><thead><tr><th scope="col">@T["Category"]</th><th scope="col" class="ui-num">@T["Revenue excl. VAT"]</th></tr></thead><tbody>
+                @foreach (var category in Model.Categories)
+                { <tr><td>@AdminFormat.LocalName(category.NameEn, category.NameAr)</td><td class="ui-num">@AdminFormat.Money(category.NetRevenue)</td></tr> }
+                </tbody></table></div>
             }
             else
             { <div class="ui-empty">@AdminIcons.Get("folder")<p>@T["No category sales in the last 30 days."]</p></div> }
-        </div>
-    </section>
-    <section class="ui-panel">
-        <div class="ui-panel-head"><div><h2>@T["Revenue by barber"]</h2><p>@T["Excluding VAT."]</p></div></div>
-        <div class="ui-panel-body">
-            @if (Model.Employees.Count > 0)
-            {
-                <div class="ui-chart" data-chart="@Chart(new { type = "bar", horizontal = true, money = true, label = T["Revenue excl. VAT"].Value, labels = Model.Employees.Select(item => item.EmployeeName), values = Model.Employees.Select(item => item.NetRevenue) })"><canvas role="img" aria-label="@T["Revenue by barber"]"></canvas></div>
-            }
-            else
-            { <div class="ui-empty">@AdminIcons.Get("users")<p>@T["No barber revenue in the last 30 days."]</p></div> }
         </div>
     </section>
     <section class="ui-panel">
@@ -74,6 +67,8 @@
         <div class="ui-panel-body">
             @if (weekdayValues.Any(value => value > 0))
             {
+                var maximum = weekdayValues.Max();
+                <p><strong>@T["Busiest day"]:</strong> @string.Join(", ", weekdayOrder.Where((day, index) => weekdayValues[index] == maximum).Select(day => culture.DateTimeFormat.GetDayName(day))) — @AdminFormat.Number(maximum) @T["Invoices"]</p>
                 <div class="ui-chart" data-chart="@Chart(new { type = "bar", money = false, label = T["Invoices"].Value, labels = weekdayOrder.Select(day => culture.DateTimeFormat.GetAbbreviatedDayName(day)), values = weekdayValues })"><canvas role="img" aria-label="@T["Busiest days of the week"]"></canvas></div>
             }
             else
@@ -105,7 +100,7 @@
         }
     </section>
     <section class="ui-panel">
-        <div class="ui-panel-head"><div><h2>@T["Top earning barbers"]</h2><p>@T["Excluding VAT."]</p></div></div>
+        <div class="ui-panel-head"><div><h2>@T["Top earning barbers"]</h2><p>@T["Excluding VAT."]</p></div><a asp-action="Barbers" class="btn btn-sm btn-outline-primary">@T["View all"]</a></div>
         @if (Model.Employees.Count == 0)
         {
             <div class="ui-panel-body"><div class="ui-empty">@AdminIcons.Get("trophy")<p>@T["No barber revenue in the last 30 days."]</p></div></div>

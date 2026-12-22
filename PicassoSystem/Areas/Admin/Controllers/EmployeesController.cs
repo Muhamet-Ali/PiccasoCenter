@@ -26,7 +26,8 @@ namespace PicassoSystem.Areas.Admin.Controllers
             var activity = await _employeeService.GetMonthlyActivityAsync(cancellationToken);
             return View(new PicassoSystem.Models.EmployeeIndexViewModel
             {
-                Employees = employees,
+                // Silinen (pasife alınan) berberler listede gösterilmez; fatura geçmişi veritabanında korunur.
+                Employees = employees.Where(employee => employee.IsActive).ToList(),
                 Activity = activity.ToDictionary(item => item.EmployeeId)
             });
         }
@@ -66,7 +67,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             var result = await _employeeService.DeleteAsync(id, cancellationToken);
             if (result.Succeeded)
             {
-                TempData["Success"] = "Barber deactivated successfully. Invoice history has been preserved.";
+                TempData["Success"] = "Barber deleted successfully.";
                 return RedirectToAction(nameof(Index));
             }
 

@@ -24,6 +24,7 @@ namespace PicassoSystem.Controllers
             var invoice = await _invoiceService.GetByIdAsync(id, employeeUserId, cancellationToken);
             if (invoice == null)
                 return NotFound();
+            HideDeletedForAdmin(invoice);
             return View(invoice);
         }
 
@@ -35,6 +36,7 @@ namespace PicassoSystem.Controllers
             var invoice = await _invoiceService.GetByIdAsync(id, employeeUserId, cancellationToken);
             if (invoice == null)
                 return NotFound();
+            HideDeletedForAdmin(invoice);
             ViewData["AutoPrint"] = true;
             return View(invoice);
         }
@@ -47,6 +49,7 @@ namespace PicassoSystem.Controllers
             var invoice = await _invoiceService.GetByIdAsync(id, employeeUserId, cancellationToken);
             if (invoice == null)
                 return NotFound();
+            HideDeletedForAdmin(invoice);
             ViewData["DownloadPdf"] = true;
             return View("Print", invoice);
         }
@@ -59,7 +62,15 @@ namespace PicassoSystem.Controllers
             var invoice = await _invoiceService.GetCompletedBySessionIdAsync(id, employeeUserId, cancellationToken);
             if (invoice == null)
                 return NotFound();
+            HideDeletedForAdmin(invoice);
             return View(invoice);
+        }
+
+        private void HideDeletedForAdmin(Application.DTOs.Invoices.InvoiceDetailDto invoice)
+        {
+            if (!User.IsInRole("Admin")) return;
+            if (!invoice.EmployeeIsActive) invoice.EmployeeName = "—";
+            foreach (var item in invoice.Items.Where(item => !item.IsActive)) { item.NameEn = "—"; item.NameAr = "—"; }
         }
 
         private bool TryGetEmployeeUserId(out Guid? employeeUserId)

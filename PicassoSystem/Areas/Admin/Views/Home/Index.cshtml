@@ -117,6 +117,10 @@
                             <span class="ui-time"><bdi>@AdminFormat.Date(appointment.StartsAt, "HH:mm")–@AdminFormat.Date(appointment.EndsAt, "HH:mm")</bdi></span>
                             <span class="ui-avatar is-small" aria-hidden="true">@AdminFormat.Initials(appointment.EmployeeName)</span>
                             <strong>@appointment.EmployeeName</strong>
+                            @if (appointment.CustomerName != null || appointment.CustomerPhone != null)
+                            {
+                                <span class="text-muted small ms-auto text-truncate">@appointment.CustomerName@(appointment.CustomerName != null && appointment.CustomerPhone != null ? " · " : "")<bdi dir="ltr">@appointment.CustomerPhone</bdi></span>
+                            }
                         </li>
                     }
                 </ul>

@@ -162,7 +162,8 @@ public sealed class SqlReportTests
             var invoice=await new InvoiceService(new InvoiceRepository(c)).GetCompletedBySessionIdAsync(id,null);
             Assert.Equal("Beard",invoice!.Items.Single().NameEn);Assert.Equal(100m,invoice.Items.Single().PriceIncludingVat);Assert.Equal(100m,invoice.TotalAmount);
             Assert.Equal(100m,(await new InvoiceRepository(c).GetDashboardSummaryAsync()).GrossRevenue);
-            await Assert.ThrowsAsync<ValidationException>(()=>new ServiceService(new ServiceRepository(c),new ServiceCategoryRepository(c)).HardDeleteAsync(db.Beard));
+            Assert.True(await new ServiceService(new ServiceRepository(c),new ServiceCategoryRepository(c)).HardDeleteAsync(db.Beard));
+            Assert.True(await c.Services.AsNoTracking().AnyAsync(s=>s.Id==db.Beard && !s.IsActive));
             Assert.False(await db.Sessions(c).CancelAsync(db.UserA,id));
         }
     }

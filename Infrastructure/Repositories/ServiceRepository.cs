@@ -23,6 +23,8 @@ namespace Infrastructure.Repositories
                 .Select(service => new ServiceListDto
                 {
                     Id = service.Id,
+                    CategoryId = service.ServiceCategoryId,
+                    CategoryIsActive = service.ServiceCategory.IsActive,
                     NameEn = service.NameEn,
                     NameAr = service.NameAr,
                     CategoryName = service.ServiceCategory.NameEn,
@@ -50,7 +52,7 @@ namespace Infrastructure.Repositories
         public async Task<ServiceEditDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return await _context.Services.AsNoTracking()
-                .Where(service => service.Id == id)
+                .Where(service => service.Id == id && service.IsActive && service.ServiceCategory.IsActive)
                 .Select(service => new ServiceEditDto
                 {
                     NameEn = service.NameEn,

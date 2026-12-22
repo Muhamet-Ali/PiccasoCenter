@@ -22,7 +22,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
-            return View(await _categoryService.GetAllAsync(cancellationToken));
+            return View((await _categoryService.GetAllAsync(cancellationToken)).Where(category => category.IsActive).ToList());
         }
 
         [HttpGet]
@@ -35,6 +35,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ServiceCategoryEditDto model, CancellationToken cancellationToken = default)
         {
+            model.IsActive = true;
             if (!ModelState.IsValid)
                 return View(model);
 
@@ -58,6 +59,8 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Update(Guid id, ServiceCategoryEditDto model, CancellationToken cancellationToken = default)
         {
+            if (await _categoryService.GetByIdAsync(id, cancellationToken) == null) return NotFound();
+            model.IsActive = true;
             if (!ModelState.IsValid)
             {
                 ViewData["CategoryId"] = id;
@@ -71,7 +74,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [HttpGet]
+        [NonAction]
         public async Task<IActionResult> HardDelete(Guid id, CancellationToken cancellationToken = default)
         {
             var model = await _categoryService.GetByIdAsync(id, cancellationToken);
@@ -80,7 +83,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             return View(model);
         }
 
-        [HttpPost, ActionName("HardDelete")]
+        [NonAction]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> HardDeleteConfirmed(Guid id, CancellationToken cancellationToken = default)
         {
@@ -126,7 +129,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             if (!await _categoryService.DeleteAsync(id, cancellationToken))
                 return NotFound();
 
-            TempData["Success"] = "Service category deactivated successfully. Linked services have been preserved.";
+            TempData["Success"] = "Service category deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
     }

@@ -32,7 +32,9 @@ namespace Infrastructure.Repositories
                     EmployeeId = appointment.EmployeeId,
                     EmployeeName = appointment.Employee.Name,
                     StartsAt = DateTime.SpecifyKind(appointment.StartsAt, DateTimeKind.Utc),
-                    EndsAt = DateTime.SpecifyKind(appointment.EndsAt, DateTimeKind.Utc)
+                    EndsAt = DateTime.SpecifyKind(appointment.EndsAt, DateTimeKind.Utc),
+                    CustomerName = appointment.CustomerName,
+                    CustomerPhone = appointment.CustomerPhone
                 }).ToListAsync(cancellationToken);
         }
 
@@ -51,7 +53,7 @@ namespace Infrastructure.Repositories
         public async Task<IReadOnlyList<AppointmentListDto>> GetWeekAsync(Guid? employeeId, DateTime startsAtUtc, DateTime endsAtUtc, CancellationToken cancellationToken = default)
         {
             return await _context.Appointments.AsNoTracking()
-                .Where(appointment => (!employeeId.HasValue || appointment.EmployeeId == employeeId.Value)
+                .Where(appointment => appointment.Employee.IsActive && (!employeeId.HasValue || appointment.EmployeeId == employeeId.Value)
                     && appointment.StartsAt < endsAtUtc && appointment.EndsAt > startsAtUtc)
                 .OrderBy(appointment => appointment.StartsAt).ThenBy(appointment => appointment.Id)
                 .Select(appointment => new AppointmentListDto
@@ -60,7 +62,9 @@ namespace Infrastructure.Repositories
                     EmployeeId = appointment.EmployeeId,
                     EmployeeName = appointment.Employee.Name,
                     StartsAt = DateTime.SpecifyKind(appointment.StartsAt, DateTimeKind.Utc),
-                    EndsAt = DateTime.SpecifyKind(appointment.EndsAt, DateTimeKind.Utc)
+                    EndsAt = DateTime.SpecifyKind(appointment.EndsAt, DateTimeKind.Utc),
+                    CustomerName = appointment.CustomerName,
+                    CustomerPhone = appointment.CustomerPhone
                 }).ToListAsync(cancellationToken);
         }
 
@@ -71,7 +75,7 @@ namespace Infrastructure.Repositories
 
         public async Task<bool> EmployeeExistsAsync(Guid employeeId, CancellationToken cancellationToken = default)
         {
-            return await _context.Employees.AsNoTracking().AnyAsync(employee => employee.Id == employeeId, cancellationToken);
+            return await _context.Employees.AsNoTracking().AnyAsync(employee => employee.Id == employeeId && employee.IsActive, cancellationToken);
         }
 
         public async Task<bool> HasOverlapAsync(Guid employeeId, DateTime startsAtUtc, DateTime endsAtUtc, Guid? excludedId, CancellationToken cancellationToken = default)

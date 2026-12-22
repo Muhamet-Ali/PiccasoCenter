@@ -1,0 +1,15 @@
+.catalog-list { background: var(--surface, #fff); border: 1px solid var(--line, #e4dfd3); border-radius: 12px; }
+.catalog-row { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--line, #e4dfd3); }
+.catalog-row:last-child { border-bottom: 0; }
+.catalog-row-main { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.catalog-row-main h2, .catalog-row-main h3 { font-size: 1rem; margin: 0 0 .3rem; }
+.catalog-row-main p { margin: 0; color: var(--muted, #777); font-size: .875rem; }
+.catalog-row-meta { display: grid; gap: .25rem; min-width: 9rem; }
+.catalog-row-meta span { color: var(--muted, #777); font-size: .8rem; }
+.catalog-row-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+@media (max-width: 700px) {
+    .catalog-row { flex-wrap: wrap; }
+    .catalog-row-main { flex-basis: calc(100% - 10rem); }
+    .catalog-row-actions { flex-basis: 100%; }
+}
+@media (max-width: 400px) { .catalog-row-main { flex-basis: 100%; } }

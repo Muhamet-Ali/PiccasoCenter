@@ -14,6 +14,8 @@
 .ba-time { margin: 0; color: var(--green); font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ba-time { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .ba-time { text-align: right; }
+.ba-customer { margin: 6px 0 0; font-size: 14px; color: inherit; overflow-wrap: anywhere; }
+.ba-customer a { color: inherit; }
 .ba-delete-form { margin: 0; flex-shrink: 0; }
 .ba-delete { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 94px; min-height: 46px; padding: 10px 14px; border: 1px solid #dfc9c2; border-radius: 8px; background: transparent; color: #963f33; }
 .ba-delete svg, .ba-empty svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

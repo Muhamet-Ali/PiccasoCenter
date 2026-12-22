@@ -7,6 +7,7 @@ namespace Application.DTOs.Invoices
         public string? VatWarning { get; set; }
         public Guid Id { get; set; }
         public Guid ServiceSessionId { get; set; }
+        public bool EmployeeIsActive { get; set; }
         public string InvoiceNumber { get; set; } = string.Empty;
         public DateTime IssuedAt { get; set; }
         public string EmployeeName { get; set; } = string.Empty;
@@ -24,6 +25,7 @@ namespace Application.DTOs.Invoices
 
     public class InvoiceItemDto
     {
+        public bool IsActive { get; set; }
         public decimal? PriceIncludingVat { get; set; }
         public string NameEn { get; set; } = string.Empty;
         public string NameAr { get; set; } = string.Empty;

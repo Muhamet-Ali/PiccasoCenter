@@ -80,7 +80,9 @@ namespace Infrastructure.Services
                 Id = Guid.NewGuid(),
                 EmployeeId = dto.EmployeeId,
                 StartsAt = dto.StartsAt!.Value.UtcDateTime,
-                EndsAt = dto.EndsAt!.Value.UtcDateTime
+                EndsAt = dto.EndsAt!.Value.UtcDateTime,
+                CustomerName = Clean(dto.CustomerName),
+                CustomerPhone = Clean(dto.CustomerPhone)
             };
             await _appointmentRepository.AddAsync(appointment, cancellationToken);
             await _appointmentRepository.SaveChangesAsync(cancellationToken);
@@ -99,6 +101,8 @@ namespace Infrastructure.Services
             appointment.EmployeeId = dto.EmployeeId;
             appointment.StartsAt = dto.StartsAt!.Value.UtcDateTime;
             appointment.EndsAt = dto.EndsAt!.Value.UtcDateTime;
+            appointment.CustomerName = Clean(dto.CustomerName);
+            appointment.CustomerPhone = Clean(dto.CustomerPhone);
             appointment.UpdatedAt = DateTime.UtcNow;
             await _appointmentRepository.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -122,6 +126,12 @@ namespace Infrastructure.Services
                 throw new ValidationException("Please select a barber.");
             if (dto.EndsAt!.Value - dto.StartsAt!.Value < TimeSpan.FromHours(1))
                 throw new ValidationException("Appointments must last at least one hour.");
+        }
+
+        // Boş müşteri bilgisi veritabanına NULL olarak yazılır.
+        private static string? Clean(string? value)
+        {
+            return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
         }
 
         private async Task ValidateAvailabilityAsync(AppointmentEditDto dto, Guid? excludedId, CancellationToken cancellationToken)

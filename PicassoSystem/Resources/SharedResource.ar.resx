@@ -1282,4 +1282,6 @@
   <data name="Sold {0} times" xml:space="preserve"><value>بيعت {0} مرة</value></data>
   <data name="Sold {0} times this month" xml:space="preserve"><value>بيعت {0} مرة هذا الشهر</value></data>
   <data name="{0} appointments" xml:space="preserve"><value>{0} مواعيد</value></data>
+  <data name="Appointments cannot be scheduled in the past." xml:space="preserve"><value>لا يمكن حجز موعد في وقت سابق.</value></data>
+  <data name="Active barbers. Deleted barbers are hidden; their invoice history is kept." xml:space="preserve"><value>الحلاقون النشطون. يتم إخفاء الحلاقين المحذوفين مع الاحتفاظ بسجل فواتيرهم.</value></data>
 </root>

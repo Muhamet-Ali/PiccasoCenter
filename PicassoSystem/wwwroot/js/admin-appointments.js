@@ -14,14 +14,14 @@
     // Takvim UTC tabanlı yerel saat temsilini kullanır; cihazın saat diliminden etkilenmez.
     const salonDate = instant => new Date(new Date(instant).getTime() + offset);
     const utcTime = date => new Date(date.getTime() - offset).toISOString();
-    const monday = date => {
-        const result = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-        result.setUTCDate(result.getUTCDate() - (result.getUTCDay() + 6) % 7); return result;
-    };
+    const startOfDay = date => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+    // Takvim bugünden başlar (bugün + 6 gün); geçmiş günler gösterilmez. Engel yalnızca arayüzdedir.
+    const today = () => startOfDay(salonDate(new Date()));
+    const isPast = date => date.getTime() < salonDate(new Date()).getTime();
     const dateKey = date => date.toISOString().slice(0, 10);
     const time = slot => `${String(Math.floor(slot / 2)).padStart(2, '0')}:${slot % 2 ? '30' : '00'}`;
     const clock = date => date.toISOString().slice(11, 16);
-    let week = monday(salonDate(new Date())), appointments = [], selection = null, dragging = false;
+    let week = today(), appointments = [], selection = null, dragging = false;
     let editingId = null, focusSlot = null, loading = false, saving = false, loaded = false, requestVersion = 0;
     let pointerType = 'mouse', invalidDrag = false;
     function dayDate(day) { const date = new Date(week); date.setUTCDate(date.getUTCDate() + day); return date; }
@@ -46,6 +46,7 @@
         finish(); return result;
     }
     function free(day, start, end) {
+        if (isPast(slotDate(day, start))) return false;
         if (!employee.value) return true;
         const from = slotDate(day, start).getTime(), to = slotDate(day, end).getTime();
         return !booked(day).some(item => from < salonDate(item.endsAt).getTime() && to > salonDate(item.startsAt).getTime());
@@ -70,6 +71,8 @@
         grid.style.setProperty('--appointment-day-width', `${Math.max(112, columns * 100)}px`);
         find('week').textContent = `${dateFormat.format(week)} – ${dateFormat.format(dayDate(6))}`;
         grid.setAttribute('aria-busy', String(loading));
+        find('prev').disabled = week.getTime() <= today().getTime();
+        find('edit-date').min = dateKey(today());
         const corner = document.createElement('div'); corner.className = 'appointment-corner'; corner.textContent = 'UTC+4'; grid.append(corner);
         for (let day = 0; day < 7; day++) {
             const date = dayDate(day), heading = document.createElement('div');
@@ -97,8 +100,11 @@
                 block.style.left = `calc(${lane * 100 / columns}% + 3px)`; block.style.right = 'auto'; block.style.width = `calc(${100 / columns}% - 6px)`;
                 const title = document.createElement('strong'); title.textContent = item.employeeName;
                 const range = document.createElement('span'); range.textContent = `${clock(salonDate(item.startsAt))} – ${clock(salonDate(item.endsAt))}`;
-                const hint = document.createElement('small'); hint.textContent = t("Edit / Delete"); block.append(title, range, hint);
-                block.title = `${item.employeeName} · ${range.textContent}`;
+                const hint = document.createElement('small'); hint.textContent = t("Edit / Delete"); block.append(title, range);
+                const customer = [item.customerName, item.customerPhone].filter(Boolean).join(' · ');
+                if (customer) { const info = document.createElement('span'); info.textContent = customer; block.append(info); }
+                block.append(hint);
+                block.title = [item.employeeName, range.textContent, customer].filter(Boolean).join(' · ');
                 block.setAttribute('aria-label', t("Manage appointment, {0}, {1}, {2}", item.employeeName, dateFormat.format(dayDate(day)), range.textContent)); column.append(block);
             });
             grid.append(column);
@@ -144,6 +150,7 @@
         editingId = item?.id || null; form.reset(); find('form-error').textContent = '';
         form.querySelectorAll('input, select').forEach(control => control.setCustomValidity(''));
         find('edit-employee').value = item?.employeeId || employee.value;
+        find('edit-customer-name').value = item?.customerName || ''; find('edit-customer-phone').value = item?.customerPhone || '';
         find('edit-date').value = dateKey(start); find('edit-start').value = clock(start); find('edit-end').value = clock(end);
         find('edit-next-day').checked = dateKey(start) !== dateKey(end);
         const duration = (end - start) / 3600000;
@@ -224,10 +231,13 @@
         event.preventDefault(); if (saving || !form.reportValidity()) return;
         const dates = inputDates();
         if (!dates || dates.endsAt - dates.startsAt < 3600000) { find('form-error').textContent = t("Appointments must last at least one hour."); return; }
+        if (isPast(dates.startsAt)) { find('form-error').textContent = t("Appointments cannot be scheduled in the past."); return; }
         const selectedEmployee = find('edit-employee').value, isEdit = !!editingId; setSaving(true); find('form-error').textContent = '';
         try {
-            await post(isEdit ? root.dataset.updateUrl : root.dataset.createUrl, { id: editingId || '', employeeId: selectedEmployee, startsAt: utcTime(dates.startsAt), endsAt: utcTime(dates.endsAt) });
-            dialog.close(); if (employee.value) employee.value = selectedEmployee; week = monday(dates.startsAt); await load(isEdit ? t("Appointment updated.") : t("Appointment created."));
+            await post(isEdit ? root.dataset.updateUrl : root.dataset.createUrl, { id: editingId || '', employeeId: selectedEmployee, startsAt: utcTime(dates.startsAt), endsAt: utcTime(dates.endsAt), customerName: find('edit-customer-name').value.trim(), customerPhone: find('edit-customer-phone').value.trim() });
+            dialog.close(); if (employee.value) employee.value = selectedEmployee;
+            if (dates.startsAt < week || dates.startsAt >= dayDate(7)) week = startOfDay(dates.startsAt);
+            await load(isEdit ? t("Appointment updated.") : t("Appointment created."));
         } catch (error) {
             find('form-error').textContent = error.message;
             find('form-error').tabIndex = -1;
@@ -236,7 +246,7 @@
     });
     find('delete').addEventListener('click', () => {
         const item = appointments.find(value => value.id === editingId);
-        find('delete-summary').textContent = `${item.employeeName} · ${dateFormat.format(salonDate(item.startsAt))} · ${clock(salonDate(item.startsAt))} – ${clock(salonDate(item.endsAt))} (UTC+4)`;
+        find('delete-summary').textContent = `${item.employeeName}${item.customerName ? ' · ' + item.customerName : ''} · ${dateFormat.format(salonDate(item.startsAt))} · ${clock(salonDate(item.startsAt))} – ${clock(salonDate(item.endsAt))} (UTC+4)`;
         find('delete-error').textContent = ''; deleteDialog.showModal();
     });
     find('delete-cancel').addEventListener('click', () => { if (!saving) deleteDialog.close(); });
@@ -246,9 +256,13 @@
         catch (error) { find('delete-error').textContent = error.message; } finally { setSaving(false); }
     });
     employee.addEventListener('change', () => load());
-    function navigate(days) { week.setUTCDate(week.getUTCDate() + days); load(); }
+    function navigate(days) {
+        week.setUTCDate(week.getUTCDate() + days);
+        if (week < today()) week = today();
+        load();
+    }
     find('prev').addEventListener('click', () => navigate(-7)); find('next').addEventListener('click', () => navigate(7));
-    find('today').addEventListener('click', () => { week = monday(salonDate(new Date())); load(); });
+    find('today').addEventListener('click', () => { week = today(); load(); });
     const mobile = matchMedia('(max-width: 600px)');
     mobile.addEventListener('change', () => render());
     find('time-zone').textContent = t("Abu Dhabi · UTC+4"); load(); root.querySelector('.appointment-scroll').scrollTop = 8 * 2 * slotHeight();

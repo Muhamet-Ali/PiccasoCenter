@@ -5,8 +5,8 @@
 
 <h1 class="mb-4">@T["Delete service"]</h1>
 <div class="card p-4">
-    <p>@T["Are you sure you want to deactivate {0}?", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" && !string.IsNullOrWhiteSpace(Model.NameAr) ? Model.NameAr : Model.NameEn]</p>
-    <p class="text-muted">@T["Previous transactions will be preserved. The service will remain in the list as inactive. You can reactivate it from Update."]</p>
+    <p>@T["Are you sure you want to delete {0}?", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" && !string.IsNullOrWhiteSpace(Model.NameAr) ? Model.NameAr : Model.NameEn]</p>
+    <p class="text-muted">@T["The service will be hidden. Existing records will be preserved."]</p>
     <form asp-action="Delete" asp-route-id="@ViewData["ServiceId"]" method="post">
         <div class="form-actions">
             <button type="submit" class="btn btn-danger">@T["Delete service"]</button>

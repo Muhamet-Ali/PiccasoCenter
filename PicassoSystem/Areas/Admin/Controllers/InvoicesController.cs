@@ -10,10 +10,12 @@ namespace PicassoSystem.Areas.Admin.Controllers
     public class InvoicesController : Controller
     {
         private readonly IInvoiceService _invoiceService;
+        private readonly IEmployeeService _employeeService;
 
-        public InvoicesController(IInvoiceService invoiceService)
+        public InvoicesController(IInvoiceService invoiceService, IEmployeeService employeeService)
         {
             _invoiceService = invoiceService;
+            _employeeService = employeeService;
         }
 
         [HttpGet]
@@ -25,7 +27,10 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
         {
-            return View(await _invoiceService.GetAllAsync(cancellationToken));
+            ViewBag.Employees = (await _employeeService.GetAllAsync(cancellationToken)).Where(employee => employee.IsActive).ToList();
+            var invoices = await _invoiceService.GetAllAsync(cancellationToken);
+            foreach (var invoice in invoices.Where(invoice => !invoice.EmployeeIsActive)) invoice.EmployeeName = "—";
+            return View(invoices);
         }
     }
 }

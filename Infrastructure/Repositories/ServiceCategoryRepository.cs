@@ -26,10 +26,10 @@ namespace Infrastructure.Repositories
                     NameEn = category.NameEn,
                     NameAr = category.NameAr,
                     IsActive = category.IsActive,
-                    ServiceCount = category.Services.Count(),
-                    MinPrice = category.Services.Min(service => (decimal?)service.Price),
-                    MaxPrice = category.Services.Max(service => (decimal?)service.Price),
-                    PriceTotal = category.Services.Sum(service => (decimal?)service.Price) ?? 0m
+                    ServiceCount = category.Services.Count(service => service.IsActive),
+                    MinPrice = category.Services.Where(service => service.IsActive).Min(service => (decimal?)service.Price),
+                    MaxPrice = category.Services.Where(service => service.IsActive).Max(service => (decimal?)service.Price),
+                    PriceTotal = category.Services.Where(service => service.IsActive).Sum(service => (decimal?)service.Price) ?? 0m
                 })
                 .ToListAsync(cancellationToken);
         }
@@ -37,7 +37,7 @@ namespace Infrastructure.Repositories
         public async Task<ServiceCategoryEditDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return await _context.ServiceCategories.AsNoTracking()
-                .Where(category => category.Id == id)
+                .Where(category => category.Id == id && category.IsActive)
                 .Select(category => new ServiceCategoryEditDto
                 {
                     NameEn = category.NameEn,

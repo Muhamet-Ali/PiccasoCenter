@@ -21,7 +21,7 @@ namespace Infrastructure.Repositories
         public async Task<EmployeeEditDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return await _context.Employees.AsNoTracking()
-                .Where(employee => employee.Id == id)
+                .Where(employee => employee.Id == id && employee.IsActive)
                 .Join(_context.Users.AsNoTracking(), employee => employee.AppUserId, user => user.Id,
                     (employee, user) => new EmployeeEditDto
                     {
@@ -34,7 +34,7 @@ namespace Infrastructure.Repositories
         public async Task<EmployeeDetailDto?> GetDetailsByIdAsync(Guid id, DateTime utcNow, CancellationToken cancellationToken = default)
         {
             return await _context.Employees.AsNoTracking()
-                .Where(employee => employee.Id == id)
+                .Where(employee => employee.Id == id && employee.IsActive)
                 .Select(employee => new EmployeeDetailDto
                 {
                     Id = employee.Id,
@@ -65,7 +65,9 @@ namespace Infrastructure.Repositories
                             EmployeeId = appointment.EmployeeId,
                             EmployeeName = employee.Name,
                             StartsAt = DateTime.SpecifyKind(appointment.StartsAt, DateTimeKind.Utc),
-                            EndsAt = DateTime.SpecifyKind(appointment.EndsAt, DateTimeKind.Utc)
+                            EndsAt = DateTime.SpecifyKind(appointment.EndsAt, DateTimeKind.Utc),
+                            CustomerName = appointment.CustomerName,
+                            CustomerPhone = appointment.CustomerPhone
                         }).ToList()
                 })
                 .SingleOrDefaultAsync(cancellationToken);

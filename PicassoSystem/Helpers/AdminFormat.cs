@@ -11,7 +11,7 @@ namespace PicassoSystem.Helpers
 
         public static bool IsArabic => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
 
-        public static string Currency => IsArabic ? "د.إ" : "AED";
+        public const string Currency = "AED";
 
         public static string MoneyText(decimal value)
         {

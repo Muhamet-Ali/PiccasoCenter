@@ -5,11 +5,12 @@
     var averagePrice = totalServices > 0 ? Model.Sum(category => category.PriceTotal) / totalServices : 0m;
 }
 
+<link rel="stylesheet" href="~/css/admin-catalog-list.css" asp-append-version="true" />
 <header class="ui-page-head">
     <div>
         <p class="ui-eyebrow">@T["Catalog"]</p>
         <h1>@T["Service categories"]</h1>
-        <p class="ui-subtitle">@T["Manage active and inactive service categories."]</p>
+        <p class="ui-subtitle">@T["Manage service categories."]</p>
     </div>
     <div class="ui-page-actions">
         <a asp-action="Create" class="btn btn-primary">@AdminIcons.Get("plus")<span>@T["Create category"]</span></a>
@@ -32,41 +33,15 @@
 }
 else
 {
-    <section class="ui-cards" aria-label="@T["Service categories"]">
+    <section class="catalog-list" aria-label="@T["Service categories"]">
         @foreach (var category in Model)
         {
-            <article class="ui-card @(category.IsActive ? "" : "is-inactive")">
-                <div class="ui-card-head">
-                    <span class="ui-card-icon">@AdminIcons.Get("folder")</span>
-                    <div class="ui-card-title">
-                        <h2>@AdminFormat.LocalName(category.NameEn, category.NameAr)</h2>
-                        <span class="ui-status @(category.IsActive ? "is-active" : "")">@T[category.IsActive ? "Active" : "Inactive"]</span>
-                    </div>
-                    <div class="dropdown ui-more">
-                        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@T["More actions"]">⋯</button>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            @if (category.IsActive)
-                            {
-                                <li><a class="dropdown-item" asp-action="Delete" asp-route-id="@category.Id">@T["Deactivate"]</a></li>
-                            }
-                            <li><a class="dropdown-item text-danger" asp-action="HardDelete" asp-route-id="@category.Id">@T["Delete permanently"]</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <dl class="ui-stats">
-                    <div><dt>@T["Services"]</dt><dd><bdi>@AdminFormat.Number(category.ServiceCount)</bdi></dd></div>
-                    <div><dt>@T["Price range"]</dt><dd>
-                        @if (category.MinPrice is decimal min && category.MaxPrice is decimal max)
-                        {
-                            <bdi class="ui-money">@(min == max ? AdminFormat.MoneyText(min) : min.ToString("N2", CultureInfo.CurrentCulture) + " – " + AdminFormat.MoneyText(max))</bdi>
-                        }
-                        else
-                        { <span class="ui-muted">—</span> }
-                    </dd></div>
-                </dl>
-                <div class="ui-card-actions">
+            <article class="catalog-row">
+                <div class="catalog-row-main"><h2>@AdminFormat.LocalName(category.NameEn, category.NameAr)</h2><p>@T["Services"]: @AdminFormat.Number(category.ServiceCount)</p></div>
+                <div class="catalog-row-meta"><span>@T["Price range"]</span><strong>@(category.MinPrice is decimal min && category.MaxPrice is decimal max ? (min == max ? AdminFormat.MoneyText(min) : min.ToString("N2", CultureInfo.CurrentCulture) + " – " + AdminFormat.MoneyText(max)) : "—")</strong></div>
+                <div class="catalog-row-actions">
                     <a asp-action="Update" asp-route-id="@category.Id" class="btn btn-sm btn-outline-primary action-edit">@T["Update"]</a>
-                    <a asp-controller="Services" asp-action="Index" class="btn btn-sm btn-link">@T["View services"]</a>
+                    <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a>
                 </div>
             </article>
         }

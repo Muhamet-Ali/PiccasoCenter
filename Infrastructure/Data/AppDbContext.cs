@@ -159,6 +159,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             builder.Property(e => e.UpdatedAt).HasColumnType("datetime2");
             builder.Property(e => e.StartsAt).HasColumnType("datetime2");
             builder.Property(e => e.EndsAt).HasColumnType("datetime2");
+            builder.Property(e => e.CustomerName).IsUnicode().HasMaxLength(200).IsRequired(false);
+            builder.Property(e => e.CustomerPhone).IsUnicode(false).HasMaxLength(30).IsRequired(false);
             builder.HasOne(e => e.Employee).WithMany(e => e.Appointments)
                 .HasForeignKey(e => e.EmployeeId).OnDelete(DeleteBehavior.NoAction);
             builder.HasIndex(e => new { e.EmployeeId, e.StartsAt });

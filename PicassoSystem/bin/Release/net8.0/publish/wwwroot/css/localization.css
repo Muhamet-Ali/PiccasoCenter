@@ -1,0 +1,28 @@
+.language-switcher { margin: 0; display: inline-flex; }
+.language-switcher button { min-height: 36px; padding: 7px 11px; border: 1px solid var(--line, #e2ded3); border-radius: 7px; background: transparent; color: var(--green, #234cb5); font: inherit; white-space: nowrap; cursor: pointer; }
+.language-switcher button:hover { background: var(--sand, #f3efe6); }
+html[dir="rtl"] body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
+html[dir="rtl"] .admin-sidebar { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--line); }
+html[dir="rtl"] .admin-main { margin-left: 0; margin-right: var(--sidebar-width); }
+html[dir="rtl"] .admin-brand, html[dir="rtl"] .admin-nav-heading, html[dir="rtl"] .admin-dashboard .eyebrow, html[dir="rtl"] .admin-dashboard th, html[dir="rtl"] .appointment-eyebrow, html[dir="rtl"] .brand-name { letter-spacing: normal; }
+html[dir="rtl"] .admin-skip { left: auto; right: 16px; }
+html[dir="rtl"] .appointment-navigation { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] #appointment-prev, html[dir="rtl"] #appointment-next, html[dir="rtl"] .submit svg { transform: scaleX(-1); }
+html[dir="rtl"] .appointment-grid { direction: rtl; }
+html[dir="rtl"] .appointment-hours, html[dir="rtl"] .appointment-corner { left: auto; right: 0; }
+html[dir="rtl"] .appointment-hours span { text-align: left; }
+html[dir="rtl"] .appointment-column, html[dir="rtl"] .appointment-day { border-left: 0; border-right: 1px solid var(--line); }
+html[dir="rtl"] .appointment-block { text-align: right; border-left: 0; border-right: 3px solid var(--green); }
+html[dir="rtl"] .appointments .appointment-slot.is-selected { box-shadow: inset -3px 0 var(--green); }
+html[dir="rtl"] .appointment-dialog { text-align: right; }
+html[dir="rtl"] .appointment-notice { border-left: 0; border-right: 3px solid #b78b49; }
+html[dir="rtl"] .report-horizontal-row > strong { text-align: end; }
+html[dir="rtl"] .login h1 { font-family: Tahoma, "Segoe UI", Arial, sans-serif; letter-spacing: normal; }
+input[type="date"], input[type="time"], input[type="number"], input[autocomplete="username"], input[autocomplete="new-password"], input[autocomplete="current-password"], #UserName { direction: ltr; }
+.appointment-block span, .appointment-hours span { direction: ltr; unicode-bidi: isolate; }
+@media (max-width: 900px) {
+    html[dir="rtl"] .admin-main { margin-right: 0; }
+    html[dir="rtl"] .admin-sidebar { transform: translateX(100%); }
+    html[dir="rtl"] .admin-menu-open .admin-sidebar { transform: translateX(0); }
+}
+@media (max-width: 480px) { .admin-header .language-switcher button { font-size: 11px; padding: 7px 8px; } }

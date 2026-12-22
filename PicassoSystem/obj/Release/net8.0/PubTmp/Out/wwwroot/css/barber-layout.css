@@ -1,0 +1,32 @@
+.barber-shell { --header-height: 76px; }
+.barber-shell .admin-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 20px; height: var(--header-height); padding: 12px 24px; }
+.barber-shell .admin-brand { grid-column: 1; grid-row: 1; min-width: 0; }
+.barber-shell .admin-header-actions { grid-column: 3; grid-row: 1; }
+.barber-shell .language-switcher button, .barber-shell .admin-header-button { min-height: 44px; }
+.barber-header-nav { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 6px; width: 100%; max-width: 520px; margin-inline: auto; min-width: 0; }
+.barber-header-nav-link { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; min-width: 0; padding: 8px; border-radius: 8px; text-align: center; text-decoration: none; font-size: 13px; line-height: 1.35; }
+.barber-header-nav-link > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.barber-header-nav .barber-appointment-badge { max-width: 45%; flex-shrink: 0; overflow-wrap: anywhere; }
+.barber-header-nav-link:hover { background: var(--sand); }
+.barber-shell .barber-header-nav-link.is-active { background: var(--green); color: white; font-weight: 600; }
+.barber-header-nav-link.is-active .barber-appointment-badge { background: var(--card); color: var(--green); }
+html[dir="rtl"] .barber-header-nav-link { letter-spacing: normal; }
+@media (max-width: 1100px) {
+    .barber-shell { --header-height: 130px; }
+    .barber-shell .admin-header { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 52px 54px; gap: 0 12px; padding: 12px 16px; }
+    .barber-shell .admin-header-actions { grid-column: 2; }
+    .barber-header-nav { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+}
+@media (max-width: 540px) {
+    .barber-shell .admin-header { padding-inline: 12px; gap: 0 8px; }
+    .barber-menu-label { display: none; }
+    .barber-shell .admin-menu-toggle { min-width: 44px; justify-content: center; }
+    .barber-header-nav-link { padding: 6px 4px; font-size: 12px; gap: 4px; }
+    .barber-header-nav .barber-appointment-badge { min-width: 20px; min-height: 20px; padding: 2px 4px; font-size: 10px; }
+    .barber-shell .admin-header-actions { gap: 5px; }
+}
+@media (max-width: 360px) {
+    .barber-header-nav-link { padding-inline: 2px; font-size: 11px; gap: 3px; }
+    .barber-header-nav .barber-appointment-badge { min-width: 18px; min-height: 18px; font-size: 9px; }
+    .barber-shell .language-switcher button { padding-inline: 7px; font-size: 11px; }
+}

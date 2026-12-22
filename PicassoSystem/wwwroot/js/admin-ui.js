@@ -1,9 +1,9 @@
 (() => {
     const text = (key, ...args) => (window.picassoText ? window.picassoText(key, ...args) : key);
     const isArabic = document.documentElement.lang === 'ar';
-    // Sunucudaki biçimle aynı: Latin rakamları, binlik ayırıcı ve dile göre para birimi.
+    // Sunucudaki biçimle aynı: Latin rakamları, binlik ayırıcı ve her dilde AED.
     const locale = isArabic ? 'ar-AE-u-nu-latn' : 'en-US';
-    const currency = isArabic ? 'د.إ' : 'AED';
+    const currency = 'AED';
     const moneyFormat = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const countFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
     const money = value => `${moneyFormat.format(value)} ${currency}`;

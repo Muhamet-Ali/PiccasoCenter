@@ -52,6 +52,7 @@ namespace Infrastructure.Repositories
                 {
                     Id = invoice.Id,
                     ServiceSessionId = invoice.ServiceSessionId,
+                    EmployeeIsActive = invoice.ServiceSession.Employee.IsActive,
                     InvoiceNumber = invoice.InvoiceNumber,
                     IssuedAt = invoice.IssuedAt,
                     EmployeeName = invoice.ServiceSession.Employee.Name,
@@ -66,6 +67,7 @@ namespace Infrastructure.Repositories
                         {
                             NameEn = item.Service.NameEn,
                             NameAr = item.Service.NameAr,
+                            IsActive = item.Service.IsActive && item.Service.ServiceCategory.IsActive,
                             Quantity = item.Quantity,
                             Amount = item.Amount
                         }).ToList(),
@@ -88,6 +90,8 @@ namespace Infrastructure.Repositories
                 .Select(invoice => new InvoiceListDto
                 {
                     Id = invoice.Id,
+                    EmployeeId = invoice.ServiceSession.EmployeeId,
+                    EmployeeIsActive = invoice.ServiceSession.Employee.IsActive,
                     InvoiceNumber = invoice.InvoiceNumber,
                     IssuedAt = invoice.IssuedAt,
                     EmployeeName = invoice.ServiceSession.Employee.Name,
@@ -102,7 +106,7 @@ namespace Infrastructure.Repositories
         {
             return await _context.Invoices
                 .AsNoTracking()
-                .Where(invoice => invoice.ServiceSession.Status == ServiceSessionStatus.Completed
+                .Where(invoice => invoice.ServiceSession.Employee.IsActive && invoice.ServiceSession.Status == ServiceSessionStatus.Completed
                     && invoice.ServiceSession.CompletedAt >= startsAt && invoice.ServiceSession.CompletedAt < endsAt)
                 .GroupBy(invoice => new { invoice.ServiceSession.EmployeeId, invoice.ServiceSession.Employee.Name })
                 .OrderByDescending(group => group.Count())
@@ -148,7 +152,7 @@ namespace Infrastructure.Repositories
                     Id = invoice.Id,
                     InvoiceNumber = invoice.InvoiceNumber,
                     IssuedAt = invoice.IssuedAt,
-                    EmployeeName = invoice.ServiceSession.Employee.Name,
+                    EmployeeName = invoice.ServiceSession.Employee.IsActive ? invoice.ServiceSession.Employee.Name : "—",
                     Subtotal = invoice.ServiceSession.Subtotal,
                     TaxAmount = invoice.ServiceSession.TaxAmount,
                     TotalAmount = invoice.ServiceSession.TotalAmount

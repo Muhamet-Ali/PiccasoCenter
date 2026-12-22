@@ -29,7 +29,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             var sales = await _serviceService.GetMonthlySalesAsync(cancellationToken);
             return View(new ServiceIndexViewModel
             {
-                Services = await _serviceService.GetAllAsync(cancellationToken),
+                Services = (await _serviceService.GetAllAsync(cancellationToken)).Where(service => service.IsActive && service.CategoryIsActive).ToList(),
                 MonthlySales = sales.ToDictionary(item => item.ServiceId, item => item.Quantity)
             });
         }
@@ -46,6 +46,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ServiceFormViewModel model, CancellationToken cancellationToken = default)
         {
+            model.Service.IsActive = true;
             if (ModelState.IsValid)
             {
                 try
@@ -81,6 +82,8 @@ namespace PicassoSystem.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Update(Guid id, ServiceFormViewModel model, CancellationToken cancellationToken = default)
         {
+            if (await _serviceService.GetByIdAsync(id, cancellationToken) == null) return NotFound();
+            model.Service.IsActive = true;
             if (ModelState.IsValid)
             {
                 try
@@ -102,7 +105,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             return View(model);
         }
 
-        [HttpGet]
+        [NonAction]
         public async Task<IActionResult> HardDelete(Guid id, CancellationToken cancellationToken = default)
         {
             var model = await _serviceService.GetByIdAsync(id, cancellationToken);
@@ -111,7 +114,7 @@ namespace PicassoSystem.Areas.Admin.Controllers
             return View(model);
         }
 
-        [HttpPost, ActionName("HardDelete")]
+        [NonAction]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> HardDeleteConfirmed(Guid id, CancellationToken cancellationToken = default)
         {
@@ -157,14 +160,14 @@ namespace PicassoSystem.Areas.Admin.Controllers
             if (!await _serviceService.DeleteAsync(id, cancellationToken))
                 return NotFound();
 
-            TempData["Success"] = "Service deactivated successfully. Previous transactions have been preserved.";
+            TempData["Success"] = "Service deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
 
         private async Task PopulateCategoriesAsync(ServiceFormViewModel model, CancellationToken cancellationToken)
         {
             var categories = await _categoryService.GetAllAsync(cancellationToken);
-            model.Categories = categories.Select(category => new SelectListItem
+            model.Categories = categories.Where(category => category.IsActive).Select(category => new SelectListItem
             {
                 Value = category.Id.ToString(),
                 Text = (System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" && !string.IsNullOrWhiteSpace(category.NameAr) ? category.NameAr : category.NameEn)

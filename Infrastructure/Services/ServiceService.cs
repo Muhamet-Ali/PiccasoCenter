@@ -89,13 +89,7 @@ namespace Infrastructure.Services
 
         public async Task<bool> HardDeleteAsync(Guid id, CancellationToken cancellationToken = default)
         {
-            var service = await _serviceRepository.GetTrackedByIdAsync(id, cancellationToken);
-            if (service == null) return false;
-            if (await _serviceRepository.IsInUseAsync(id, cancellationToken))
-                throw new ValidationException("This service is used in a session and cannot be permanently deleted. Deactivate it instead.");
-            _serviceRepository.Remove(service);
-            await _serviceRepository.SaveChangesAsync(cancellationToken);
-            return true;
+            return await DeleteAsync(id, cancellationToken);
         }
 
         private async Task ValidateAsync(ServiceEditDto dto, CancellationToken cancellationToken)
